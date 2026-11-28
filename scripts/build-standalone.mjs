@@ -497,7 +497,7 @@ const output = `<!doctype html>
     .level-heading span, .topic-meta { color: var(--muted); font-size: 12px; }
     .topic-card, .info-card, .exercise-card { border: 1px solid var(--border); border-radius: 16px; background: var(--surface); }
     .topic-card { display: block; width: 100%; margin: 0 0 10px; padding: 12px; text-align: left; cursor: pointer; transition: border-color .15s, transform .15s; }
-    .auto-topic-row { display: grid; grid-template-columns: minmax(0, 2fr) minmax(84px, 1fr); gap: 8px; margin-bottom: 10px; }
+    .auto-topic-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; margin-bottom: 10px; }
     .auto-topic-row .topic-card { margin: 0; }
     .topic-list-button { display: flex; min-height: 100%; align-items: center; justify-content: center; padding: 8px 10px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); color: var(--accent); cursor: pointer; touch-action: manipulation; }
     .topic-list-button svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; }
