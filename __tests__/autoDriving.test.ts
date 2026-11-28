@@ -6,6 +6,7 @@ interface AutoItem {
   id: string;
   de: string;
   ru: string;
+  sentenceDe: string;
 }
 
 interface AutoSection {
@@ -51,6 +52,9 @@ describe('Auto study data', () => {
     for (const item of items) {
       expect(item.de.trim()).not.toBe('');
       expect(item.ru.trim()).not.toBe('');
+      expect(item.sentenceDe.trim()).not.toBe('');
+      const vocabularyTerm = item.de.replace(/^(der|die|das)\s+/i, '');
+      expect(item.sentenceDe).toContain(vocabularyTerm);
     }
   });
 

@@ -8,6 +8,7 @@ interface AutoItem {
   id: string;
   de: string;
   ru: string;
+  sentenceDe: string;
 }
 
 interface AutoSection {
@@ -22,6 +23,7 @@ interface AutoData {
 interface FakeUtterance {
   text: string;
   lang: string;
+  rate: number;
   voice: { lang: string } | null;
   onend?: () => void;
   onerror?: () => void;
@@ -89,6 +91,7 @@ function createAutoHarness(speechSupported = true) {
   class Utterance implements FakeUtterance {
     text: string;
     lang = '';
+    rate = 1;
     voice: { lang: string } | null = null;
     onend?: () => void;
     onerror?: () => void;
@@ -160,6 +163,14 @@ function createAutoHarness(speechSupported = true) {
       };
       listeners.get('input')?.({ target });
     },
+    setRate(value: number) {
+      const target = {
+        dataset: { autoControl: 'rate' },
+        value: String(value),
+        matches: (selector: string) => selector === 'input[data-auto-control="rate"]',
+      };
+      listeners.get('input')?.({ target });
+    },
     runTimer(delay: number) {
       const entry = [...timers.entries()].find(([, timer]) => timer.delay === delay);
       if (!entry) throw new Error(`No ${delay}ms timer was scheduled.`);
@@ -173,7 +184,7 @@ function createAutoHarness(speechSupported = true) {
 }
 
 describe('Auto reader', () => {
-  it('speaks German then Russian and advances after the selected interval', () => {
+  it('shows settings first, speaks at the selected rate, then advances after the selected pause', () => {
     const harness = createAutoHarness();
     harness.click('level', { level: 'Auto' });
     expect(harness.app.innerHTML).toContain('data-action="auto-open"');
@@ -181,25 +192,57 @@ describe('Auto reader', () => {
     const section = harness.autoData.sections[0];
     harness.click('auto-open', { section: section.id });
     expect(harness.app.innerHTML).toContain('1 / 24');
-    expect(harness.utterances[0]).toMatchObject({ text: section.items[0].de, lang: 'de-DE' });
-    expect(harness.app.innerHTML).toMatch(/data-auto-control="auto"(?! checked)/);
-    expect(harness.app.innerHTML).toMatch(/data-auto-control="russian"(?! checked)/);
+    expect(harness.utterances[0]).toMatchObject({
+      text: section.items[0].de,
+      lang: 'de-DE',
+      rate: 1.25,
+    });
+    expect(harness.app.innerHTML).toMatch(/data-auto-control="auto" checked/);
+    expect(harness.app.innerHTML).toMatch(/data-auto-control="russian" checked/);
+    expect(harness.app.innerHTML).toMatch(/data-auto-control="example"(?! checked)/);
+    expect(harness.app.innerHTML).toContain(section.items[0].sentenceDe);
+    expect(harness.app.innerHTML).toMatch(/data-action="auto-previous"[^>]*disabled/);
     expect(harness.app.innerHTML).toContain('min="100" max="1000" step="100" value="500"');
+    expect(harness.app.innerHTML).toContain('min="0.7" max="2.5" step="0.05" value="1.25"');
+    expect(harness.app.innerHTML).toContain('data-auto-rate-output>1.25×');
+    expect(harness.app.innerHTML.indexOf('auto-settings-panel')).toBeLessThan(
+      harness.app.innerHTML.indexOf('auto-card'),
+    );
 
     harness.change('auto', true);
     harness.change('russian', true);
+    harness.change('example', true);
     harness.setInterval(700);
+    harness.setRate(1.8);
     harness.utterances[0].onend?.();
-    expect([...harness.timers.values()].map(({ delay }) => delay)).toContain(150);
+    expect([...harness.timers.values()].map(({ delay }) => delay)).toContain(70);
 
-    harness.runTimer(150);
-    expect(harness.utterances[1]).toMatchObject({ text: section.items[0].ru, lang: 'ru-RU' });
+    harness.runTimer(70);
+    expect(harness.utterances[1]).toMatchObject({
+      text: section.items[0].ru,
+      lang: 'ru-RU',
+      rate: 1.8,
+    });
     harness.utterances[1].onend?.();
+    expect([...harness.timers.values()].map(({ delay }) => delay)).toContain(70);
+
+    harness.runTimer(70);
+    expect(harness.utterances[2]).toMatchObject({
+      text: section.items[0].sentenceDe,
+      lang: 'de-DE',
+      rate: 1.8,
+    });
+    harness.utterances[2].onend?.();
     expect([...harness.timers.values()].map(({ delay }) => delay)).toContain(700);
 
     harness.runTimer(700);
     expect(harness.app.innerHTML).toContain('2 / 24');
-    expect(harness.utterances[2]).toMatchObject({ text: section.items[1].de, lang: 'de-DE' });
+    expect(harness.app.innerHTML).toMatch(/data-action="auto-previous"(?![^>]*disabled)/);
+    expect(harness.utterances[3]).toMatchObject({
+      text: section.items[1].de,
+      lang: 'de-DE',
+      rate: 1.8,
+    });
   });
 
   it('keeps manual mode stationary until Next and completes instead of looping', () => {
@@ -209,13 +252,22 @@ describe('Auto reader', () => {
     if (!section) throw new Error('Missing examiner instruction section.');
 
     harness.click('auto-open', { section: section.id });
+    harness.change('auto', false);
     harness.utterances[0].onend?.();
+    harness.runTimer(70);
+    harness.utterances[1].onend?.();
     expect(harness.app.innerHTML).toContain('1 / 36');
     expect(harness.timers.size).toBe(0);
 
     harness.click('auto-next');
     expect(harness.app.innerHTML).toContain('2 / 36');
     expect(harness.cancelCount).toBeGreaterThan(0);
+    harness.click('auto-previous');
+    expect(harness.app.innerHTML).toContain('1 / 36');
+    expect(harness.utterances.at(-1)).toMatchObject({
+      text: section.items[0].de,
+      lang: 'de-DE',
+    });
 
     harness.setHash(`#/auto/${section.id}/${section.items.length - 1}`);
     expect(harness.app.innerHTML).toContain('36 / 36');
@@ -241,7 +293,7 @@ describe('Auto reader', () => {
     harness.click('auto-open', { section: harness.autoData.sections[0].id });
 
     expect(harness.app.innerHTML).toContain('Озвучивание не поддерживается');
-    expect(harness.app.innerHTML).toMatch(/data-auto-control="auto" disabled/);
+    expect(harness.app.innerHTML).toMatch(/data-auto-control="auto" checked disabled/);
     harness.click('auto-next');
     expect(harness.app.innerHTML).toContain('2 / 24');
   });

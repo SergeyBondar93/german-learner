@@ -29,122 +29,146 @@
         {
           "id": "links",
           "de": "links",
-          "ru": "налево; слева"
+          "ru": "налево; слева",
+          "sentenceDe": "An der nächsten Straße biegen Sie links ab."
         },
         {
           "id": "rechts",
           "de": "rechts",
-          "ru": "направо; справа"
+          "ru": "направо; справа",
+          "sentenceDe": "An der nächsten Kreuzung biegen Sie rechts ab."
         },
         {
           "id": "geradeaus",
           "de": "geradeaus",
-          "ru": "прямо"
+          "ru": "прямо",
+          "sentenceDe": "An dieser Kreuzung fahren wir geradeaus weiter."
         },
         {
           "id": "abbiegen",
           "de": "abbiegen",
-          "ru": "поворачивать"
+          "ru": "поворачивать",
+          "sentenceDe": "An der nächsten Kreuzung müssen Sie rechts abbiegen."
         },
         {
           "id": "die-kreuzung",
           "de": "die Kreuzung",
-          "ru": "перекрёсток"
+          "ru": "перекрёсток",
+          "sentenceDe": "An der Kreuzung müssen Sie besonders auf den Querverkehr achten."
         },
         {
           "id": "die-einmuendung",
           "de": "die Einmündung",
-          "ru": "примыкание дороги; Т-образный перекрёсток"
+          "ru": "примыкание дороги; Т-образный перекрёсток",
+          "sentenceDe": "Vor der Einmündung prüfe ich den Verkehr von rechts."
         },
         {
           "id": "die-ampel",
           "de": "die Ampel",
-          "ru": "светофор"
+          "ru": "светофор",
+          "sentenceDe": "An der Ampel warten wir bei Rot."
         },
         {
           "id": "die-vorfahrt",
           "de": "die Vorfahrt",
-          "ru": "право преимущественного проезда"
+          "ru": "право преимущественного проезда",
+          "sentenceDe": "An dieser Kreuzung hat der Verkehr von rechts Vorfahrt."
         },
         {
           "id": "die-vorfahrtstrasse",
           "de": "die Vorfahrtstraße",
-          "ru": "главная дорога; дорога с преимущественным правом проезда"
+          "ru": "главная дорога; дорога с преимущественным правом проезда",
+          "sentenceDe": "Wir folgen der Vorfahrtstraße bis zur nächsten Kreuzung."
         },
         {
           "id": "die-vorfahrt-gewaehren",
           "de": "Vorfahrt gewähren",
-          "ru": "уступить дорогу"
+          "ru": "уступить дорогу",
+          "sentenceDe": "Vor dem Schild müssen Sie dem Querverkehr Vorfahrt gewähren."
         },
         {
           "id": "die-richtungsangabe",
           "de": "die Richtung",
-          "ru": "направление"
+          "ru": "направление",
+          "sentenceDe": "Bitte folgen Sie der Richtung, die der Wegweiser anzeigt."
         },
         {
           "id": "der-wegweiser",
           "de": "der Wegweiser",
-          "ru": "указатель направления"
+          "ru": "указатель направления",
+          "sentenceDe": "Der Wegweiser zeigt den Weg zum Zentrum."
         },
         {
           "id": "die-beschilderung",
           "de": "die Beschilderung",
-          "ru": "дорожные знаки; указатели"
+          "ru": "дорожные знаки; указатели",
+          "sentenceDe": "Die Beschilderung weist auf eine Umleitung hin."
         },
         {
           "id": "der-kreisverkehr",
           "de": "der Kreisverkehr",
-          "ru": "круговое движение"
+          "ru": "круговое движение",
+          "sentenceDe": "Im Kreisverkehr nehmen wir die zweite Ausfahrt."
         },
         {
           "id": "die-ausfahrt",
           "de": "die Ausfahrt",
-          "ru": "съезд; выезд"
+          "ru": "съезд; выезд",
+          "sentenceDe": "An der nächsten Ausfahrt verlassen wir die Autobahn."
         },
         {
           "id": "die-autobahn",
           "de": "die Autobahn",
-          "ru": "автобан"
+          "ru": "автобан",
+          "sentenceDe": "Auf der Autobahn halten wir ausreichend Abstand."
         },
         {
           "id": "die-bundesstrasse",
           "de": "die Bundesstraße",
-          "ru": "федеральная дорога"
+          "ru": "федеральная дорога",
+          "sentenceDe": "Auf der Bundesstraße achten wir besonders auf Gegenverkehr."
         },
         {
           "id": "die-einbahnstrasse",
           "de": "die Einbahnstraße",
-          "ru": "улица с односторонним движением"
+          "ru": "улица с односторонним движением",
+          "sentenceDe": "In dieser Einbahnstraße dürfen wir nur in eine Richtung fahren."
         },
         {
           "id": "die-sackgasse",
           "de": "die Sackgasse",
-          "ru": "тупик"
+          "ru": "тупик",
+          "sentenceDe": "In der Sackgasse müssen wir eine sichere Wendemöglichkeit finden."
         },
         {
           "id": "die-tempo-30-zone",
           "de": "die Tempo-30-Zone",
-          "ru": "зона с ограничением скорости 30 км/ч"
+          "ru": "зона с ограничением скорости 30 км/ч",
+          "sentenceDe": "In der Tempo-30-Zone fahren wir besonders aufmerksam."
         },
         {
           "id": "der-fussgaengerueberweg",
           "de": "der Fußgängerüberweg",
-          "ru": "пешеходный переход"
+          "ru": "пешеходный переход",
+          "sentenceDe": "Vor dem Fußgängerüberweg halten wir bei Bedarf an."
         },
         {
           "id": "der-zebrastreifen",
           "de": "der Zebrastreifen",
-          "ru": "«зебра»; пешеходный переход"
+          "ru": "«зебра»; пешеходный переход",
+          "sentenceDe": "Am Zebrastreifen können Fußgänger die Straße sicher überqueren."
         },
         {
           "id": "die-baustelle",
           "de": "die Baustelle",
-          "ru": "дорожные работы; стройка"
+          "ru": "дорожные работы; стройка",
+          "sentenceDe": "Vor der Baustelle reduzieren wir die Geschwindigkeit."
         },
         {
           "id": "die-umleitung",
           "de": "die Umleitung",
-          "ru": "объезд"
+          "ru": "объезд",
+          "sentenceDe": "Wegen der Umleitung folgen wir den gelben Schildern."
         }
       ]
     },
@@ -157,112 +181,134 @@
         {
           "id": "anhalten",
           "de": "anhalten",
-          "ru": "останавливаться"
+          "ru": "останавливаться",
+          "sentenceDe": "Vor der roten Ampel müssen Sie anhalten."
         },
         {
           "id": "losfahren",
           "de": "losfahren",
-          "ru": "начинать движение"
+          "ru": "начинать движение",
+          "sentenceDe": "Sie dürfen erst losfahren, wenn der Verkehr frei ist."
         },
         {
           "id": "wenden",
           "de": "wenden",
-          "ru": "разворачиваться"
+          "ru": "разворачиваться",
+          "sentenceDe": "An dieser Stelle dürfen Sie nicht wenden."
         },
         {
           "id": "umkehren",
           "de": "umkehren",
-          "ru": "разворачиваться; ехать обратно"
+          "ru": "разворачиваться; ехать обратно",
+          "sentenceDe": "An der sicheren Stelle können wir umkehren."
         },
         {
           "id": "rueckwaerts-fahren",
           "de": "rückwärtsfahren",
-          "ru": "ехать задним ходом"
+          "ru": "ехать задним ходом",
+          "sentenceDe": "Sie müssen langsam rückwärtsfahren, bis das Auto gerade steht."
         },
         {
           "id": "vorwaerts-fahren",
           "de": "vorwärtsfahren",
-          "ru": "ехать вперёд"
+          "ru": "ехать вперёд",
+          "sentenceDe": "Sie können vorwärtsfahren, sobald die Straße frei ist."
         },
         {
           "id": "einparken",
           "de": "einparken",
-          "ru": "парковаться"
+          "ru": "парковаться",
+          "sentenceDe": "Sie müssen jetzt vorsichtig einparken."
         },
         {
           "id": "ausparken",
           "de": "ausparken",
-          "ru": "выезжать с парковочного места"
+          "ru": "выезжать с парковочного места",
+          "sentenceDe": "Vor dem Abbiegen müssen wir vorsichtig ausparken."
         },
         {
           "id": "laengs-einparken",
           "de": "längs einparken",
-          "ru": "парковаться параллельно тротуару"
+          "ru": "парковаться параллельно тротуару",
+          "sentenceDe": "An dieser Stelle sollen Sie längs einparken."
         },
         {
           "id": "quer-einparken",
           "de": "quer einparken",
-          "ru": "парковаться перпендикулярно"
+          "ru": "парковаться перпендикулярно",
+          "sentenceDe": "Die Anweisung „quer einparken“ bedeutet, das Fahrzeug rechtwinklig abzustellen."
         },
         {
           "id": "rueckwaerts-einparken",
           "de": "rückwärts einparken",
-          "ru": "парковаться задним ходом"
+          "ru": "парковаться задним ходом",
+          "sentenceDe": "Sie sollen rückwärts einparken und dabei ruhig lenken."
         },
         {
           "id": "die-parkluecke",
           "de": "die Parklücke",
-          "ru": "парковочное место"
+          "ru": "парковочное место",
+          "sentenceDe": "Die Parklücke ist groß genug für unser Auto."
         },
         {
           "id": "der-bordstein",
           "de": "der Bordstein",
-          "ru": "бордюр"
+          "ru": "бордюр",
+          "sentenceDe": "Halten Sie genügend Abstand zum Bordstein."
         },
         {
           "id": "der-fahrstreifen",
           "de": "der Fahrstreifen",
-          "ru": "полоса движения"
+          "ru": "полоса движения",
+          "sentenceDe": "Auf diesem Fahrstreifen fahren wir geradeaus."
         },
         {
           "id": "wechseln",
           "de": "den Fahrstreifen wechseln",
-          "ru": "перестраиваться"
+          "ru": "перестраиваться",
+          "sentenceDe": "Vor dem Abbiegen müssen Sie den Fahrstreifen wechseln."
         },
         {
           "id": "sich-einordnen",
           "de": "sich einordnen",
-          "ru": "занимать нужную полосу"
+          "ru": "занимать нужную полосу",
+          "sentenceDe": "Sie müssen sich einordnen, bevor die Fahrbahn endet."
         },
         {
           "id": "der-beschleunigungsstreifen",
           "de": "der Beschleunigungsstreifen",
-          "ru": "полоса разгона"
+          "ru": "полоса разгона",
+          "sentenceDe": "Auf dem Beschleunigungsstreifen passen wir unsere Geschwindigkeit an."
         },
         {
           "id": "der-verzoegerungsstreifen",
           "de": "der Verzögerungsstreifen",
-          "ru": "полоса торможения перед съездом"
+          "ru": "полоса торможения перед съездом",
+          "sentenceDe": "Zum Abfahren nutzen wir den Verzögerungsstreifen."
         },
         {
           "id": "die-gefahrenbremsung",
           "de": "die Gefahrenbremsung",
-          "ru": "экстренное торможение"
+          "ru": "экстренное торможение",
+          "sentenceDe": "Die Gefahrenbremsung muss schnell und kontrolliert erfolgen."
         },
         {
           "id": "die-wendemoeglichkeit",
           "de": "die Wendemöglichkeit",
-          "ru": "место, где можно развернуться"
+          "ru": "место, где можно развернуться",
+          "sentenceDe": "Suchen Sie eine sichere Wendemöglichkeit."
         },
         {
           "id": "der-seitenstreifen",
           "de": "der Seitenstreifen",
-          "ru": "обочина; крайняя боковая полоса"
+          "ru": "обочина; крайняя боковая полоса",
+          "sentenceDe": "Auf dem Seitenstreifen halten wir nur im Notfall."
         },
         {
           "id": "parken",
           "de": "parken",
-          "ru": "оставлять автомобиль на стоянке"
+          "ru": "оставлять автомобиль на стоянке",
+          "sentenceDe": "Hier dürfen Sie nur auf den markierten Flächen parken."
         }
       ]
     },
@@ -275,147 +321,176 @@
         {
           "id": "das-lenkrad",
           "de": "das Lenkrad",
-          "ru": "руль"
+          "ru": "руль",
+          "sentenceDe": "Stellen Sie das Lenkrad so ein, dass Sie bequem sitzen."
         },
         {
           "id": "die-lenkung",
           "de": "die Lenkung",
-          "ru": "рулевое управление"
+          "ru": "рулевое управление",
+          "sentenceDe": "Die Lenkung muss leicht und gleichmäßig reagieren."
         },
         {
           "id": "das-lenkschloss",
           "de": "das Lenkschloss",
-          "ru": "замок рулевого управления"
+          "ru": "замок рулевого управления",
+          "sentenceDe": "Vor dem Start lösen wir das Lenkschloss."
         },
         {
           "id": "die-bremsanlage",
           "de": "die Bremsanlage",
-          "ru": "тормозная система"
+          "ru": "тормозная система",
+          "sentenceDe": "Vor der Fahrt kontrollieren wir, ob die Bremsanlage zuverlässig funktioniert."
         },
         {
           "id": "der-sicherheitsgurt",
           "de": "der Sicherheitsgurt",
-          "ru": "ремень безопасности"
+          "ru": "ремень безопасности",
+          "sentenceDe": "Vor dem Losfahren legen alle Insassen den Sicherheitsgurt an."
         },
         {
           "id": "die-kopfstuetze",
           "de": "die Kopfstütze",
-          "ru": "подголовник"
+          "ru": "подголовник",
+          "sentenceDe": "Die Kopfstütze soll auf die Größe des Fahrers eingestellt sein."
         },
         {
           "id": "der-aussenspiegel",
           "de": "der Außenspiegel",
-          "ru": "наружное зеркало"
+          "ru": "наружное зеркало",
+          "sentenceDe": "Im Außenspiegel beobachten wir den Verkehr hinter uns."
         },
         {
           "id": "der-innenspiegel",
           "de": "der Innenspiegel",
-          "ru": "салонное зеркало заднего вида"
+          "ru": "салонное зеркало заднего вида",
+          "sentenceDe": "Den Innenspiegel stellen wir vor der Fahrt passend ein."
         },
         {
           "id": "der-sitz",
           "de": "der Sitz",
-          "ru": "сиденье"
+          "ru": "сиденье",
+          "sentenceDe": "Der Sitz muss so eingestellt sein, dass Sie alle Pedale erreichen."
         },
         {
           "id": "das-pedal",
           "de": "das Pedal",
-          "ru": "педаль"
+          "ru": "педаль",
+          "sentenceDe": "Treten Sie das Pedal langsam und gleichmäßig."
         },
         {
           "id": "die-kupplung",
           "de": "die Kupplung",
-          "ru": "сцепление"
+          "ru": "сцепление",
+          "sentenceDe": "Beim Schalten treten wir die Kupplung vollständig durch."
         },
         {
           "id": "die-betriebsbremse",
           "de": "die Betriebsbremse",
-          "ru": "рабочий тормоз; педаль тормоза"
+          "ru": "рабочий тормоз; педаль тормоза",
+          "sentenceDe": "Mit der Betriebsbremse verzögern wir das Fahrzeug während der Fahrt."
         },
         {
           "id": "die-feststellbremse",
           "de": "die Feststellbremse",
-          "ru": "стояночный тормоз"
+          "ru": "стояночный тормоз",
+          "sentenceDe": "Beim Parken sichern wir das Auto mit der Feststellbremse."
         },
         {
           "id": "die-handbremse",
           "de": "die Handbremse",
-          "ru": "ручной тормоз"
+          "ru": "ручной тормоз",
+          "sentenceDe": "Vor dem Aussteigen ziehen wir die Handbremse an."
         },
         {
           "id": "der-schalthebel",
           "de": "der Schalthebel",
-          "ru": "рычаг переключения передач"
+          "ru": "рычаг переключения передач",
+          "sentenceDe": "Mit dem Schalthebel wählen wir den passenden Gang."
         },
         {
           "id": "der-gang",
           "de": "der Gang",
-          "ru": "передача"
+          "ru": "передача",
+          "sentenceDe": "Vor dem Anfahren legen wir den ersten Gang ein."
         },
         {
           "id": "der-blinker",
           "de": "der Blinker",
-          "ru": "указатель поворота; поворотник"
+          "ru": "указатель поворота; поворотник",
+          "sentenceDe": "Vor dem Abbiegen setzen wir rechtzeitig den Blinker."
         },
         {
           "id": "die-hupe",
           "de": "die Hupe",
-          "ru": "звуковой сигнал; клаксон"
+          "ru": "звуковой сигнал; клаксон",
+          "sentenceDe": "Die Hupe benutzen wir nur, wenn es die Verkehrssituation erfordert."
         },
         {
           "id": "der-scheibenwischer",
           "de": "der Scheibenwischer",
-          "ru": "стеклоочиститель; дворник"
+          "ru": "стеклоочиститель; дворник",
+          "sentenceDe": "Bei Regen schalten wir den Scheibenwischer ein."
         },
         {
           "id": "die-scheibenwaschanlage",
           "de": "die Scheibenwaschanlage",
-          "ru": "стеклоомыватель"
+          "ru": "стеклоомыватель",
+          "sentenceDe": "Mit der Scheibenwaschanlage reinigen wir die Windschutzscheibe."
         },
         {
           "id": "der-lichtschalter",
           "de": "der Lichtschalter",
-          "ru": "переключатель света"
+          "ru": "переключатель света",
+          "sentenceDe": "Mit dem Lichtschalter schalten wir das Abblendlicht ein."
         },
         {
           "id": "die-motorhaube",
           "de": "die Motorhaube",
-          "ru": "капот"
+          "ru": "капот",
+          "sentenceDe": "Vor der Kontrolle öffnen wir vorsichtig die Motorhaube."
         },
         {
           "id": "der-motorraum",
           "de": "der Motorraum",
-          "ru": "моторный отсек"
+          "ru": "моторный отсек",
+          "sentenceDe": "Der Kühlmittelbehälter befindet sich im Motorraum."
         },
         {
           "id": "die-windschutzscheibe",
           "de": "die Windschutzscheibe",
-          "ru": "лобовое стекло"
+          "ru": "лобовое стекло",
+          "sentenceDe": "Die Windschutzscheibe muss sauber und frei von Schäden sein."
         },
         {
           "id": "die-heckscheibe",
           "de": "die Heckscheibe",
-          "ru": "заднее стекло"
+          "ru": "заднее стекло",
+          "sentenceDe": "Durch die Heckscheibe prüfen wir die Sicht nach hinten."
         },
         {
           "id": "das-fenster",
           "de": "das Fenster",
-          "ru": "окно"
+          "ru": "окно",
+          "sentenceDe": "Das Fenster schließen wir, bevor wir auf die Autobahn fahren."
         },
         {
           "id": "die-heizung",
           "de": "die Heizung",
-          "ru": "отопление"
+          "ru": "отопление",
+          "sentenceDe": "Mit der Heizung halten wir die Scheiben frei."
         },
         {
           "id": "der-kofferraum",
           "de": "der Kofferraum",
-          "ru": "багажник"
+          "ru": "багажник",
+          "sentenceDe": "Im Kofferraum liegt das Warndreieck."
         },
         {
           "id": "die-betriebsanleitung",
           "de": "die Betriebsanleitung",
-          "ru": "руководство по эксплуатации"
+          "ru": "руководство по эксплуатации",
+          "sentenceDe": "Den empfohlenen Reifendruck finden Sie in der Betriebsanleitung."
         }
       ]
     },
@@ -428,82 +503,98 @@
         {
           "id": "das-standlicht",
           "de": "das Standlicht",
-          "ru": "габаритные огни"
+          "ru": "габаритные огни",
+          "sentenceDe": "Das Standlicht dient dazu, ein stehendes Fahrzeug sichtbar zu machen."
         },
         {
           "id": "das-abblendlicht",
           "de": "das Abblendlicht",
-          "ru": "ближний свет"
+          "ru": "ближний свет",
+          "sentenceDe": "Bei Dunkelheit schalten wir das Abblendlicht ein."
         },
         {
           "id": "das-fernlicht",
           "de": "das Fernlicht",
-          "ru": "дальний свет"
+          "ru": "дальний свет",
+          "sentenceDe": "Auf unbeleuchteter Straße nutzen wir das Fernlicht nur ohne Gegenverkehr."
         },
         {
           "id": "der-fahrtrichtungsanzeiger",
           "de": "der Fahrtrichtungsanzeiger",
-          "ru": "указатель поворота"
+          "ru": "указатель поворота",
+          "sentenceDe": "Vor dem Spurwechsel betätigen wir den Fahrtrichtungsanzeiger."
         },
         {
           "id": "die-warnblinkanlage",
           "de": "die Warnblinkanlage",
-          "ru": "аварийная световая сигнализация"
+          "ru": "аварийная световая сигнализация",
+          "sentenceDe": "Bei einer Panne schalten wir die Warnblinkanlage ein."
         },
         {
           "id": "der-nebelscheinwerfer",
           "de": "der Nebelscheinwerfer",
-          "ru": "передняя противотуманная фара"
+          "ru": "передняя противотуманная фара",
+          "sentenceDe": "Bei starkem Nebel können die Nebelscheinwerfer die Sicht verbessern."
         },
         {
           "id": "die-nebelschlussleuchte",
           "de": "die Nebelschlussleuchte",
-          "ru": "задний противотуманный фонарь"
+          "ru": "задний противотуманный фонарь",
+          "sentenceDe": "Die Nebelschlussleuchte verwenden wir nur bei sehr schlechter Sicht."
         },
         {
           "id": "das-bremslicht",
           "de": "das Bremslicht",
-          "ru": "стоп-сигнал"
+          "ru": "стоп-сигнал",
+          "sentenceDe": "Das Bremslicht warnt den Verkehr hinter uns."
         },
         {
           "id": "das-schlusslicht",
           "de": "das Schlusslicht",
-          "ru": "задний габаритный огонь"
+          "ru": "задний габаритный огонь",
+          "sentenceDe": "Bei Dunkelheit muss das Schlusslicht eingeschaltet sein."
         },
         {
           "id": "die-kennzeichenbeleuchtung",
           "de": "die Kennzeichenbeleuchtung",
-          "ru": "подсветка номерного знака"
+          "ru": "подсветка номерного знака",
+          "sentenceDe": "Die Kennzeichenbeleuchtung muss hinten funktionieren."
         },
         {
           "id": "der-rueckstrahler",
           "de": "der Rückstrahler",
-          "ru": "светоотражатель; катафот"
+          "ru": "светоотражатель; катафот",
+          "sentenceDe": "Der Rückstrahler macht das Fahrzeug im Dunkeln besser sichtbar."
         },
         {
           "id": "die-kontrollleuchte",
           "de": "die Kontrollleuchte",
-          "ru": "контрольный индикатор на панели"
+          "ru": "контрольный индикатор на панели",
+          "sentenceDe": "Eine rote Kontrollleuchte beachten wir sofort."
         },
         {
           "id": "die-warnleuchte",
           "de": "die Warnleuchte",
-          "ru": "предупреждающий индикатор"
+          "ru": "предупреждающий индикатор",
+          "sentenceDe": "Wenn eine Warnleuchte aufleuchtet, prüfen wir die Bedeutung in der Anleitung."
         },
         {
           "id": "die-heizbare-heckscheibe",
           "de": "die Heckscheibenheizung",
-          "ru": "обогрев заднего стекла"
+          "ru": "обогрев заднего стекла",
+          "sentenceDe": "Bei beschlagener Scheibe schalten wir die Heckscheibenheizung ein."
         },
         {
           "id": "die-lueftung",
           "de": "die Lüftung",
-          "ru": "вентиляция"
+          "ru": "вентиляция",
+          "sentenceDe": "Mit der Lüftung halten wir die Windschutzscheibe frei."
         },
         {
           "id": "das-geblase",
           "de": "das Gebläse",
-          "ru": "вентилятор системы отопления и вентиляции"
+          "ru": "вентилятор системы отопления и вентиляции",
+          "sentenceDe": "Das Gebläse verteilt die warme Luft im Innenraum."
         }
       ]
     },
@@ -516,77 +607,92 @@
         {
           "id": "der-reifen",
           "de": "der Reifen",
-          "ru": "шина"
+          "ru": "шина",
+          "sentenceDe": "Vor der Fahrt prüfen wir jeden Reifen auf sichtbare Schäden."
         },
         {
           "id": "das-rad",
           "de": "das Rad",
-          "ru": "колесо"
+          "ru": "колесо",
+          "sentenceDe": "Das Rad muss fest am Fahrzeug montiert sein."
         },
         {
           "id": "die-laufflaeche",
           "de": "die Lauffläche",
-          "ru": "протектор; рабочая поверхность шины"
+          "ru": "протектор; рабочая поверхность шины",
+          "sentenceDe": "Die Lauffläche darf keine tiefen Risse aufweisen."
         },
         {
           "id": "das-reifenprofil",
           "de": "das Reifenprofil",
-          "ru": "рисунок протектора"
+          "ru": "рисунок протектора",
+          "sentenceDe": "Das Reifenprofil sorgt für Halt auf der Fahrbahn."
         },
         {
           "id": "die-profiltiefe",
           "de": "die Profiltiefe",
-          "ru": "глубина протектора"
+          "ru": "глубина протектора",
+          "sentenceDe": "Die Profiltiefe messen wir an mehreren Stellen des Reifens."
         },
         {
           "id": "der-profiltiefenmesser",
           "de": "der Profiltiefenmesser",
-          "ru": "измеритель глубины протектора"
+          "ru": "измеритель глубины протектора",
+          "sentenceDe": "Mit dem Profiltiefenmesser kontrollieren wir die Reifen."
         },
         {
           "id": "der-reifendruck",
           "de": "der Reifendruck",
-          "ru": "давление в шинах"
+          "ru": "давление в шинах",
+          "sentenceDe": "Den Reifendruck kontrollieren wir nach den Angaben des Herstellers."
         },
         {
           "id": "das-reifendruckmessgeraet",
           "de": "das Reifendruckmessgerät",
-          "ru": "манометр для измерения давления в шинах"
+          "ru": "манометр для измерения давления в шинах",
+          "sentenceDe": "Mit dem Reifendruckmessgerät prüfen wir den Luftdruck."
         },
         {
           "id": "das-ventil",
           "de": "das Ventil",
-          "ru": "ниппель; вентиль шины"
+          "ru": "ниппель; вентиль шины",
+          "sentenceDe": "Am Ventil schließen wir das Messgerät für den Reifendruck an."
         },
         {
           "id": "die-reifenflanke",
           "de": "die Reifenflanke",
-          "ru": "боковина шины"
+          "ru": "боковина шины",
+          "sentenceDe": "Die Reifenflanke prüfen wir auf Schnitte und Beulen."
         },
         {
           "id": "der-reifenschaden",
           "de": "der Reifenschaden",
-          "ru": "повреждение шины"
+          "ru": "повреждение шины",
+          "sentenceDe": "Einen Reifenschaden lassen wir vor der Weiterfahrt prüfen."
         },
         {
           "id": "der-luftdruck",
           "de": "der Luftdruck",
-          "ru": "давление воздуха"
+          "ru": "давление воздуха",
+          "sentenceDe": "Der Luftdruck soll den Angaben im Fahrzeug entsprechen."
         },
         {
           "id": "das-hauptprofil",
           "de": "das Hauptprofil",
-          "ru": "основной рисунок протектора"
+          "ru": "основной рисунок протектора",
+          "sentenceDe": "Die Mindesttiefe wird im Hauptprofil des Reifens gemessen."
         },
         {
           "id": "die-mindestprofiltiefe",
           "de": "die Mindestprofiltiefe",
-          "ru": "минимальная глубина протектора"
+          "ru": "минимальная глубина протектора",
+          "sentenceDe": "Die gesetzliche Mindestprofiltiefe beträgt 1,6 Millimeter."
         },
         {
           "id": "der-winterreifen",
           "de": "der Winterreifen",
-          "ru": "зимняя шина"
+          "ru": "зимняя шина",
+          "sentenceDe": "Bei winterlichen Straßenverhältnissen brauchen wir geeignete Winterreifen."
         }
       ]
     },
@@ -599,62 +705,74 @@
         {
           "id": "der-motoroelstand",
           "de": "der Motorölstand",
-          "ru": "уровень моторного масла"
+          "ru": "уровень моторного масла",
+          "sentenceDe": "Den Motorölstand kontrollieren wir nach der Betriebsanleitung."
         },
         {
           "id": "das-motoroel",
           "de": "das Motoröl",
-          "ru": "моторное масло"
+          "ru": "моторное масло",
+          "sentenceDe": "Das Motoröl schmiert die beweglichen Teile des Motors."
         },
         {
           "id": "der-oelmessstab",
           "de": "der Ölmessstab",
-          "ru": "масляный щуп"
+          "ru": "масляный щуп",
+          "sentenceDe": "Mit dem Ölmessstab kontrollieren wir den Ölstand."
         },
         {
           "id": "das-kuehlmittel",
           "de": "das Kühlmittel",
-          "ru": "охлаждающая жидкость"
+          "ru": "охлаждающая жидкость",
+          "sentenceDe": "Das Kühlmittel schützt den Motor vor Überhitzung."
         },
         {
           "id": "der-kuehlmittelbehaelter",
           "de": "der Kühlmittelbehälter",
-          "ru": "бачок охлаждающей жидкости"
+          "ru": "бачок охлаждающей жидкости",
+          "sentenceDe": "Der Kühlmittelbehälter befindet sich im Motorraum."
         },
         {
           "id": "der-ausgleichsbehaelter",
           "de": "der Ausgleichsbehälter",
-          "ru": "расширительный бачок"
+          "ru": "расширительный бачок",
+          "sentenceDe": "Der Ausgleichsbehälter hat Markierungen für den Füllstand."
         },
         {
           "id": "die-bremsfluessigkeit",
           "de": "die Bremsflüssigkeit",
-          "ru": "тормозная жидкость"
+          "ru": "тормозная жидкость",
+          "sentenceDe": "Die Bremsflüssigkeit kontrollieren wir am vorgesehenen Behälter."
         },
         {
           "id": "der-bremsfluessigkeitsbehaelter",
           "de": "der Bremsflüssigkeitsbehälter",
-          "ru": "бачок тормозной жидкости"
+          "ru": "бачок тормозной жидкости",
+          "sentenceDe": "Der Bremsflüssigkeitsbehälter muss gut verschlossen sein."
         },
         {
           "id": "die-scheibenwaschfluessigkeit",
           "de": "die Scheibenwaschflüssigkeit",
-          "ru": "жидкость стеклоомывателя"
+          "ru": "жидкость стеклоомывателя",
+          "sentenceDe": "Die Scheibenwaschflüssigkeit füllen wir bei Bedarf nach."
         },
         {
           "id": "der-messstab",
           "de": "der Messstab",
-          "ru": "измерительный щуп"
+          "ru": "измерительный щуп",
+          "sentenceDe": "Der Messstab zeigt, ob genügend Motoröl vorhanden ist."
         },
         {
           "id": "die-markierung",
           "de": "die Markierung",
-          "ru": "метка"
+          "ru": "метка",
+          "sentenceDe": "Der Flüssigkeitsstand muss zwischen der unteren und oberen Markierung liegen."
         },
         {
           "id": "bei-kaltem-motor",
           "de": "bei kaltem Motor",
-          "ru": "при холодном двигателе"
+          "ru": "при холодном двигателе",
+          "sentenceDe": "Den Kühlmittelstand prüfen wir nur bei kaltem Motor."
         }
       ]
     },
@@ -667,72 +785,86 @@
         {
           "id": "die-sicherheitskontrolle",
           "de": "die Sicherheitskontrolle",
-          "ru": "проверка отдельных элементов безопасности автомобиля"
+          "ru": "проверка отдельных элементов безопасности автомобиля",
+          "sentenceDe": "Vor der Fahrt gehört eine kurze Sicherheitskontrolle dazu."
         },
         {
           "id": "die-fahrtechnische-vorbereitung",
           "de": "die fahrtechnische Vorbereitung",
-          "ru": "подготовка автомобиля и водителя к поездке"
+          "ru": "подготовка автомобиля и водителя к поездке",
+          "sentenceDe": "Die fahrtechnische Vorbereitung umfasst Sitz, Spiegel und Sicherheitsgurt."
         },
         {
           "id": "das-warndreieck",
           "de": "das Warndreieck",
-          "ru": "аварийный знак"
+          "ru": "аварийный знак",
+          "sentenceDe": "Bei einer Panne stellen wir das Warndreieck in ausreichendem Abstand auf."
         },
         {
           "id": "die-warnweste",
           "de": "die Warnweste",
-          "ru": "светоотражающий жилет"
+          "ru": "светоотражающий жилет",
+          "sentenceDe": "Bei einer Panne ziehe ich vor dem Aussteigen die Warnweste an."
         },
         {
           "id": "der-verbandkasten",
           "de": "der Verbandkasten",
-          "ru": "автомобильная аптечка"
+          "ru": "автомобильная аптечка",
+          "sentenceDe": "Der Verbandkasten muss im Fahrzeug vorhanden sein."
         },
         {
           "id": "die-beschaedigung",
           "de": "die Beschädigung",
-          "ru": "повреждение"
+          "ru": "повреждение",
+          "sentenceDe": "An der Windschutzscheibe darf keine gefährliche Beschädigung sein."
         },
         {
           "id": "vorhanden",
           "de": "vorhanden",
-          "ru": "имеющийся; присутствующий"
+          "ru": "имеющийся; присутствующий",
+          "sentenceDe": "Das Warndreieck muss im Auto vorhanden sein."
         },
         {
           "id": "sauber",
           "de": "sauber",
-          "ru": "чистый"
+          "ru": "чистый",
+          "sentenceDe": "Die Windschutzscheibe muss sauber und frei sein."
         },
         {
           "id": "sichtbar",
           "de": "sichtbar",
-          "ru": "видимый"
+          "ru": "видимый",
+          "sentenceDe": "Das Kennzeichen muss von außen gut sichtbar sein."
         },
         {
           "id": "pruefen",
           "de": "prüfen",
-          "ru": "проверять"
+          "ru": "проверять",
+          "sentenceDe": "Vor der Fahrt müssen wir die Beleuchtung prüfen."
         },
         {
           "id": "zeigen",
           "de": "zeigen",
-          "ru": "показывать"
+          "ru": "показывать",
+          "sentenceDe": "Können Sie mir bitte zeigen, wo das Warndreieck liegt?"
         },
         {
           "id": "einschalten",
           "de": "einschalten",
-          "ru": "включать"
+          "ru": "включать",
+          "sentenceDe": "Bei Dunkelheit müssen wir das Abblendlicht einschalten."
         },
         {
           "id": "ausschalten",
           "de": "ausschalten",
-          "ru": "выключать"
+          "ru": "выключать",
+          "sentenceDe": "Nach dem Halten können Sie den Motor ausschalten."
         },
         {
           "id": "einstellen",
           "de": "einstellen",
-          "ru": "настраивать; регулировать"
+          "ru": "настраивать; регулировать",
+          "sentenceDe": "Vor der Fahrt müssen Sie Sitz und Spiegel einstellen."
         }
       ]
     },
@@ -745,182 +877,218 @@
         {
           "id": "command-next-street-left",
           "de": "Bitte biegen Sie an der nächsten Straße links ab.",
-          "ru": "Пожалуйста, поверните налево на следующей улице."
+          "ru": "Пожалуйста, поверните налево на следующей улице.",
+          "sentenceDe": "Der Prüfer sagt: „Bitte biegen Sie an der nächsten Straße links ab.“"
         },
         {
           "id": "command-next-intersection-right",
           "de": "An der nächsten Kreuzung bitte rechts abbiegen.",
-          "ru": "На следующем перекрёстке поверните, пожалуйста, направо."
+          "ru": "На следующем перекрёстке поверните, пожалуйста, направо.",
+          "sentenceDe": "Der Prüfer sagt: „An der nächsten Kreuzung bitte rechts abbiegen.“"
         },
         {
           "id": "command-go-straight",
           "de": "Fahren Sie bitte geradeaus weiter.",
-          "ru": "Пожалуйста, продолжайте ехать прямо."
+          "ru": "Пожалуйста, продолжайте ехать прямо.",
+          "sentenceDe": "Der Prüfer sagt: „Fahren Sie bitte geradeaus weiter.“"
         },
         {
           "id": "command-slight-left",
           "de": "Halten Sie sich leicht links.",
-          "ru": "Держитесь немного левее."
+          "ru": "Держитесь немного левее.",
+          "sentenceDe": "Der Prüfer sagt: „Halten Sie sich leicht links.“"
         },
         {
           "id": "command-slight-right",
           "de": "Halten Sie sich leicht rechts.",
-          "ru": "Держитесь немного правее."
+          "ru": "Держитесь немного правее.",
+          "sentenceDe": "Der Prüfer sagt: „Halten Sie sich leicht rechts.“"
         },
         {
           "id": "command-follow-main-road",
           "de": "Folgen Sie bitte der Vorfahrtstraße.",
-          "ru": "Пожалуйста, следуйте по главной дороге."
+          "ru": "Пожалуйста, следуйте по главной дороге.",
+          "sentenceDe": "Der Prüfer sagt: „Folgen Sie bitte der Vorfahrtstraße.“"
         },
         {
           "id": "command-follow-signs",
           "de": "Folgen Sie den Schildern in Richtung Zentrum.",
-          "ru": "Следуйте по указателям в направлении центра."
+          "ru": "Следуйте по указателям в направлении центра.",
+          "sentenceDe": "Der Prüfer sagt: „Folgen Sie den Schildern in Richtung Zentrum.“"
         },
         {
           "id": "command-first-roundabout-exit",
           "de": "Nehmen Sie im Kreisverkehr die erste Ausfahrt.",
-          "ru": "На круговом движении съедьте на первом съезде."
+          "ru": "На круговом движении съедьте на первом съезде.",
+          "sentenceDe": "Der Prüfer sagt: „Nehmen Sie im Kreisverkehr die erste Ausfahrt.“"
         },
         {
           "id": "command-second-roundabout-exit",
           "de": "Nehmen Sie im Kreisverkehr die zweite Ausfahrt.",
-          "ru": "На круговом движении съедьте на втором съезде."
+          "ru": "На круговом движении съедьте на втором съезде.",
+          "sentenceDe": "Der Prüfer sagt: „Nehmen Sie im Kreisverkehr die zweite Ausfahrt.“"
         },
         {
           "id": "command-third-roundabout-exit",
           "de": "Nehmen Sie im Kreisverkehr die dritte Ausfahrt.",
-          "ru": "На круговом движении съедьте на третьем съезде."
+          "ru": "На круговом движении съедьте на третьем съезде.",
+          "sentenceDe": "Der Prüfer sagt: „Nehmen Sie im Kreisverkehr die dritte Ausfahrt.“"
         },
         {
           "id": "command-enter-highway",
           "de": "Fahren Sie an der nächsten Auffahrt auf die Autobahn.",
-          "ru": "На следующем въезде выезжайте на автобан."
+          "ru": "На следующем въезде выезжайте на автобан.",
+          "sentenceDe": "Der Prüfer sagt: „Fahren Sie an der nächsten Auffahrt auf die Autobahn.“"
         },
         {
           "id": "command-exit-highway",
           "de": "Fahren Sie an der nächsten Ausfahrt von der Autobahn ab.",
-          "ru": "Съедьте с автобана на следующем съезде."
+          "ru": "Съедьте с автобана на следующем съезде.",
+          "sentenceDe": "Der Prüfer sagt: „Fahren Sie an der nächsten Ausfahrt von der Autobahn ab.“"
         },
         {
           "id": "command-highway-direction",
           "de": "Fahren Sie auf der Autobahn in Richtung München.",
-          "ru": "Езжайте по автобану в направлении Мюнхена."
+          "ru": "Езжайте по автобану в направлении Мюнхена.",
+          "sentenceDe": "Der Prüfer sagt: „Fahren Sie auf der Autobahn in Richtung München.“"
         },
         {
           "id": "command-change-lane",
           "de": "Wechseln Sie bitte auf den rechten Fahrstreifen.",
-          "ru": "Перестройтесь, пожалуйста, на правую полосу."
+          "ru": "Перестройтесь, пожалуйста, на правую полосу.",
+          "sentenceDe": "Der Prüfer sagt: „Wechseln Sie bitte auf den rechten Fahrstreifen.“"
         },
         {
           "id": "command-merge",
           "de": "Ordnen Sie sich bitte in den fließenden Verkehr ein.",
-          "ru": "Встройтесь, пожалуйста, в движущийся поток."
+          "ru": "Встройтесь, пожалуйста, в движущийся поток.",
+          "sentenceDe": "Der Prüfer sagt: „Ordnen Sie sich bitte in den fließenden Verkehr ein.“"
         },
         {
           "id": "command-next-opportunity-turn",
           "de": "Biegen Sie bei der nächsten passenden Gelegenheit links ab.",
-          "ru": "Поверните налево при первой подходящей возможности."
+          "ru": "Поверните налево при первой подходящей возможности.",
+          "sentenceDe": "Der Prüfer sagt: „Biegen Sie bei der nächsten passenden Gelegenheit links ab.“"
         },
         {
           "id": "command-find-turnaround",
           "de": "Suchen Sie bitte eine geeignete Stelle zum Wenden.",
-          "ru": "Найдите, пожалуйста, подходящее место для разворота."
+          "ru": "Найдите, пожалуйста, подходящее место для разворота.",
+          "sentenceDe": "Der Prüfer sagt: „Suchen Sie bitte eine geeignete Stelle zum Wenden.“"
         },
         {
           "id": "command-turn-around",
           "de": "Wenden Sie bitte bei nächster Gelegenheit.",
-          "ru": "Развернитесь, пожалуйста, при первой возможности."
+          "ru": "Развернитесь, пожалуйста, при первой возможности.",
+          "sentenceDe": "Der Prüfer sagt: „Wenden Sie bitte bei nächster Gelegenheit.“"
         },
         {
           "id": "command-pull-over",
           "de": "Halten Sie bitte bei nächster Gelegenheit am rechten Fahrbahnrand an.",
-          "ru": "Остановитесь, пожалуйста, при первой возможности у правого края проезжей части."
+          "ru": "Остановитесь, пожалуйста, при первой возможности у правого края проезжей части.",
+          "sentenceDe": "Der Prüfer sagt: „Halten Sie bitte bei nächster Gelegenheit am rechten Fahrbahnrand an.“"
         },
         {
           "id": "command-stop-safe",
           "de": "Halten Sie bitte an einer geeigneten Stelle an.",
-          "ru": "Остановитесь, пожалуйста, в подходящем месте."
+          "ru": "Остановитесь, пожалуйста, в подходящем месте.",
+          "sentenceDe": "Der Prüfer sagt: „Halten Sie bitte an einer geeigneten Stelle an.“"
         },
         {
           "id": "command-park-behind-car",
           "de": "Parken Sie bitte hinter dem blauen Fahrzeug ein.",
-          "ru": "Припаркуйтесь, пожалуйста, позади синего автомобиля."
+          "ru": "Припаркуйтесь, пожалуйста, позади синего автомобиля.",
+          "sentenceDe": "Der Prüfer sagt: „Parken Sie bitte hinter dem blauen Fahrzeug ein.“"
         },
         {
           "id": "command-park-between-cars",
           "de": "Parken Sie bitte rückwärts zwischen den beiden Fahrzeugen ein.",
-          "ru": "Припаркуйтесь, пожалуйста, задним ходом между двумя автомобилями."
+          "ru": "Припаркуйтесь, пожалуйста, задним ходом между двумя автомобилями.",
+          "sentenceDe": "Der Prüfer sagt: „Parken Sie bitte rückwärts zwischen den beiden Fahrzeugen ein.“"
         },
         {
           "id": "command-park-parallel",
           "de": "Parken Sie bitte längs am rechten Fahrbahnrand ein.",
-          "ru": "Припаркуйтесь, пожалуйста, параллельно у правого края проезжей части."
+          "ru": "Припаркуйтесь, пожалуйста, параллельно у правого края проезжей части.",
+          "sentenceDe": "Der Prüfer sagt: „Parken Sie bitte längs am rechten Fahrbahnrand ein.“"
         },
         {
           "id": "command-park-forward",
           "de": "Parken Sie bitte vorwärts in der Parklücke ein.",
-          "ru": "Припаркуйтесь, пожалуйста, передом на парковочное место."
+          "ru": "Припаркуйтесь, пожалуйста, передом на парковочное место.",
+          "sentenceDe": "Der Prüfer sagt: „Parken Sie bitte vorwärts in der Parklücke ein.“"
         },
         {
           "id": "command-park-angled",
           "de": "Parken Sie bitte vorwärts in der schrägen Parklücke ein.",
-          "ru": "Припаркуйтесь, пожалуйста, передом на место для диагональной парковки."
+          "ru": "Припаркуйтесь, пожалуйста, передом на место для диагональной парковки.",
+          "sentenceDe": "Der Prüfer sagt: „Parken Sie bitte vorwärts in der schrägen Parklücke ein.“"
         },
         {
           "id": "command-park-reverse",
           "de": "Parken Sie bitte rückwärts in der Parklücke ein.",
-          "ru": "Припаркуйтесь, пожалуйста, задним ходом на парковочное место."
+          "ru": "Припаркуйтесь, пожалуйста, задним ходом на парковочное место.",
+          "sentenceDe": "Der Prüfer sagt: „Parken Sie bitte rückwärts in der Parklücke ein.“"
         },
         {
           "id": "command-reverse",
           "de": "Fahren Sie bitte langsam rückwärts.",
-          "ru": "Пожалуйста, медленно сдайте назад."
+          "ru": "Пожалуйста, медленно сдайте назад.",
+          "sentenceDe": "Der Prüfer sagt: „Fahren Sie bitte langsam rückwärts.“"
         },
         {
           "id": "command-reverse-right-into-driveway",
           "de": "Fahren Sie bitte rückwärts nach rechts in die Einfahrt.",
-          "ru": "Сдайте, пожалуйста, задним ходом направо во въезд."
+          "ru": "Сдайте, пожалуйста, задним ходом направо во въезд.",
+          "sentenceDe": "Der Prüfer sagt: „Fahren Sie bitte rückwärts nach rechts in die Einfahrt.“"
         },
         {
           "id": "command-reverse-left",
           "de": "Fahren Sie langsam rückwärts und lenken Sie nach links.",
-          "ru": "Медленно сдавайте назад и поворачивайте руль налево."
+          "ru": "Медленно сдавайте назад и поворачивайте руль налево.",
+          "sentenceDe": "Der Prüfer sagt: „Fahren Sie langsam rückwärts und lenken Sie nach links.“"
         },
         {
           "id": "command-reverse-right",
           "de": "Fahren Sie langsam rückwärts und lenken Sie nach rechts.",
-          "ru": "Медленно сдавайте назад и поворачивайте руль направо."
+          "ru": "Медленно сдавайте назад и поворачивайте руль направо.",
+          "sentenceDe": "Der Prüfer sagt: „Fahren Sie langsam rückwärts und lenken Sie nach rechts.“"
         },
         {
           "id": "command-emergency-stop",
           "de": "Führen Sie bitte eine Gefahrenbremsung durch.",
-          "ru": "Выполните, пожалуйста, экстренное торможение."
+          "ru": "Выполните, пожалуйста, экстренное торможение.",
+          "sentenceDe": "Der Prüfer sagt: „Führen Sie bitte eine Gefahrenbremsung durch.“"
         },
         {
           "id": "command-drive-on",
           "de": "Wenn es sicher ist, fahren Sie bitte weiter.",
-          "ru": "Когда будет безопасно, пожалуйста, продолжайте движение."
+          "ru": "Когда будет безопасно, пожалуйста, продолжайте движение.",
+          "sentenceDe": "Der Prüfer sagt: „Wenn es sicher ist, fahren Sie bitte weiter.“"
         },
         {
           "id": "command-observe-crossing",
           "de": "Achten Sie bitte auf den Fußgängerüberweg.",
-          "ru": "Пожалуйста, следите за пешеходным переходом."
+          "ru": "Пожалуйста, следите за пешеходным переходом.",
+          "sentenceDe": "Der Prüfer sagt: „Achten Sie bitte auf den Fußgängerüberweg.“"
         },
         {
           "id": "command-observe-priority",
           "de": "Achten Sie bitte auf die Vorfahrt von rechts.",
-          "ru": "Пожалуйста, обратите внимание на помеху справа."
+          "ru": "Пожалуйста, обратите внимание на помеху справа.",
+          "sentenceDe": "Der Prüfer sagt: „Achten Sie bitte auf die Vorfahrt von rechts.“"
         },
         {
           "id": "command-choose-route",
           "de": "Fahren Sie bitte in Richtung Bahnhof.",
-          "ru": "Езжайте, пожалуйста, в направлении вокзала."
+          "ru": "Езжайте, пожалуйста, в направлении вокзала.",
+          "sentenceDe": "Der Prüfer sagt: „Fahren Sie bitte in Richtung Bahnhof.“"
         },
         {
           "id": "command-no-route",
           "de": "Fahren Sie bitte selbstständig weiter, bis ich Ihnen etwas anderes sage.",
-          "ru": "Продолжайте ехать самостоятельно, пока я не скажу иначе."
+          "ru": "Продолжайте ехать самостоятельно, пока я не скажу иначе.",
+          "sentenceDe": "Der Prüfer sagt: „Fahren Sie bitte selbstständig weiter, bis ich Ihnen etwas anderes sage.“"
         }
       ]
     },
@@ -933,177 +1101,212 @@
         {
           "id": "question-tire-check",
           "de": "Wie können Sie die Reifen kontrollieren?",
-          "ru": "Как можно проверить шины?"
+          "ru": "Как можно проверить шины?",
+          "sentenceDe": "Der Prüfer fragt: „Wie können Sie die Reifen kontrollieren?“"
         },
         {
           "id": "answer-tire-condition",
           "de": "Ich prüfe die Reifen auf sichtbare Schäden und kontrolliere den Reifendruck.",
-          "ru": "Я проверяю шины на видимые повреждения и проверяю давление."
+          "ru": "Я проверяю шины на видимые повреждения и проверяю давление.",
+          "sentenceDe": "Ich antworte: „Ich prüfe die Reifen auf sichtbare Schäden und kontrolliere den Reifendruck.“"
         },
         {
           "id": "question-tread-depth",
           "de": "Wie prüfen Sie die Profiltiefe?",
-          "ru": "Как проверить глубину протектора?"
+          "ru": "Как проверить глубину протектора?",
+          "sentenceDe": "Der Prüfer fragt: „Wie prüfen Sie die Profiltiefe?“"
         },
         {
           "id": "answer-tread-depth-gauge",
           "de": "Ich messe die Profiltiefe mit einem Profiltiefenmesser in den breiten Rillen des Hauptprofils und an mehreren Stellen am Reifenumfang.",
-          "ru": "Я измеряю глубину протектора специальным измерителем в широких канавках основного профиля и в нескольких местах по окружности шины."
+          "ru": "Я измеряю глубину протектора специальным измерителем в широких канавках основного профиля и в нескольких местах по окружности шины.",
+          "sentenceDe": "Ich antworte: „Ich messe die Profiltiefe mit einem Profiltiefenmesser in den breiten Rillen des Hauptprofils und an mehreren Stellen am Reifenumfang.“"
         },
         {
           "id": "answer-tread-depth-legal",
           "de": "Die gesetzliche Mindestprofiltiefe des Hauptprofils beträgt 1,6 Millimeter.",
-          "ru": "Законный минимум глубины основного профиля составляет 1,6 миллиметра."
+          "ru": "Законный минимум глубины основного профиля составляет 1,6 миллиметра.",
+          "sentenceDe": "Ich antworte: „Die gesetzliche Mindestprofiltiefe des Hauptprofils beträgt 1,6 Millimeter.“"
         },
         {
           "id": "question-tire-damage",
           "de": "Worauf achten Sie bei den Reifen?",
-          "ru": "На что вы обращаете внимание при проверке шин?"
+          "ru": "На что вы обращаете внимание при проверке шин?",
+          "sentenceDe": "Der Prüfer fragt: „Worauf achten Sie bei den Reifen?“"
         },
         {
           "id": "answer-tire-damage",
           "de": "Ich achte auf Schäden, Fremdkörper, Risse und ausreichende Profiltiefe.",
-          "ru": "Я проверяю, нет ли повреждений, посторонних предметов и трещин, и достаточно ли глубокий протектор."
+          "ru": "Я проверяю, нет ли повреждений, посторонних предметов и трещин, и достаточно ли глубокий протектор.",
+          "sentenceDe": "Ich antworte: „Ich achte auf Schäden, Fremdkörper, Risse und ausreichende Profiltiefe.“"
         },
         {
           "id": "question-tire-pressure",
           "de": "Wo finden Sie den richtigen Reifendruck?",
-          "ru": "Где найти правильное давление в шинах?"
+          "ru": "Где найти правильное давление в шинах?",
+          "sentenceDe": "Der Prüfer fragt: „Wo finden Sie den richtigen Reifendruck?“"
         },
         {
           "id": "answer-tire-pressure",
           "de": "Die Angaben stehen meist in der Betriebsanleitung oder auf einem Aufkleber am Fahrzeug.",
-          "ru": "Значения обычно указаны в руководстве по эксплуатации или на наклейке в автомобиле."
+          "ru": "Значения обычно указаны в руководстве по эксплуатации или на наклейке в автомобиле.",
+          "sentenceDe": "Ich antworte: „Die Angaben stehen meist in der Betriebsanleitung oder auf einem Aufkleber am Fahrzeug.“"
         },
         {
           "id": "question-oil",
           "de": "Wie kontrollieren Sie den Motorölstand?",
-          "ru": "Как проверить уровень моторного масла?"
+          "ru": "Как проверить уровень моторного масла?",
+          "sentenceDe": "Der Prüfer fragt: „Wie kontrollieren Sie den Motorölstand?“"
         },
         {
           "id": "answer-oil",
           "de": "Je nach Fahrzeug kontrolliere ich den Ölstand mit dem Messstab oder über die Anzeige im Fahrzeug.",
-          "ru": "В зависимости от автомобиля я проверяю уровень щупом или по показаниям системы автомобиля."
+          "ru": "В зависимости от автомобиля я проверяю уровень щупом или по показаниям системы автомобиля.",
+          "sentenceDe": "Ich antworte: „Je nach Fahrzeug kontrolliere ich den Ölstand mit dem Messstab oder über die Anzeige im Fahrzeug.“"
         },
         {
           "id": "answer-oil-dipstick",
           "de": "Das Fahrzeug steht eben, der Motor ist ausgeschaltet und ich beachte die Betriebsanleitung. Der Ölstand soll zwischen Minimum und Maximum liegen.",
-          "ru": "Автомобиль стоит ровно, двигатель выключен, а я следую руководству по эксплуатации. Уровень масла должен быть между минимумом и максимумом."
+          "ru": "Автомобиль стоит ровно, двигатель выключен, а я следую руководству по эксплуатации. Уровень масла должен быть между минимумом и максимумом.",
+          "sentenceDe": "Ich antworte: „Das Fahrzeug steht eben, der Motor ist ausgeschaltet und ich beachte die Betriebsanleitung. Der Ölstand soll zwischen Minimum und Maximum liegen.“"
         },
         {
           "id": "question-coolant-location",
           "de": "Wo befindet sich der Kühlmittelbehälter?",
-          "ru": "Где находится бачок охлаждающей жидкости?"
+          "ru": "Где находится бачок охлаждающей жидкости?",
+          "sentenceDe": "Der Prüfer fragt: „Wo befindet sich der Kühlmittelbehälter?“"
         },
         {
           "id": "answer-coolant-location",
           "de": "Er befindet sich im Motorraum; die genaue Position ist je nach Fahrzeug unterschiedlich.",
-          "ru": "Он находится в моторном отсеке; точное расположение зависит от автомобиля."
+          "ru": "Он находится в моторном отсеке; точное расположение зависит от автомобиля.",
+          "sentenceDe": "Ich antworte: „Er befindet sich im Motorraum; die genaue Position ist je nach Fahrzeug unterschiedlich.“"
         },
         {
           "id": "question-coolant-level",
           "de": "Wie kontrollieren Sie den Kühlmittelstand?",
-          "ru": "Как проверить уровень охлаждающей жидкости?"
+          "ru": "Как проверить уровень охлаждающей жидкости?",
+          "sentenceDe": "Der Prüfer fragt: „Wie kontrollieren Sie den Kühlmittelstand?“"
         },
         {
           "id": "answer-coolant-level",
           "de": "Ich prüfe den Stand am Behälter zwischen den Markierungen, nur bei kaltem Motor.",
-          "ru": "Я проверяю уровень по меткам на бачке и только при холодном двигателе."
+          "ru": "Я проверяю уровень по меткам на бачке и только при холодном двигателе.",
+          "sentenceDe": "Ich antworte: „Ich prüfe den Stand am Behälter zwischen den Markierungen, nur bei kaltem Motor.“"
         },
         {
           "id": "warning-hot-coolant",
           "de": "Den Verschluss des Kühlmittelbehälters öffne ich niemals bei heißem Motor.",
-          "ru": "Я никогда не открываю крышку бачка охлаждающей жидкости при горячем двигателе."
+          "ru": "Я никогда не открываю крышку бачка охлаждающей жидкости при горячем двигателе.",
+          "sentenceDe": "Ich antworte: „Den Verschluss des Kühlmittelbehälters öffne ich niemals bei heißem Motor.“"
         },
         {
           "id": "question-brake-fluid",
           "de": "Wo kontrollieren Sie die Bremsflüssigkeit?",
-          "ru": "Где проверяют тормозную жидкость?"
+          "ru": "Где проверяют тормозную жидкость?",
+          "sentenceDe": "Der Prüfer fragt: „Wo kontrollieren Sie die Bremsflüssigkeit?“"
         },
         {
           "id": "answer-brake-fluid",
           "de": "Ich prüfe den Stand am Bremsflüssigkeitsbehälter anhand der Markierungen.",
-          "ru": "Я проверяю уровень по отметкам на бачке тормозной жидкости."
+          "ru": "Я проверяю уровень по отметкам на бачке тормозной жидкости.",
+          "sentenceDe": "Ich antworte: „Ich prüfe den Stand am Bremsflüssigkeitsbehälter anhand der Markierungen.“"
         },
         {
           "id": "question-washer-fluid",
           "de": "Wo füllen Sie Scheibenwaschflüssigkeit nach?",
-          "ru": "Куда доливают жидкость стеклоомывателя?"
+          "ru": "Куда доливают жидкость стеклоомывателя?",
+          "sentenceDe": "Der Prüfer fragt: „Wo füllen Sie Scheibenwaschflüssigkeit nach?“"
         },
         {
           "id": "answer-washer-fluid",
           "de": "Sie wird in den dafür vorgesehenen Behälter im Motorraum gefüllt.",
-          "ru": "Её заливают в предназначенный для этого бачок в моторном отсеке."
+          "ru": "Её заливают в предназначенный для этого бачок в моторном отсеке.",
+          "sentenceDe": "Ich antworte: „Sie wird in den dafür vorgesehenen Behälter im Motorraum gefüllt.“"
         },
         {
           "id": "question-lights",
           "de": "Wie prüfen Sie, ob die Beleuchtung funktioniert?",
-          "ru": "Как проверить, работает ли освещение?"
+          "ru": "Как проверить, работает ли освещение?",
+          "sentenceDe": "Der Prüfer fragt: „Wie prüfen Sie, ob die Beleuchtung funktioniert?“"
         },
         {
           "id": "answer-lights",
           "de": "Ich schalte die jeweilige Beleuchtung ein und kontrolliere sie außen am Fahrzeug.",
-          "ru": "Я включаю нужные огни и проверяю их снаружи автомобиля."
+          "ru": "Я включаю нужные огни и проверяю их снаружи автомобиля.",
+          "sentenceDe": "Ich antworte: „Ich schalte die jeweilige Beleuchtung ein und kontrolliere sie außen am Fahrzeug.“"
         },
         {
           "id": "question-brake-lights",
           "de": "Wie können Sie die Bremsleuchten kontrollieren?",
-          "ru": "Как можно проверить стоп-сигналы?"
+          "ru": "Как можно проверить стоп-сигналы?",
+          "sentenceDe": "Der Prüfer fragt: „Wie können Sie die Bremsleuchten kontrollieren?“"
         },
         {
           "id": "answer-brake-lights",
           "de": "Ich bitte eine zweite Person um Hilfe oder nutze eine geeignete Spiegelung.",
-          "ru": "Я прошу помочь второго человека или использую подходящее отражение."
+          "ru": "Я прошу помочь второго человека или использую подходящее отражение.",
+          "sentenceDe": "Ich antworte: „Ich bitte eine zweite Person um Hilfe oder nutze eine geeignete Spiegelung.“"
         },
         {
           "id": "question-windshield",
           "de": "Was kontrollieren Sie an der Windschutzscheibe?",
-          "ru": "Что проверяют на лобовом стекле?"
+          "ru": "Что проверяют на лобовом стекле?",
+          "sentenceDe": "Der Prüfer fragt: „Was kontrollieren Sie an der Windschutzscheibe?“"
         },
         {
           "id": "answer-windshield",
           "de": "Ich achte auf ausreichende Sicht und auf Risse oder andere Beschädigungen.",
-          "ru": "Я проверяю, достаточно ли хороший обзор и нет ли трещин или других повреждений."
+          "ru": "Я проверяю, достаточно ли хороший обзор и нет ли трещин или других повреждений.",
+          "sentenceDe": "Ich antworte: „Ich achte auf ausreichende Sicht und auf Risse oder andere Beschädigungen.“"
         },
         {
           "id": "question-controls",
           "de": "Was stellen Sie vor Fahrtbeginn ein?",
-          "ru": "Что нужно настроить перед началом поездки?"
+          "ru": "Что нужно настроить перед началом поездки?",
+          "sentenceDe": "Der Prüfer fragt: „Was stellen Sie vor Fahrtbeginn ein?“"
         },
         {
           "id": "answer-controls",
           "de": "Ich stelle Sitz, Kopfstütze und Spiegel ein und lege den Sicherheitsgurt an.",
-          "ru": "Я настраиваю сиденье, подголовник и зеркала и пристёгиваюсь."
+          "ru": "Я настраиваю сиденье, подголовник и зеркала и пристёгиваюсь.",
+          "sentenceDe": "Ich antworte: „Ich stelle Sitz, Kopfstütze und Spiegel ein und lege den Sicherheitsgurt an.“"
         },
         {
           "id": "question-warning-lights",
           "de": "Was machen Sie, wenn eine Warnleuchte aufleuchtet?",
-          "ru": "Что вы сделаете, если загорится предупреждающий индикатор?"
+          "ru": "Что вы сделаете, если загорится предупреждающий индикатор?",
+          "sentenceDe": "Der Prüfer fragt: „Was machen Sie, wenn eine Warnleuchte aufleuchtet?“"
         },
         {
           "id": "answer-warning-lights",
           "de": "Ich beachte die Anzeige und die Betriebsanleitung und halte bei Bedarf sicher an.",
-          "ru": "Я обращаю внимание на индикатор и руководство по эксплуатации и при необходимости безопасно останавливаюсь."
+          "ru": "Я обращаю внимание на индикатор и руководство по эксплуатации и при необходимости безопасно останавливаюсь.",
+          "sentenceDe": "Ich antworte: „Ich beachte die Anzeige und die Betriebsanleitung und halte bei Bedarf sicher an.“"
         },
         {
           "id": "command-show-controls",
           "de": "Zeigen Sie mir bitte den Schalter für das Abblendlicht.",
-          "ru": "Покажите, пожалуйста, переключатель ближнего света."
+          "ru": "Покажите, пожалуйста, переключатель ближнего света.",
+          "sentenceDe": "Der Prüfer sagt: „Zeigen Sie mir bitte den Schalter für das Abblendlicht.“"
         },
         {
           "id": "command-switch-lights",
           "de": "Schalten Sie bitte das Fernlicht und anschließend die Warnblinkanlage ein.",
-          "ru": "Включите, пожалуйста, дальний свет, а затем аварийную сигнализацию."
+          "ru": "Включите, пожалуйста, дальний свет, а затем аварийную сигнализацию.",
+          "sentenceDe": "Der Prüfer sagt: „Schalten Sie bitte das Fernlicht und anschließend die Warnblinkanlage ein.“"
         },
         {
           "id": "command-operate-wipers",
           "de": "Schalten Sie bitte die Scheibenwischer und die Waschanlage ein.",
-          "ru": "Включите, пожалуйста, стеклоочистители и стеклоомыватель."
+          "ru": "Включите, пожалуйста, стеклоочистители и стеклоомыватель.",
+          "sentenceDe": "Der Prüfer sagt: „Schalten Sie bitte die Scheibenwischer und die Waschanlage ein.“"
         },
         {
           "id": "command-open-hood",
           "de": "Öffnen Sie bitte die Motorhaube.",
-          "ru": "Откройте, пожалуйста, капот."
+          "ru": "Откройте, пожалуйста, капот.",
+          "sentenceDe": "Der Prüfer sagt: „Öffnen Sie bitte die Motorhaube.“"
         }
       ]
     }
