@@ -13,6 +13,7 @@ interface AutoItem {
 
 interface AutoSection {
   id: string;
+  titleRu: string;
   items: AutoItem[];
 }
 
@@ -322,6 +323,8 @@ describe('Auto reader', () => {
 
     expect(harness.app.innerHTML).toContain('class="auto-topic-row"');
     expect(harness.app.innerHTML).toContain('data-action="auto-list-open"');
+    expect(harness.app.innerHTML).toContain('aria-label="Открыть список: ' + section.titleRu + '"');
+    expect(harness.app.innerHTML).toContain('<svg viewBox="0 0 24 24" aria-hidden="true"');
     harness.click('auto-list-open', { section: section.id });
 
     expect(harness.app.innerHTML).toContain('AUTO · СПИСОК');
