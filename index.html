@@ -44,7 +44,7 @@
     .eyebrow, .label { margin: 0 0 8px; color: var(--accent); font-size: 11px; font-weight: 800; letter-spacing: 1.1px; }
     h1 { margin: 0 0 8px; font-size: clamp(26px, 7vw, 32px); line-height: 1.18; letter-spacing: -.5px; }
     .body-copy { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.55; }
-    .level-tabs { display: flex; gap: 8px; overflow-x: auto; padding: 16px 0 4px; scrollbar-width: none; }
+    .level-tabs { display: flex; flex-wrap: wrap; gap: 8px; padding: 16px 0 4px; }
     .level-tabs::-webkit-scrollbar { display: none; }
     .tab { min-width: 62px; min-height: 44px; padding: 0 16px; border: 1px solid var(--border); border-radius: 24px; background: var(--surface); color: var(--muted); font-weight: 800; cursor: pointer; }
     .tab[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: #fff; }
@@ -53,12 +53,9 @@
     .level-heading span, .topic-meta { color: var(--muted); font-size: 12px; }
     .topic-card, .info-card, .exercise-card { border: 1px solid var(--border); border-radius: 16px; background: var(--surface); }
     .topic-card { display: block; width: 100%; margin: 0 0 10px; padding: 12px; text-align: left; cursor: pointer; transition: border-color .15s, transform .15s; }
-    .auto-topic-list { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px; }
-    .auto-topic-row { display: inline-flex; max-width: 100%; align-items: center; gap: 4px; }
-    .auto-topic-row .topic-card { display: inline-flex; width: auto; max-width: calc(100% - 44px); align-items: center; gap: 6px; margin: 0; padding: 7px 10px; border-radius: 999px; }
-    .auto-topic-row .topic-title { margin: 0; font-size: 13px; line-height: 1.3; }
-    .auto-topic-row .topic-rounds { flex: 0 0 auto; margin: 0; padding: 2px 5px; border-radius: 999px; background: #f5f7fb; font-size: 10px; white-space: nowrap; }
-    .topic-list-button { display: flex; width: 40px; height: 40px; flex: 0 0 40px; align-items: center; justify-content: center; padding: 8px; border: 1px solid var(--border); border-radius: 50%; background: var(--surface); color: var(--accent); cursor: pointer; touch-action: manipulation; }
+    .auto-topic-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; margin-bottom: 10px; }
+    .auto-topic-row .topic-card { margin: 0; }
+    .topic-list-button { display: flex; width: 40px; height: 40px; align-items: center; justify-content: center; padding: 8px; border: 1px solid var(--border); border-radius: 50%; background: var(--surface); color: var(--accent); cursor: pointer; touch-action: manipulation; }
     .topic-list-button svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; }
     .topic-list-button:active { transform: scale(.985); }
     .topic-card:active, .word:active, .button:active, .tab:active { transform: scale(.985); }
@@ -861,9 +858,10 @@ const matchSpeechAlternatives = function matchSpeechAlternatives(transcripts, op
           + '<section class="intro"><p class="eyebrow">ТВОЯ ПРАКТИКА</p><h1>Авто</h1><p class="body-copy">Учи слова и команды для практического экзамена. Слушай немецкое произношение и переходи к следующему элементу в своём темпе.</p></section>'
           + tabs
           + '<section aria-label="Темы авто"><div class="level-heading"><h2>Выбери тему</h2><span>' + AUTO_DATA.sections.length + ' тем</span></div>'
-          + '<div class="auto-topic-list">'
-          + AUTO_DATA.sections.map((section) => '<div class="auto-topic-row"><button class="topic-card" type="button" data-action="auto-open" data-section="' + escapeHtml(section.id) + '" aria-label="Начать тему: ' + escapeHtml(section.titleRu) + '"><span class="topic-title">' + escapeHtml(section.titleRu) + '</span><span class="topic-rounds" aria-label="Полных кругов: ' + getAutoRoundCount(section.id) + '">↻ ' + getAutoRoundCount(section.id) + '</span></button><button class="topic-list-button" type="button" data-action="auto-list-open" data-section="' + escapeHtml(section.id) + '" aria-label="Открыть список: ' + escapeHtml(section.titleRu) + '" title="Открыть список"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3.75h7l4 4v12.5H7a2 2 0 0 1-2-2v-12.5a2 2 0 0 1-2-2Z"/><path d="M14 3.75v4h4M9 12h6M9 15.5h6"/></svg></button></div>').join('')
-          + '</div>'
+          + AUTO_DATA.sections.map((section, index) => {
+            const itemLabel = section.type === 'vocabulary' ? 'слов и выражений' : 'фраз';
+            return '<div class="auto-topic-row"><button class="topic-card" type="button" data-action="auto-open" data-section="' + escapeHtml(section.id) + '"><span class="topic-top"><span class="topic-number">' + String(index + 1).padStart(2, '0') + '</span><span class="topic-meta">' + section.items.length + ' ' + itemLabel + '</span></span><span class="topic-title">' + escapeHtml(section.titleRu) + '</span><span class="topic-summary">' + escapeHtml(section.titleDe) + '</span><span class="topic-rounds">Кругов: ' + getAutoRoundCount(section.id) + '</span></button><button class="topic-list-button" type="button" data-action="auto-list-open" data-section="' + escapeHtml(section.id) + '" aria-label="Открыть список: ' + escapeHtml(section.titleRu) + '" title="Открыть список"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3.75h7l4 4v12.5H7a2 2 0 0 1-2-2v-12.5a2 2 0 0 1 2-2Z"/><path d="M14 3.75v4h4M9 12h6M9 15.5h6"/></svg></button></div>';
+          }).join('')
           + '</section><footer class="footer">На Samsung Galaxy озвучивание использует системный голос Android, если он доступен браузеру. Если немецкая речь не звучит, проверьте установку немецких голосовых данных в настройках синтеза речи.</footer>';
         return;
       }
