@@ -4,6 +4,59 @@ import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const autoDrivingData = JSON.parse(
+  readFileSync(path.join(root, 'src', 'autoDriving.json'), 'utf8'),
+);
+
+function validateAutoDrivingData(data) {
+  if (
+    !data ||
+    data.schemaVersion !== 1 ||
+    !Array.isArray(data.sections) ||
+    data.sections.length === 0
+  ) {
+    throw new Error('Auto data must have schemaVersion 1 and at least one section.');
+  }
+
+  const sectionIds = new Set();
+  const itemIds = new Set();
+  for (const section of data.sections) {
+    if (
+      !section ||
+      typeof section.id !== 'string' ||
+      !section.id ||
+      sectionIds.has(section.id) ||
+      typeof section.titleRu !== 'string' ||
+      !section.titleRu ||
+      typeof section.titleDe !== 'string' ||
+      !section.titleDe ||
+      !['vocabulary', 'phrase'].includes(section.type) ||
+      !Array.isArray(section.items) ||
+      section.items.length === 0
+    ) {
+      throw new Error('Auto data contains an invalid section.');
+    }
+    sectionIds.add(section.id);
+
+    for (const item of section.items) {
+      if (
+        !item ||
+        typeof item.id !== 'string' ||
+        !item.id ||
+        itemIds.has(item.id) ||
+        typeof item.de !== 'string' ||
+        !item.de.trim() ||
+        typeof item.ru !== 'string' ||
+        !item.ru.trim()
+      ) {
+        throw new Error(`${section.id}: Auto data contains an invalid or duplicate item.`);
+      }
+      itemIds.add(item.id);
+    }
+  }
+}
+
+validateAutoDrivingData(autoDrivingData);
 
 function loadTypeScriptModule(filePath, imports = {}) {
   const source = ts.transpileModule(
@@ -386,6 +439,7 @@ const pronounTopic = {
   exercises: pronouns.PRONOUN_EXERCISES,
 };
 const topicData = JSON.stringify([...exerciseTopics, pronounTopic]).replace(/</g, '\\u003c');
+const autoData = JSON.stringify(autoDrivingData).replace(/</g, '\\u003c');
 const output = `<!doctype html>
 <html lang="ru">
 <head>
@@ -497,10 +551,27 @@ const output = `<!doctype html>
     .navigation .button { min-width: 104px; }
     .button:disabled { opacity: .42; cursor: default; transform: none; }
     .footer { margin-top: 24px; color: var(--muted); font-size: 12px; line-height: 1.5; text-align: center; }
+    .page.auto-page { padding-bottom: calc(250px + env(safe-area-inset-bottom)); }
+    .auto-card { display: grid; min-height: 42vh; align-content: center; gap: 18px; margin-top: 12px; padding: 24px 18px; border: 1px solid var(--border); border-radius: 18px; background: var(--surface); text-align: center; }
+    .auto-card .auto-german { margin: 0; font-size: clamp(28px, 8vw, 42px); font-weight: 800; line-height: 1.3; overflow-wrap: anywhere; }
+    .auto-card .auto-russian { margin: 0; color: var(--muted); font-size: clamp(19px, 5vw, 24px); line-height: 1.5; overflow-wrap: anywhere; }
+    .auto-settings { display: grid; width: min(100%, 688px); grid-template-columns: 1fr 1fr; gap: 6px 12px; }
+    .auto-toggle { display: flex; min-height: 42px; align-items: center; gap: 9px; font-size: 14px; font-weight: 700; }
+    .auto-toggle input { width: 20px; height: 20px; margin: 0; accent-color: var(--accent); }
+    .auto-interval { display: grid; grid-column: 1 / -1; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; min-height: 42px; font-size: 13px; font-weight: 700; }
+    .auto-interval input { width: 100%; min-width: 0; accent-color: var(--accent); }
+    .auto-status { min-height: 20px; margin: 12px 0 0; color: var(--muted); font-size: 13px; line-height: 1.5; text-align: center; }
+    .auto-action-bar { gap: 8px; }
+    .auto-action-bar .button.primary { width: min(100%, 688px); }
+    .auto-done { padding: 24px 18px; text-align: center; }
+    .auto-done h2 { margin: 0 0 8px; font-size: 24px; }
+    .auto-done p { margin: 0; color: var(--muted); line-height: 1.5; }
+    .auto-done-actions { display: grid; gap: 10px; margin-top: 22px; }
     @media (min-width: 600px) {
       .page { width: min(100% - 48px, 720px); }
       .header { padding-bottom: 22px; }
       .topic-card, .info-card, .exercise-card { padding: 19px; }
+      .auto-card { min-height: 360px; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
@@ -510,12 +581,14 @@ const output = `<!doctype html>
 <body>
   <main class="page" id="app" aria-live="polite"></main>
   <script id="topic-data" type="application/json">${topicData}</script>
+  <script id="auto-data" type="application/json">${autoData}</script>
   <script>
     'use strict';
     const TOPICS = JSON.parse(document.getElementById('topic-data').textContent);
+    const AUTO_DATA = JSON.parse(document.getElementById('auto-data').textContent);
     ${progressStoreSource}
     const progressStore = createProgressStore(window.localStorage);
-    const LEVELS = ['A2', 'B1', 'B2', 'Местоимения'];
+    const LEVELS = ['A2', 'B1', 'B2', 'Местоимения', 'Auto'];
     const app = document.getElementById('app');
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
     const state = {
@@ -528,10 +601,20 @@ const output = `<!doctype html>
         ? 'Произнеси предложение по-немецки. Для сомнительных слов я попробую подобрать похожие слова из ответа.'
         : 'Голосовой ввод не поддерживается этим браузером. Можно выбрать слова вручную.',
       speechListening: false,
+      autoEnabled: false,
+      autoRussianEnabled: false,
+      autoIntervalMs: 500,
+      autoSpeechStatus: '',
+      autoSectionId: null,
+      autoItemId: null,
+      autoSpeechCompleted: false,
     };
     const canSynthesizeSpeech = 'speechSynthesis' in window
       && typeof window.SpeechSynthesisUtterance === 'function';
     let activeRecognition = null;
+    let autoSpeechToken = 0;
+    let autoRussianTimer = null;
+    let autoAdvanceTimer = null;
     const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
     })[char]);
@@ -675,22 +758,206 @@ const output = `<!doctype html>
       const index = Number.parseInt(parts[2] || '0', 10);
       return { topic, index: Number.isFinite(index) ? Math.max(0, Math.min(index, topic.exercises.length - 1)) : 0 };
     };
+    const currentAutoRoute = () => {
+      const parts = decodeURIComponent(location.hash.replace(/^#\\/?/, '')).split('/');
+      const completed = parts[0] === 'auto-complete';
+      if ((!completed && parts[0] !== 'auto') || !parts[1]) return null;
+      const section = AUTO_DATA.sections.find((item) => item.id === parts[1]);
+      if (!section) return null;
+      if (completed) return { section, completed: true, index: section.items.length };
+      const index = Number.parseInt(parts[2] || '0', 10);
+      if (!Number.isInteger(index) || index < 0 || index >= section.items.length) return null;
+      return { section, completed: false, index };
+    };
     const renderHeader = () => '<header class="header"><p class="brand">Wort für Wort</p><p class="caption">Немецкий — по шагам</p></header>';
+    const clearAutoTimers = () => {
+      window.clearTimeout(autoRussianTimer);
+      window.clearTimeout(autoAdvanceTimer);
+      autoRussianTimer = null;
+      autoAdvanceTimer = null;
+    };
+    const stopAutoPlayback = () => {
+      autoSpeechToken += 1;
+      clearAutoTimers();
+      if (state.autoSectionId && canSynthesizeSpeech) window.speechSynthesis.cancel();
+      state.autoSpeechCompleted = false;
+    };
+    const findVoice = (language) => {
+      const voices = window.speechSynthesis.getVoices();
+      const normalizedLanguage = language.toLocaleLowerCase();
+      return voices.find((voice) => voice.lang.toLocaleLowerCase() === normalizedLanguage)
+        || voices.find((voice) => voice.lang.toLocaleLowerCase().startsWith(language.slice(0, 2)));
+    };
+    const scheduleAutoAdvance = (section, index) => {
+      window.clearTimeout(autoAdvanceTimer);
+      const token = autoSpeechToken;
+      autoAdvanceTimer = window.setTimeout(() => {
+        autoAdvanceTimer = null;
+        const route = currentAutoRoute();
+        if (
+          token !== autoSpeechToken ||
+          !state.autoEnabled ||
+          !route ||
+          route.completed ||
+          route.section.id !== section.id ||
+          route.index !== index
+        ) return;
+        goToAutoItem(section.id, index + 1);
+      }, state.autoIntervalMs);
+    };
+    const completeAutoSpeech = (token, section, index) => {
+      if (token !== autoSpeechToken) return;
+      state.autoSpeechCompleted = true;
+      state.autoSpeechStatus = '';
+      if (state.autoEnabled) scheduleAutoAdvance(section, index);
+      render();
+    };
+    const speakAutoText = (text, language, token, onEnd) => {
+      const utterance = new window.SpeechSynthesisUtterance(text);
+      utterance.lang = language;
+      const voice = findVoice(language);
+      if (voice) utterance.voice = voice;
+      utterance.onend = onEnd;
+      utterance.onerror = () => {
+        if (token !== autoSpeechToken) return;
+        autoSpeechToken += 1;
+        clearAutoTimers();
+        state.autoEnabled = false;
+        state.autoSpeechCompleted = false;
+        state.autoSpeechStatus = 'Не удалось озвучить элемент. Проверьте системный голос; можно перейти дальше вручную.';
+        render();
+      };
+      try {
+        window.speechSynthesis.speak(utterance);
+      } catch (error) {
+        if (token !== autoSpeechToken) return;
+        clearAutoTimers();
+        state.autoEnabled = false;
+        state.autoSpeechCompleted = false;
+        state.autoSpeechStatus = 'Не удалось запустить озвучивание: ' + (error.message || 'проверьте системные настройки речи; можно перейти дальше вручную.');
+        render();
+      }
+    };
+    const startAutoPlayback = (section, index) => {
+      clearAutoTimers();
+      autoSpeechToken += 1;
+      const token = autoSpeechToken;
+      const item = section.items[index];
+      state.autoSpeechCompleted = false;
+      if (!canSynthesizeSpeech) {
+        state.autoSpeechStatus = 'Озвучивание не поддерживается этим браузером. Можно продолжать вручную.';
+        return;
+      }
+      state.autoSpeechStatus = 'Озвучивается немецкий…';
+      const onGermanEnd = () => {
+        if (token !== autoSpeechToken) return;
+        if (!state.autoRussianEnabled) {
+          completeAutoSpeech(token, section, index);
+          return;
+        }
+        state.autoSpeechStatus = 'Немецкий завершён; скоро прозвучит перевод…';
+        render();
+        autoRussianTimer = window.setTimeout(() => {
+          autoRussianTimer = null;
+          if (token !== autoSpeechToken) return;
+          state.autoSpeechStatus = 'Озвучивается русский перевод…';
+          render();
+          if (!state.autoRussianEnabled) {
+            completeAutoSpeech(token, section, index);
+            return;
+          }
+          speakAutoText(item.ru, 'ru-RU', token, () => completeAutoSpeech(token, section, index));
+        }, 150);
+      };
+      speakAutoText(item.de, 'de-DE', token, onGermanEnd);
+    };
+    const goToAutoItem = (sectionId, index) => {
+      const section = AUTO_DATA.sections.find((item) => item.id === sectionId);
+      if (!section) return;
+      stopAutoPlayback();
+      state.autoSectionId = section.id;
+      if (index >= section.items.length) {
+        state.autoItemId = null;
+        state.autoSpeechStatus = '';
+        location.hash = '#/auto-complete/' + encodeURIComponent(section.id);
+        return;
+      }
+      state.autoItemId = section.items[index].id;
+      state.autoSpeechStatus = '';
+      startAutoPlayback(section, index);
+      location.hash = '#/auto/' + encodeURIComponent(section.id) + '/' + index;
+    };
+    const openAutoSection = (sectionId) => {
+      const section = AUTO_DATA.sections.find((item) => item.id === sectionId);
+      if (!section) return;
+      state.autoEnabled = false;
+      state.autoRussianEnabled = false;
+      state.autoIntervalMs = 500;
+      state.autoSectionId = section.id;
+      goToAutoItem(section.id, 0);
+    };
+    const returnToAutoTopics = () => {
+      stopAutoPlayback();
+      state.autoSectionId = null;
+      state.autoItemId = null;
+      state.autoSpeechStatus = '';
+      state.level = 'Auto';
+      location.hash = '#/';
+    };
     function renderHome() {
-      const topics = TOPICS.filter((topic) => topic.level === state.level);
+      const autoSelected = state.level === 'Auto';
+      const topics = autoSelected ? [] : TOPICS.filter((topic) => topic.level === state.level);
       const pronounsSelected = state.level === 'Местоимения';
       const sectionTitle = pronounsSelected ? 'Местоимения' : 'Уровень ' + state.level;
       const sectionSummary = pronounsSelected
         ? '500 упражнений · до 15 за раунд · 150 для ед. числа и 350 для мн. числа'
         : topics.length + ' тем · ' + (state.level === 'A2' ? '50' : '100') + ' упражнений в теме · до 15 за раунд';
+      const tabs = '<nav class="level-tabs" aria-label="Разделы тренажёра">'
+        + LEVELS.map((level) => '<button class="tab" type="button" data-action="level" data-level="' + level + '" aria-pressed="' + (state.level === level) + '">' + level + '</button>').join('')
+        + '</nav>';
+      if (autoSelected) {
+        app.innerHTML = renderHeader()
+          + '<section class="intro"><p class="eyebrow">ТВОЯ ПРАКТИКА</p><h1>Авто</h1><p class="body-copy">Учи слова и команды для практического экзамена. Слушай немецкое произношение и переходи к следующему элементу в своём темпе.</p></section>'
+          + tabs
+          + '<section aria-label="Темы авто"><div class="level-heading"><h2>Выбери тему</h2><span>' + AUTO_DATA.sections.length + ' тем</span></div>'
+          + AUTO_DATA.sections.map((section, index) => {
+            const itemLabel = section.type === 'vocabulary' ? 'слов и выражений' : 'фраз';
+            return '<button class="topic-card" type="button" data-action="auto-open" data-section="' + escapeHtml(section.id) + '"><span class="topic-top"><span class="topic-number">' + String(index + 1).padStart(2, '0') + '</span><span class="topic-meta">' + section.items.length + ' ' + itemLabel + '</span></span><span class="topic-title">' + escapeHtml(section.titleRu) + '</span><span class="topic-summary">' + escapeHtml(section.titleDe) + '</span></button>';
+          }).join('')
+          + '</section><footer class="footer">На Samsung Galaxy озвучивание использует системный голос Android, если он доступен браузеру. Если немецкая речь не звучит, проверьте установку немецких голосовых данных в настройках синтеза речи.</footer>';
+        return;
+      }
       app.innerHTML = renderHeader()
         + '<section class="intro"><p class="eyebrow">ТВОЯ ПРАКТИКА</p><h1>Выбери тему</h1><p class="body-copy">Разбирай грамматику на русском и сразу закрепляй её в предложениях из жизни.</p></section>'
-        + '<nav class="level-tabs" aria-label="Уровень немецкого">'
-        + LEVELS.map((level) => '<button class="tab" type="button" data-action="level" data-level="' + level + '" aria-pressed="' + (state.level === level) + '">' + level + '</button>').join('')
-        + '</nav><section aria-label="Темы: ' + escapeHtml(sectionTitle) + '"><div class="level-heading"><h2>' + escapeHtml(sectionTitle) + '</h2><span>' + escapeHtml(sectionSummary) + '</span></div>'
+        + tabs + '<section aria-label="Темы: ' + escapeHtml(sectionTitle) + '"><div class="level-heading"><h2>' + escapeHtml(sectionTitle) + '</h2><span>' + escapeHtml(sectionSummary) + '</span></div>'
         + topics.map((topic, index) => '<button class="topic-card" type="button" data-action="open" data-topic="' + escapeHtml(topic.id) + '"><span class="topic-top"><span class="topic-number">' + String(index + 1).padStart(2, '0') + '</span><span class="topic-meta">Выполнено ' + progressStore.getCompletedCount(topic.id) + ' из ' + topic.exercises.length + '</span></span><span class="topic-title">' + escapeHtml(topic.title) + '</span><span class="topic-summary">' + escapeHtml(topic.summary) + '</span></button>').join('')
         + '</section><footer class="footer">Разбирай грамматику на русском и практикуй немецкий в предложениях из жизни.</footer>'
         + '<button class="clear-progress" type="button" data-action="clear-progress">Очистить прогресс</button>';
+    }
+    function renderAutoLesson(section, index) {
+      const item = section.items[index];
+      const kind = section.type === 'vocabulary' ? 'СЛОВО ИЛИ ВЫРАЖЕНИЕ' : 'ФРАЗА';
+      app.innerHTML = renderHeader()
+        + '<button class="back" type="button" data-action="auto-home">‹  Все темы Auto</button>'
+        + '<section class="lesson-heading"><p class="eyebrow">AUTO · ' + kind + '</p><h1>' + escapeHtml(section.titleRu) + '</h1><p class="body-copy">' + escapeHtml(section.titleDe) + '</p></section>'
+        + '<section class="trainer-heading"><div><p class="label">ПРАКТИКА</p><h2>Слушай и повторяй</h2></div><span class="progress-text">' + (index + 1) + ' / ' + section.items.length + '</span></section>'
+        + '<div class="progress-track" role="progressbar" aria-label="Прогресс темы Auto" aria-valuemin="1" aria-valuemax="' + section.items.length + '" aria-valuenow="' + (index + 1) + '"><div class="progress-fill" style="width:' + ((index + 1) / section.items.length * 100) + '%"></div></div>'
+        + '<section class="auto-card" aria-label="Немецкий элемент и перевод"><p class="auto-german" lang="de">' + escapeHtml(item.de) + '</p><p class="auto-russian" lang="ru">' + escapeHtml(item.ru) + '</p></section>'
+        + '<p class="auto-status" role="status">' + escapeHtml(state.autoSpeechStatus) + '</p>'
+        + '<aside class="exercise-action-bar auto-action-bar" aria-label="Управление озвучиванием">'
+        + '<div class="auto-settings">'
+        + '<label class="auto-toggle"><input type="checkbox" data-auto-control="auto"' + (state.autoEnabled ? ' checked' : '') + (canSynthesizeSpeech ? '' : ' disabled') + '> Auto</label>'
+        + '<label class="auto-toggle"><input type="checkbox" data-auto-control="russian"' + (state.autoRussianEnabled ? ' checked' : '') + (canSynthesizeSpeech ? '' : ' disabled') + '> + RU</label>'
+        + '<label class="auto-interval"><span>Пауза</span><input type="range" min="100" max="1000" step="100" value="' + state.autoIntervalMs + '" aria-label="Пауза перед следующим элементом" data-auto-control="interval"><output data-auto-interval-output>' + state.autoIntervalMs + ' мс</output></label>'
+        + '</div>'
+        + '<button class="button primary" type="button" data-action="auto-next">Дальше</button>'
+        + '</aside>';
+    }
+    function renderAutoCompletion(section) {
+      app.innerHTML = renderHeader()
+        + '<button class="back" type="button" data-action="auto-home">‹  Все темы Auto</button>'
+        + '<section class="info-card auto-done"><p class="eyebrow">ТЕМА ЗАВЕРШЕНА</p><h2>' + escapeHtml(section.titleRu) + '</h2><p>Ты прошёл все ' + section.items.length + ' элементов темы.</p>'
+        + '<div class="auto-done-actions"><button class="button primary" type="button" data-action="auto-repeat">Повторить тему</button><button class="button" type="button" data-action="auto-home">К темам Auto</button></div></section>';
     }
     function renderLesson(topic, index) {
       const exercise = topic.exercises[index];
@@ -740,7 +1007,38 @@ const output = `<!doctype html>
     }
     function render() {
       const route = currentRoute();
-      app.classList.toggle('lesson-page', Boolean(route));
+      const autoRoute = currentAutoRoute();
+      app.classList.toggle('lesson-page', Boolean(route) || Boolean(autoRoute));
+      app.classList.toggle('auto-page', Boolean(autoRoute));
+      if (autoRoute) {
+        if (state.autoSectionId !== autoRoute.section.id) {
+          stopAutoPlayback();
+          state.autoSectionId = autoRoute.section.id;
+          state.autoEnabled = false;
+          state.autoRussianEnabled = false;
+          state.autoIntervalMs = 500;
+          state.autoItemId = null;
+        }
+        if (autoRoute.completed) {
+          state.autoItemId = null;
+          renderAutoCompletion(autoRoute.section);
+          return;
+        }
+        const item = autoRoute.section.items[autoRoute.index];
+        if (state.autoItemId !== item.id) {
+          stopAutoPlayback();
+          state.autoItemId = item.id;
+          startAutoPlayback(autoRoute.section, autoRoute.index);
+        }
+        renderAutoLesson(autoRoute.section, autoRoute.index);
+        return;
+      }
+      app.classList.remove('auto-page');
+      if (state.autoSectionId) {
+        stopAutoPlayback();
+        state.autoSectionId = null;
+        state.autoItemId = null;
+      }
       if (!route) {
         if (location.hash && location.hash !== '#/' && location.hash !== '#') {
           location.hash = '#/';
@@ -775,6 +1073,7 @@ const output = `<!doctype html>
         case 'open': {
           const topic = TOPICS.find((item) => item.id === button.dataset.topic);
           if (topic) {
+            stopAutoPlayback();
             stopSpeechRecognition();
             state.exerciseSets[topic.id] = pickExerciseSet(topic.id, topic.exercises);
             goToExercise(topic.id, 0);
@@ -782,7 +1081,27 @@ const output = `<!doctype html>
           }
           break;
         }
+        case 'auto-open':
+          openAutoSection(button.dataset.section);
+          window.scrollTo(0, 0);
+          break;
+        case 'auto-home':
+          returnToAutoTopics();
+          break;
+        case 'auto-next': {
+          const autoRoute = currentAutoRoute();
+          if (autoRoute && !autoRoute.completed) {
+            goToAutoItem(autoRoute.section.id, autoRoute.index + 1);
+          }
+          break;
+        }
+        case 'auto-repeat': {
+          const autoRoute = currentAutoRoute();
+          if (autoRoute && autoRoute.completed) openAutoSection(autoRoute.section.id);
+          break;
+        }
         case 'home':
+          stopAutoPlayback();
           stopSpeechRecognition();
           goHome();
           break;
@@ -839,6 +1158,37 @@ const output = `<!doctype html>
           stopSpeechRecognition();
           goToExercise(route.topic.id, route.index - 1);
           break;
+      }
+    });
+    app.addEventListener('change', (event) => {
+      const control = event.target;
+      if (!control.matches('input[data-auto-control]')) return;
+      const autoRoute = currentAutoRoute();
+      if (!autoRoute || autoRoute.completed) return;
+      if (control.dataset.autoControl === 'auto') {
+        state.autoEnabled = control.checked;
+        if (state.autoEnabled && state.autoSpeechCompleted) {
+          scheduleAutoAdvance(autoRoute.section, autoRoute.index);
+        } else if (!state.autoEnabled) {
+          window.clearTimeout(autoAdvanceTimer);
+          autoAdvanceTimer = null;
+        }
+      } else if (control.dataset.autoControl === 'russian') {
+        const shouldReplay = control.checked && !state.autoRussianEnabled && state.autoSpeechCompleted;
+        state.autoRussianEnabled = control.checked;
+        if (shouldReplay) startAutoPlayback(autoRoute.section, autoRoute.index);
+      }
+      render();
+    });
+    app.addEventListener('input', (event) => {
+      const control = event.target;
+      if (!control.matches('input[data-auto-control="interval"]')) return;
+      state.autoIntervalMs = Number(control.value);
+      const output = app.querySelector('[data-auto-interval-output]');
+      if (output) output.textContent = state.autoIntervalMs + ' мс';
+      const autoRoute = currentAutoRoute();
+      if (autoRoute && !autoRoute.completed && state.autoEnabled && state.autoSpeechCompleted) {
+        scheduleAutoAdvance(autoRoute.section, autoRoute.index);
       }
     });
     window.addEventListener('hashchange', render);

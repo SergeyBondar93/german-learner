@@ -1,0 +1,1111 @@
+{
+  "schemaVersion": 1,
+  "title": "Авто: практический экзамен в Германии",
+  "languagePair": {
+    "source": "de",
+    "target": "ru"
+  },
+  "descriptionRu": "Слова, команды экзаменатора и вопросы о машине для подготовки к практическому экзамену на легковом автомобиле (класс B).",
+  "usageNoteRu": "Формулировки команд зависят от экзаменатора и ситуации. Это учебная подборка, а не официальный или исчерпывающий список. Знаки, разметка и правила движения важнее любой команды. Утверждение «если ничего не сказано, всегда ехать прямо» не является универсальным правилом. Для класса B предусмотрены три основные маневренные задачи; конкретный выбор варьируется (см. FeV, Anlage 7).",
+  "sources": [
+    {
+      "title": "Fahrerlaubnis-Verordnung, Anlage 7 — Fahrerlaubnisprüfung",
+      "url": "https://www.gesetze-im-internet.de/fev_2010/anlage_7.html",
+      "noteRu": "Официальное описание практического экзамена: подготовка к поездке, задания по вождению и различия между категориями."
+    },
+    {
+      "title": "Straßenverkehrs-Zulassungs-Ordnung, § 36 — Bereifung und Laufflächen",
+      "url": "https://www.gesetze-im-internet.de/stvzo_2012/__36.html",
+      "noteRu": "Официальный минимум глубины основного профиля шин легкового автомобиля — 1,6 мм; закон определяет основное профильное поле как примерно центральные три четверти ширины протектора. Это юридический минимум, а не рекомендация по безопасной глубине."
+    }
+  ],
+  "sections": [
+    {
+      "id": "road-and-directions",
+      "titleRu": "Дорога и направления",
+      "titleDe": "Straße und Orientierung",
+      "type": "vocabulary",
+      "items": [
+        {
+          "id": "links",
+          "de": "links",
+          "ru": "налево; слева"
+        },
+        {
+          "id": "rechts",
+          "de": "rechts",
+          "ru": "направо; справа"
+        },
+        {
+          "id": "geradeaus",
+          "de": "geradeaus",
+          "ru": "прямо"
+        },
+        {
+          "id": "abbiegen",
+          "de": "abbiegen",
+          "ru": "поворачивать"
+        },
+        {
+          "id": "die-kreuzung",
+          "de": "die Kreuzung",
+          "ru": "перекрёсток"
+        },
+        {
+          "id": "die-einmuendung",
+          "de": "die Einmündung",
+          "ru": "примыкание дороги; Т-образный перекрёсток"
+        },
+        {
+          "id": "die-ampel",
+          "de": "die Ampel",
+          "ru": "светофор"
+        },
+        {
+          "id": "die-vorfahrt",
+          "de": "die Vorfahrt",
+          "ru": "право преимущественного проезда"
+        },
+        {
+          "id": "die-vorfahrtstrasse",
+          "de": "die Vorfahrtstraße",
+          "ru": "главная дорога; дорога с преимущественным правом проезда"
+        },
+        {
+          "id": "die-vorfahrt-gewaehren",
+          "de": "Vorfahrt gewähren",
+          "ru": "уступить дорогу"
+        },
+        {
+          "id": "die-richtungsangabe",
+          "de": "die Richtung",
+          "ru": "направление"
+        },
+        {
+          "id": "der-wegweiser",
+          "de": "der Wegweiser",
+          "ru": "указатель направления"
+        },
+        {
+          "id": "die-beschilderung",
+          "de": "die Beschilderung",
+          "ru": "дорожные знаки; указатели"
+        },
+        {
+          "id": "der-kreisverkehr",
+          "de": "der Kreisverkehr",
+          "ru": "круговое движение"
+        },
+        {
+          "id": "die-ausfahrt",
+          "de": "die Ausfahrt",
+          "ru": "съезд; выезд"
+        },
+        {
+          "id": "die-autobahn",
+          "de": "die Autobahn",
+          "ru": "автобан"
+        },
+        {
+          "id": "die-bundesstrasse",
+          "de": "die Bundesstraße",
+          "ru": "федеральная дорога"
+        },
+        {
+          "id": "die-einbahnstrasse",
+          "de": "die Einbahnstraße",
+          "ru": "улица с односторонним движением"
+        },
+        {
+          "id": "die-sackgasse",
+          "de": "die Sackgasse",
+          "ru": "тупик"
+        },
+        {
+          "id": "die-tempo-30-zone",
+          "de": "die Tempo-30-Zone",
+          "ru": "зона с ограничением скорости 30 км/ч"
+        },
+        {
+          "id": "der-fussgaengerueberweg",
+          "de": "der Fußgängerüberweg",
+          "ru": "пешеходный переход"
+        },
+        {
+          "id": "der-zebrastreifen",
+          "de": "der Zebrastreifen",
+          "ru": "«зебра»; пешеходный переход"
+        },
+        {
+          "id": "die-baustelle",
+          "de": "die Baustelle",
+          "ru": "дорожные работы; стройка"
+        },
+        {
+          "id": "die-umleitung",
+          "de": "die Umleitung",
+          "ru": "объезд"
+        }
+      ]
+    },
+    {
+      "id": "driving-and-maneuvers",
+      "titleRu": "Действия и манёвры",
+      "titleDe": "Fahrmanöver",
+      "type": "vocabulary",
+      "items": [
+        {
+          "id": "anhalten",
+          "de": "anhalten",
+          "ru": "останавливаться"
+        },
+        {
+          "id": "losfahren",
+          "de": "losfahren",
+          "ru": "начинать движение"
+        },
+        {
+          "id": "wenden",
+          "de": "wenden",
+          "ru": "разворачиваться"
+        },
+        {
+          "id": "umkehren",
+          "de": "umkehren",
+          "ru": "разворачиваться; ехать обратно"
+        },
+        {
+          "id": "rueckwaerts-fahren",
+          "de": "rückwärtsfahren",
+          "ru": "ехать задним ходом"
+        },
+        {
+          "id": "vorwaerts-fahren",
+          "de": "vorwärtsfahren",
+          "ru": "ехать вперёд"
+        },
+        {
+          "id": "einparken",
+          "de": "einparken",
+          "ru": "парковаться"
+        },
+        {
+          "id": "ausparken",
+          "de": "ausparken",
+          "ru": "выезжать с парковочного места"
+        },
+        {
+          "id": "laengs-einparken",
+          "de": "längs einparken",
+          "ru": "парковаться параллельно тротуару"
+        },
+        {
+          "id": "quer-einparken",
+          "de": "quer einparken",
+          "ru": "парковаться перпендикулярно"
+        },
+        {
+          "id": "rueckwaerts-einparken",
+          "de": "rückwärts einparken",
+          "ru": "парковаться задним ходом"
+        },
+        {
+          "id": "die-parkluecke",
+          "de": "die Parklücke",
+          "ru": "парковочное место"
+        },
+        {
+          "id": "der-bordstein",
+          "de": "der Bordstein",
+          "ru": "бордюр"
+        },
+        {
+          "id": "der-fahrstreifen",
+          "de": "der Fahrstreifen",
+          "ru": "полоса движения"
+        },
+        {
+          "id": "wechseln",
+          "de": "den Fahrstreifen wechseln",
+          "ru": "перестраиваться"
+        },
+        {
+          "id": "sich-einordnen",
+          "de": "sich einordnen",
+          "ru": "занимать нужную полосу"
+        },
+        {
+          "id": "der-beschleunigungsstreifen",
+          "de": "der Beschleunigungsstreifen",
+          "ru": "полоса разгона"
+        },
+        {
+          "id": "der-verzoegerungsstreifen",
+          "de": "der Verzögerungsstreifen",
+          "ru": "полоса торможения перед съездом"
+        },
+        {
+          "id": "die-gefahrenbremsung",
+          "de": "die Gefahrenbremsung",
+          "ru": "экстренное торможение"
+        },
+        {
+          "id": "die-wendemoeglichkeit",
+          "de": "die Wendemöglichkeit",
+          "ru": "место, где можно развернуться"
+        },
+        {
+          "id": "der-seitenstreifen",
+          "de": "der Seitenstreifen",
+          "ru": "обочина; крайняя боковая полоса"
+        },
+        {
+          "id": "parken",
+          "de": "parken",
+          "ru": "оставлять автомобиль на стоянке"
+        }
+      ]
+    },
+    {
+      "id": "car-controls",
+      "titleRu": "Части машины и органы управления",
+      "titleDe": "Fahrzeug und Bedienung",
+      "type": "vocabulary",
+      "items": [
+        {
+          "id": "das-lenkrad",
+          "de": "das Lenkrad",
+          "ru": "руль"
+        },
+        {
+          "id": "die-lenkung",
+          "de": "die Lenkung",
+          "ru": "рулевое управление"
+        },
+        {
+          "id": "das-lenkschloss",
+          "de": "das Lenkschloss",
+          "ru": "замок рулевого управления"
+        },
+        {
+          "id": "die-bremsanlage",
+          "de": "die Bremsanlage",
+          "ru": "тормозная система"
+        },
+        {
+          "id": "der-sicherheitsgurt",
+          "de": "der Sicherheitsgurt",
+          "ru": "ремень безопасности"
+        },
+        {
+          "id": "die-kopfstuetze",
+          "de": "die Kopfstütze",
+          "ru": "подголовник"
+        },
+        {
+          "id": "der-aussenspiegel",
+          "de": "der Außenspiegel",
+          "ru": "наружное зеркало"
+        },
+        {
+          "id": "der-innenspiegel",
+          "de": "der Innenspiegel",
+          "ru": "салонное зеркало заднего вида"
+        },
+        {
+          "id": "der-sitz",
+          "de": "der Sitz",
+          "ru": "сиденье"
+        },
+        {
+          "id": "das-pedal",
+          "de": "das Pedal",
+          "ru": "педаль"
+        },
+        {
+          "id": "die-kupplung",
+          "de": "die Kupplung",
+          "ru": "сцепление"
+        },
+        {
+          "id": "die-betriebsbremse",
+          "de": "die Betriebsbremse",
+          "ru": "рабочий тормоз; педаль тормоза"
+        },
+        {
+          "id": "die-feststellbremse",
+          "de": "die Feststellbremse",
+          "ru": "стояночный тормоз"
+        },
+        {
+          "id": "die-handbremse",
+          "de": "die Handbremse",
+          "ru": "ручной тормоз"
+        },
+        {
+          "id": "der-schalthebel",
+          "de": "der Schalthebel",
+          "ru": "рычаг переключения передач"
+        },
+        {
+          "id": "der-gang",
+          "de": "der Gang",
+          "ru": "передача"
+        },
+        {
+          "id": "der-blinker",
+          "de": "der Blinker",
+          "ru": "указатель поворота; поворотник"
+        },
+        {
+          "id": "die-hupe",
+          "de": "die Hupe",
+          "ru": "звуковой сигнал; клаксон"
+        },
+        {
+          "id": "der-scheibenwischer",
+          "de": "der Scheibenwischer",
+          "ru": "стеклоочиститель; дворник"
+        },
+        {
+          "id": "die-scheibenwaschanlage",
+          "de": "die Scheibenwaschanlage",
+          "ru": "стеклоомыватель"
+        },
+        {
+          "id": "der-lichtschalter",
+          "de": "der Lichtschalter",
+          "ru": "переключатель света"
+        },
+        {
+          "id": "die-motorhaube",
+          "de": "die Motorhaube",
+          "ru": "капот"
+        },
+        {
+          "id": "der-motorraum",
+          "de": "der Motorraum",
+          "ru": "моторный отсек"
+        },
+        {
+          "id": "die-windschutzscheibe",
+          "de": "die Windschutzscheibe",
+          "ru": "лобовое стекло"
+        },
+        {
+          "id": "die-heckscheibe",
+          "de": "die Heckscheibe",
+          "ru": "заднее стекло"
+        },
+        {
+          "id": "das-fenster",
+          "de": "das Fenster",
+          "ru": "окно"
+        },
+        {
+          "id": "die-heizung",
+          "de": "die Heizung",
+          "ru": "отопление"
+        },
+        {
+          "id": "der-kofferraum",
+          "de": "der Kofferraum",
+          "ru": "багажник"
+        },
+        {
+          "id": "die-betriebsanleitung",
+          "de": "die Betriebsanleitung",
+          "ru": "руководство по эксплуатации"
+        }
+      ]
+    },
+    {
+      "id": "lights-and-visibility",
+      "titleRu": "Свет и видимость",
+      "titleDe": "Beleuchtung und Sicht",
+      "type": "vocabulary",
+      "items": [
+        {
+          "id": "das-standlicht",
+          "de": "das Standlicht",
+          "ru": "габаритные огни"
+        },
+        {
+          "id": "das-abblendlicht",
+          "de": "das Abblendlicht",
+          "ru": "ближний свет"
+        },
+        {
+          "id": "das-fernlicht",
+          "de": "das Fernlicht",
+          "ru": "дальний свет"
+        },
+        {
+          "id": "der-fahrtrichtungsanzeiger",
+          "de": "der Fahrtrichtungsanzeiger",
+          "ru": "указатель поворота"
+        },
+        {
+          "id": "die-warnblinkanlage",
+          "de": "die Warnblinkanlage",
+          "ru": "аварийная световая сигнализация"
+        },
+        {
+          "id": "der-nebelscheinwerfer",
+          "de": "der Nebelscheinwerfer",
+          "ru": "передняя противотуманная фара"
+        },
+        {
+          "id": "die-nebelschlussleuchte",
+          "de": "die Nebelschlussleuchte",
+          "ru": "задний противотуманный фонарь"
+        },
+        {
+          "id": "das-bremslicht",
+          "de": "das Bremslicht",
+          "ru": "стоп-сигнал"
+        },
+        {
+          "id": "das-schlusslicht",
+          "de": "das Schlusslicht",
+          "ru": "задний габаритный огонь"
+        },
+        {
+          "id": "die-kennzeichenbeleuchtung",
+          "de": "die Kennzeichenbeleuchtung",
+          "ru": "подсветка номерного знака"
+        },
+        {
+          "id": "der-rueckstrahler",
+          "de": "der Rückstrahler",
+          "ru": "светоотражатель; катафот"
+        },
+        {
+          "id": "die-kontrollleuchte",
+          "de": "die Kontrollleuchte",
+          "ru": "контрольный индикатор на панели"
+        },
+        {
+          "id": "die-warnleuchte",
+          "de": "die Warnleuchte",
+          "ru": "предупреждающий индикатор"
+        },
+        {
+          "id": "die-heizbare-heckscheibe",
+          "de": "die Heckscheibenheizung",
+          "ru": "обогрев заднего стекла"
+        },
+        {
+          "id": "die-lueftung",
+          "de": "die Lüftung",
+          "ru": "вентиляция"
+        },
+        {
+          "id": "das-geblase",
+          "de": "das Gebläse",
+          "ru": "вентилятор системы отопления и вентиляции"
+        }
+      ]
+    },
+    {
+      "id": "tires-and-wheels",
+      "titleRu": "Шины и колёса",
+      "titleDe": "Reifen und Räder",
+      "type": "vocabulary",
+      "items": [
+        {
+          "id": "der-reifen",
+          "de": "der Reifen",
+          "ru": "шина"
+        },
+        {
+          "id": "das-rad",
+          "de": "das Rad",
+          "ru": "колесо"
+        },
+        {
+          "id": "die-laufflaeche",
+          "de": "die Lauffläche",
+          "ru": "протектор; рабочая поверхность шины"
+        },
+        {
+          "id": "das-reifenprofil",
+          "de": "das Reifenprofil",
+          "ru": "рисунок протектора"
+        },
+        {
+          "id": "die-profiltiefe",
+          "de": "die Profiltiefe",
+          "ru": "глубина протектора"
+        },
+        {
+          "id": "der-profiltiefenmesser",
+          "de": "der Profiltiefenmesser",
+          "ru": "измеритель глубины протектора"
+        },
+        {
+          "id": "der-reifendruck",
+          "de": "der Reifendruck",
+          "ru": "давление в шинах"
+        },
+        {
+          "id": "das-reifendruckmessgeraet",
+          "de": "das Reifendruckmessgerät",
+          "ru": "манометр для измерения давления в шинах"
+        },
+        {
+          "id": "das-ventil",
+          "de": "das Ventil",
+          "ru": "ниппель; вентиль шины"
+        },
+        {
+          "id": "die-reifenflanke",
+          "de": "die Reifenflanke",
+          "ru": "боковина шины"
+        },
+        {
+          "id": "der-reifenschaden",
+          "de": "der Reifenschaden",
+          "ru": "повреждение шины"
+        },
+        {
+          "id": "der-luftdruck",
+          "de": "der Luftdruck",
+          "ru": "давление воздуха"
+        },
+        {
+          "id": "das-hauptprofil",
+          "de": "das Hauptprofil",
+          "ru": "основной рисунок протектора"
+        },
+        {
+          "id": "die-mindestprofiltiefe",
+          "de": "die Mindestprofiltiefe",
+          "ru": "минимальная глубина протектора"
+        },
+        {
+          "id": "der-winterreifen",
+          "de": "der Winterreifen",
+          "ru": "зимняя шина"
+        }
+      ]
+    },
+    {
+      "id": "fluids-and-engine",
+      "titleRu": "Жидкости и моторный отсек",
+      "titleDe": "Flüssigkeiten und Motorraum",
+      "type": "vocabulary",
+      "items": [
+        {
+          "id": "der-motoroelstand",
+          "de": "der Motorölstand",
+          "ru": "уровень моторного масла"
+        },
+        {
+          "id": "das-motoroel",
+          "de": "das Motoröl",
+          "ru": "моторное масло"
+        },
+        {
+          "id": "der-oelmessstab",
+          "de": "der Ölmessstab",
+          "ru": "масляный щуп"
+        },
+        {
+          "id": "das-kuehlmittel",
+          "de": "das Kühlmittel",
+          "ru": "охлаждающая жидкость"
+        },
+        {
+          "id": "der-kuehlmittelbehaelter",
+          "de": "der Kühlmittelbehälter",
+          "ru": "бачок охлаждающей жидкости"
+        },
+        {
+          "id": "der-ausgleichsbehaelter",
+          "de": "der Ausgleichsbehälter",
+          "ru": "расширительный бачок"
+        },
+        {
+          "id": "die-bremsfluessigkeit",
+          "de": "die Bremsflüssigkeit",
+          "ru": "тормозная жидкость"
+        },
+        {
+          "id": "der-bremsfluessigkeitsbehaelter",
+          "de": "der Bremsflüssigkeitsbehälter",
+          "ru": "бачок тормозной жидкости"
+        },
+        {
+          "id": "die-scheibenwaschfluessigkeit",
+          "de": "die Scheibenwaschflüssigkeit",
+          "ru": "жидкость стеклоомывателя"
+        },
+        {
+          "id": "der-messstab",
+          "de": "der Messstab",
+          "ru": "измерительный щуп"
+        },
+        {
+          "id": "die-markierung",
+          "de": "die Markierung",
+          "ru": "метка"
+        },
+        {
+          "id": "bei-kaltem-motor",
+          "de": "bei kaltem Motor",
+          "ru": "при холодном двигателе"
+        }
+      ]
+    },
+    {
+      "id": "safety-equipment",
+      "titleRu": "Безопасность и оснащение",
+      "titleDe": "Sicherheit und Ausrüstung",
+      "type": "vocabulary",
+      "items": [
+        {
+          "id": "die-sicherheitskontrolle",
+          "de": "die Sicherheitskontrolle",
+          "ru": "проверка отдельных элементов безопасности автомобиля"
+        },
+        {
+          "id": "die-fahrtechnische-vorbereitung",
+          "de": "die fahrtechnische Vorbereitung",
+          "ru": "подготовка автомобиля и водителя к поездке"
+        },
+        {
+          "id": "das-warndreieck",
+          "de": "das Warndreieck",
+          "ru": "аварийный знак"
+        },
+        {
+          "id": "die-warnweste",
+          "de": "die Warnweste",
+          "ru": "светоотражающий жилет"
+        },
+        {
+          "id": "der-verbandkasten",
+          "de": "der Verbandkasten",
+          "ru": "автомобильная аптечка"
+        },
+        {
+          "id": "die-beschaedigung",
+          "de": "die Beschädigung",
+          "ru": "повреждение"
+        },
+        {
+          "id": "vorhanden",
+          "de": "vorhanden",
+          "ru": "имеющийся; присутствующий"
+        },
+        {
+          "id": "sauber",
+          "de": "sauber",
+          "ru": "чистый"
+        },
+        {
+          "id": "sichtbar",
+          "de": "sichtbar",
+          "ru": "видимый"
+        },
+        {
+          "id": "pruefen",
+          "de": "prüfen",
+          "ru": "проверять"
+        },
+        {
+          "id": "zeigen",
+          "de": "zeigen",
+          "ru": "показывать"
+        },
+        {
+          "id": "einschalten",
+          "de": "einschalten",
+          "ru": "включать"
+        },
+        {
+          "id": "ausschalten",
+          "de": "ausschalten",
+          "ru": "выключать"
+        },
+        {
+          "id": "einstellen",
+          "de": "einstellen",
+          "ru": "настраивать; регулировать"
+        }
+      ]
+    },
+    {
+      "id": "examiner-instructions",
+      "titleRu": "Команды во время движения",
+      "titleDe": "Anweisungen während der Fahrt",
+      "type": "phrase",
+      "items": [
+        {
+          "id": "command-next-street-left",
+          "de": "Bitte biegen Sie an der nächsten Straße links ab.",
+          "ru": "Пожалуйста, поверните налево на следующей улице."
+        },
+        {
+          "id": "command-next-intersection-right",
+          "de": "An der nächsten Kreuzung bitte rechts abbiegen.",
+          "ru": "На следующем перекрёстке поверните, пожалуйста, направо."
+        },
+        {
+          "id": "command-go-straight",
+          "de": "Fahren Sie bitte geradeaus weiter.",
+          "ru": "Пожалуйста, продолжайте ехать прямо."
+        },
+        {
+          "id": "command-slight-left",
+          "de": "Halten Sie sich leicht links.",
+          "ru": "Держитесь немного левее."
+        },
+        {
+          "id": "command-slight-right",
+          "de": "Halten Sie sich leicht rechts.",
+          "ru": "Держитесь немного правее."
+        },
+        {
+          "id": "command-follow-main-road",
+          "de": "Folgen Sie bitte der Vorfahrtstraße.",
+          "ru": "Пожалуйста, следуйте по главной дороге."
+        },
+        {
+          "id": "command-follow-signs",
+          "de": "Folgen Sie den Schildern in Richtung Zentrum.",
+          "ru": "Следуйте по указателям в направлении центра."
+        },
+        {
+          "id": "command-first-roundabout-exit",
+          "de": "Nehmen Sie im Kreisverkehr die erste Ausfahrt.",
+          "ru": "На круговом движении съедьте на первом съезде."
+        },
+        {
+          "id": "command-second-roundabout-exit",
+          "de": "Nehmen Sie im Kreisverkehr die zweite Ausfahrt.",
+          "ru": "На круговом движении съедьте на втором съезде."
+        },
+        {
+          "id": "command-third-roundabout-exit",
+          "de": "Nehmen Sie im Kreisverkehr die dritte Ausfahrt.",
+          "ru": "На круговом движении съедьте на третьем съезде."
+        },
+        {
+          "id": "command-enter-highway",
+          "de": "Fahren Sie an der nächsten Auffahrt auf die Autobahn.",
+          "ru": "На следующем въезде выезжайте на автобан."
+        },
+        {
+          "id": "command-exit-highway",
+          "de": "Fahren Sie an der nächsten Ausfahrt von der Autobahn ab.",
+          "ru": "Съедьте с автобана на следующем съезде."
+        },
+        {
+          "id": "command-highway-direction",
+          "de": "Fahren Sie auf der Autobahn in Richtung München.",
+          "ru": "Езжайте по автобану в направлении Мюнхена."
+        },
+        {
+          "id": "command-change-lane",
+          "de": "Wechseln Sie bitte auf den rechten Fahrstreifen.",
+          "ru": "Перестройтесь, пожалуйста, на правую полосу."
+        },
+        {
+          "id": "command-merge",
+          "de": "Ordnen Sie sich bitte in den fließenden Verkehr ein.",
+          "ru": "Встройтесь, пожалуйста, в движущийся поток."
+        },
+        {
+          "id": "command-next-opportunity-turn",
+          "de": "Biegen Sie bei der nächsten passenden Gelegenheit links ab.",
+          "ru": "Поверните налево при первой подходящей возможности."
+        },
+        {
+          "id": "command-find-turnaround",
+          "de": "Suchen Sie bitte eine geeignete Stelle zum Wenden.",
+          "ru": "Найдите, пожалуйста, подходящее место для разворота."
+        },
+        {
+          "id": "command-turn-around",
+          "de": "Wenden Sie bitte bei nächster Gelegenheit.",
+          "ru": "Развернитесь, пожалуйста, при первой возможности."
+        },
+        {
+          "id": "command-pull-over",
+          "de": "Halten Sie bitte bei nächster Gelegenheit am rechten Fahrbahnrand an.",
+          "ru": "Остановитесь, пожалуйста, при первой возможности у правого края проезжей части."
+        },
+        {
+          "id": "command-stop-safe",
+          "de": "Halten Sie bitte an einer geeigneten Stelle an.",
+          "ru": "Остановитесь, пожалуйста, в подходящем месте."
+        },
+        {
+          "id": "command-park-behind-car",
+          "de": "Parken Sie bitte hinter dem blauen Fahrzeug ein.",
+          "ru": "Припаркуйтесь, пожалуйста, позади синего автомобиля."
+        },
+        {
+          "id": "command-park-between-cars",
+          "de": "Parken Sie bitte rückwärts zwischen den beiden Fahrzeugen ein.",
+          "ru": "Припаркуйтесь, пожалуйста, задним ходом между двумя автомобилями."
+        },
+        {
+          "id": "command-park-parallel",
+          "de": "Parken Sie bitte längs am rechten Fahrbahnrand ein.",
+          "ru": "Припаркуйтесь, пожалуйста, параллельно у правого края проезжей части."
+        },
+        {
+          "id": "command-park-forward",
+          "de": "Parken Sie bitte vorwärts in der Parklücke ein.",
+          "ru": "Припаркуйтесь, пожалуйста, передом на парковочное место."
+        },
+        {
+          "id": "command-park-angled",
+          "de": "Parken Sie bitte vorwärts in der schrägen Parklücke ein.",
+          "ru": "Припаркуйтесь, пожалуйста, передом на место для диагональной парковки."
+        },
+        {
+          "id": "command-park-reverse",
+          "de": "Parken Sie bitte rückwärts in der Parklücke ein.",
+          "ru": "Припаркуйтесь, пожалуйста, задним ходом на парковочное место."
+        },
+        {
+          "id": "command-reverse",
+          "de": "Fahren Sie bitte langsam rückwärts.",
+          "ru": "Пожалуйста, медленно сдайте назад."
+        },
+        {
+          "id": "command-reverse-right-into-driveway",
+          "de": "Fahren Sie bitte rückwärts nach rechts in die Einfahrt.",
+          "ru": "Сдайте, пожалуйста, задним ходом направо во въезд."
+        },
+        {
+          "id": "command-reverse-left",
+          "de": "Fahren Sie langsam rückwärts und lenken Sie nach links.",
+          "ru": "Медленно сдавайте назад и поворачивайте руль налево."
+        },
+        {
+          "id": "command-reverse-right",
+          "de": "Fahren Sie langsam rückwärts und lenken Sie nach rechts.",
+          "ru": "Медленно сдавайте назад и поворачивайте руль направо."
+        },
+        {
+          "id": "command-emergency-stop",
+          "de": "Führen Sie bitte eine Gefahrenbremsung durch.",
+          "ru": "Выполните, пожалуйста, экстренное торможение."
+        },
+        {
+          "id": "command-drive-on",
+          "de": "Wenn es sicher ist, fahren Sie bitte weiter.",
+          "ru": "Когда будет безопасно, пожалуйста, продолжайте движение."
+        },
+        {
+          "id": "command-observe-crossing",
+          "de": "Achten Sie bitte auf den Fußgängerüberweg.",
+          "ru": "Пожалуйста, следите за пешеходным переходом."
+        },
+        {
+          "id": "command-observe-priority",
+          "de": "Achten Sie bitte auf die Vorfahrt von rechts.",
+          "ru": "Пожалуйста, обратите внимание на помеху справа."
+        },
+        {
+          "id": "command-choose-route",
+          "de": "Fahren Sie bitte in Richtung Bahnhof.",
+          "ru": "Езжайте, пожалуйста, в направлении вокзала."
+        },
+        {
+          "id": "command-no-route",
+          "de": "Fahren Sie bitte selbstständig weiter, bis ich Ihnen etwas anderes sage.",
+          "ru": "Продолжайте ехать самостоятельно, пока я не скажу иначе."
+        }
+      ]
+    },
+    {
+      "id": "vehicle-check-phrases",
+      "titleRu": "Вопросы и ответы о машине",
+      "titleDe": "Fragen und Antworten zum Fahrzeug",
+      "type": "phrase",
+      "items": [
+        {
+          "id": "question-tire-check",
+          "de": "Wie können Sie die Reifen kontrollieren?",
+          "ru": "Как можно проверить шины?"
+        },
+        {
+          "id": "answer-tire-condition",
+          "de": "Ich prüfe die Reifen auf sichtbare Schäden und kontrolliere den Reifendruck.",
+          "ru": "Я проверяю шины на видимые повреждения и проверяю давление."
+        },
+        {
+          "id": "question-tread-depth",
+          "de": "Wie prüfen Sie die Profiltiefe?",
+          "ru": "Как проверить глубину протектора?"
+        },
+        {
+          "id": "answer-tread-depth-gauge",
+          "de": "Ich messe die Profiltiefe mit einem Profiltiefenmesser in den breiten Rillen des Hauptprofils und an mehreren Stellen am Reifenumfang.",
+          "ru": "Я измеряю глубину протектора специальным измерителем в широких канавках основного профиля и в нескольких местах по окружности шины."
+        },
+        {
+          "id": "answer-tread-depth-legal",
+          "de": "Die gesetzliche Mindestprofiltiefe des Hauptprofils beträgt 1,6 Millimeter.",
+          "ru": "Законный минимум глубины основного профиля составляет 1,6 миллиметра."
+        },
+        {
+          "id": "question-tire-damage",
+          "de": "Worauf achten Sie bei den Reifen?",
+          "ru": "На что вы обращаете внимание при проверке шин?"
+        },
+        {
+          "id": "answer-tire-damage",
+          "de": "Ich achte auf Schäden, Fremdkörper, Risse und ausreichende Profiltiefe.",
+          "ru": "Я проверяю, нет ли повреждений, посторонних предметов и трещин, и достаточно ли глубокий протектор."
+        },
+        {
+          "id": "question-tire-pressure",
+          "de": "Wo finden Sie den richtigen Reifendruck?",
+          "ru": "Где найти правильное давление в шинах?"
+        },
+        {
+          "id": "answer-tire-pressure",
+          "de": "Die Angaben stehen meist in der Betriebsanleitung oder auf einem Aufkleber am Fahrzeug.",
+          "ru": "Значения обычно указаны в руководстве по эксплуатации или на наклейке в автомобиле."
+        },
+        {
+          "id": "question-oil",
+          "de": "Wie kontrollieren Sie den Motorölstand?",
+          "ru": "Как проверить уровень моторного масла?"
+        },
+        {
+          "id": "answer-oil",
+          "de": "Je nach Fahrzeug kontrolliere ich den Ölstand mit dem Messstab oder über die Anzeige im Fahrzeug.",
+          "ru": "В зависимости от автомобиля я проверяю уровень щупом или по показаниям системы автомобиля."
+        },
+        {
+          "id": "answer-oil-dipstick",
+          "de": "Das Fahrzeug steht eben, der Motor ist ausgeschaltet und ich beachte die Betriebsanleitung. Der Ölstand soll zwischen Minimum und Maximum liegen.",
+          "ru": "Автомобиль стоит ровно, двигатель выключен, а я следую руководству по эксплуатации. Уровень масла должен быть между минимумом и максимумом."
+        },
+        {
+          "id": "question-coolant-location",
+          "de": "Wo befindet sich der Kühlmittelbehälter?",
+          "ru": "Где находится бачок охлаждающей жидкости?"
+        },
+        {
+          "id": "answer-coolant-location",
+          "de": "Er befindet sich im Motorraum; die genaue Position ist je nach Fahrzeug unterschiedlich.",
+          "ru": "Он находится в моторном отсеке; точное расположение зависит от автомобиля."
+        },
+        {
+          "id": "question-coolant-level",
+          "de": "Wie kontrollieren Sie den Kühlmittelstand?",
+          "ru": "Как проверить уровень охлаждающей жидкости?"
+        },
+        {
+          "id": "answer-coolant-level",
+          "de": "Ich prüfe den Stand am Behälter zwischen den Markierungen, nur bei kaltem Motor.",
+          "ru": "Я проверяю уровень по меткам на бачке и только при холодном двигателе."
+        },
+        {
+          "id": "warning-hot-coolant",
+          "de": "Den Verschluss des Kühlmittelbehälters öffne ich niemals bei heißem Motor.",
+          "ru": "Я никогда не открываю крышку бачка охлаждающей жидкости при горячем двигателе."
+        },
+        {
+          "id": "question-brake-fluid",
+          "de": "Wo kontrollieren Sie die Bremsflüssigkeit?",
+          "ru": "Где проверяют тормозную жидкость?"
+        },
+        {
+          "id": "answer-brake-fluid",
+          "de": "Ich prüfe den Stand am Bremsflüssigkeitsbehälter anhand der Markierungen.",
+          "ru": "Я проверяю уровень по отметкам на бачке тормозной жидкости."
+        },
+        {
+          "id": "question-washer-fluid",
+          "de": "Wo füllen Sie Scheibenwaschflüssigkeit nach?",
+          "ru": "Куда доливают жидкость стеклоомывателя?"
+        },
+        {
+          "id": "answer-washer-fluid",
+          "de": "Sie wird in den dafür vorgesehenen Behälter im Motorraum gefüllt.",
+          "ru": "Её заливают в предназначенный для этого бачок в моторном отсеке."
+        },
+        {
+          "id": "question-lights",
+          "de": "Wie prüfen Sie, ob die Beleuchtung funktioniert?",
+          "ru": "Как проверить, работает ли освещение?"
+        },
+        {
+          "id": "answer-lights",
+          "de": "Ich schalte die jeweilige Beleuchtung ein und kontrolliere sie außen am Fahrzeug.",
+          "ru": "Я включаю нужные огни и проверяю их снаружи автомобиля."
+        },
+        {
+          "id": "question-brake-lights",
+          "de": "Wie können Sie die Bremsleuchten kontrollieren?",
+          "ru": "Как можно проверить стоп-сигналы?"
+        },
+        {
+          "id": "answer-brake-lights",
+          "de": "Ich bitte eine zweite Person um Hilfe oder nutze eine geeignete Spiegelung.",
+          "ru": "Я прошу помочь второго человека или использую подходящее отражение."
+        },
+        {
+          "id": "question-windshield",
+          "de": "Was kontrollieren Sie an der Windschutzscheibe?",
+          "ru": "Что проверяют на лобовом стекле?"
+        },
+        {
+          "id": "answer-windshield",
+          "de": "Ich achte auf ausreichende Sicht und auf Risse oder andere Beschädigungen.",
+          "ru": "Я проверяю, достаточно ли хороший обзор и нет ли трещин или других повреждений."
+        },
+        {
+          "id": "question-controls",
+          "de": "Was stellen Sie vor Fahrtbeginn ein?",
+          "ru": "Что нужно настроить перед началом поездки?"
+        },
+        {
+          "id": "answer-controls",
+          "de": "Ich stelle Sitz, Kopfstütze und Spiegel ein und lege den Sicherheitsgurt an.",
+          "ru": "Я настраиваю сиденье, подголовник и зеркала и пристёгиваюсь."
+        },
+        {
+          "id": "question-warning-lights",
+          "de": "Was machen Sie, wenn eine Warnleuchte aufleuchtet?",
+          "ru": "Что вы сделаете, если загорится предупреждающий индикатор?"
+        },
+        {
+          "id": "answer-warning-lights",
+          "de": "Ich beachte die Anzeige und die Betriebsanleitung und halte bei Bedarf sicher an.",
+          "ru": "Я обращаю внимание на индикатор и руководство по эксплуатации и при необходимости безопасно останавливаюсь."
+        },
+        {
+          "id": "command-show-controls",
+          "de": "Zeigen Sie mir bitte den Schalter für das Abblendlicht.",
+          "ru": "Покажите, пожалуйста, переключатель ближнего света."
+        },
+        {
+          "id": "command-switch-lights",
+          "de": "Schalten Sie bitte das Fernlicht und anschließend die Warnblinkanlage ein.",
+          "ru": "Включите, пожалуйста, дальний свет, а затем аварийную сигнализацию."
+        },
+        {
+          "id": "command-operate-wipers",
+          "de": "Schalten Sie bitte die Scheibenwischer und die Waschanlage ein.",
+          "ru": "Включите, пожалуйста, стеклоочистители и стеклоомыватель."
+        },
+        {
+          "id": "command-open-hood",
+          "de": "Öffnen Sie bitte die Motorhaube.",
+          "ru": "Откройте, пожалуйста, капот."
+        }
+      ]
+    }
+  ]
+}

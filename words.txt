@@ -1,0 +1,91 @@
+1. Links  Налево 
+2. Rechts Направо 
+3. Geradeaus Прямо 
+4. Kreuzung Перекресток 
+5. Ampel Светофор 
+6. Nächste Straße (links/rechts) Следующая улица (налево/направо) 
+7. Halb links/rechts abbiegen Плавный поворот налево/направо 
+8. Erste, zweite, dritte Straße rechts Первая, вторая, третья улица направо 
+(имеется в виду круговое движение) 
+9. Erste, zweite, dritte Ausfahrt nehmen Первый, второй, третий выезд  
+(так же про круговое движение) 
+10. Der Vorfahrtsstraße folgen Следуйте по приоритетной дороге 
+11. In Richtung … fahren Ехать в направлении … 
+12. Richtung Autobahn В направлении автобана 
+13. Wenn nichts gesagt wird, geht es 
+geradeaus 
+Если ничего не сказано, двигаться 
+прямо 
+   
+14. Anhalten Остановиться 
+15. Rückwärts fahren (links/rechts) Движение назад (налево/направо) 
+16. Vorwärts fahren (links/rechts) Движение вперед (налево/направо) 
+17. Einparken längs/quer 
+(vorwärts/rückwärts) 
+Парковка продольно/поперечно 
+(вперед/назад) 
+18. Umkehren Разворот 
+19. Hinter dem Fahrzeug einparken Припарковаться позади автомобиля 
+20. Zwischen Fahrzeugen einparken Припарковать между автомобилями 
+21. Gefahrbremsung / Abbremsen 
+mit höchstmöglicher Verzögerung 
+Экстренное торможение / Торможение 
+с максимальным замедлением 
+   
+22. Sicherheitskontrolle Проверка безопасности 
+23. Funktion prüfen von Проверить функцию 
+24. Einschalten von Включить … 
+25. Ausschalten von Выключить … 
+26. Zeigen von Показать … 
+27. Standlicht Парковочные огни 
+28. Abblendlicht Ближний свет фар 
+29. Fernlicht Дальний свет фар 
+30. Nebelschlussleuchte Задний противотуманный фонарь 
+31. Warnblinkanlage Аварийная сигнализация 
+32. Blinker Поворотник 
+33. Hupe Сигнал 
+34. Bremsleuchte Стоп-сигналы 
+35. Kontrollleuchten benennen Назвать контрольные лампочки 
+36. Schlussleuchten mit 
+Kennzeichenbeleuchtung 
+Задние фонари с подсветкой 
+номерного знака 
+37. Lenkung Рулевое управление 
+38. Lenkschloss entriegeln Разблокировать замок рулевого 
+управления 
+39. Bremsanlage Система торможения 
+40. Betriebsbremse (Fußbremse) Рабочий тормоз (Ножной тормоз) 
+41. Feststellbremse Стояночный тормоз 
+   
+42. Flüssigkeitsstände prüfen Проверить уровни жидкости 
+43. Motoröl Моторное масло 
+44. Kühlmittel Охлаждающая жидкость 
+45. Scheibenwaschflüssigkeit Омывающая жидкость 
+   
+46. Reifen kontrollieren Проверка шин (вопрос, который может 
+задать экзаменатор и 3 ответа ниже) 
+47. Beschädigung Повреждения (проверка) 
+48. Profiltiefe 1,6 мм Глубина протектора 1,6 мм 
+49. Reifendruck Давление в шинах 
+   
+50. Rückstrahler Отражатели (вопрос, который может 
+задать экзаменатор и 3 ответа ниже) 
+51. Beschädigung Повреждения (проверка) 
+52. Vorhandensein Быть в наличии 
+53. Saubere Чистые 
+   
+54. Sicherheitsgurt Ремень безопасности 
+55. Lenkrad Руль 
+56. Bremse Тормоз 
+57. Handbremse Ручной тормоз 
+58. Schalthebel Рычаг скоростей 
+59. Gang Передача 
+60. Scheibenwischer Дворники 
+61. Lichtschalter Выключатель 
+62. Heizung Обогреватель 
+63. Gebläse Вентилятор 
+64. Motorhaube öffnen Открыть капот 
+65. Fenster öffnen/schließen Открыть/закрыть окно 
+66. Spiegel (einstellen) Зеркало (настроить) 
+67. Außenspiegel (einstellen) Наружное зеркало (настроить) 
+68. Heckscheibenheizung einschalten Включить обогрев заднего стекла 
