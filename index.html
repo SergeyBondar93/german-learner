@@ -52,10 +52,10 @@
     .level-heading h2 { margin: 0; font-size: 20px; }
     .level-heading span, .topic-meta { color: var(--muted); font-size: 12px; }
     .topic-card, .info-card, .exercise-card { border: 1px solid var(--border); border-radius: 16px; background: var(--surface); }
-    .topic-card { display: block; width: 100%; margin: 0 0 10px; padding: 16px; text-align: left; cursor: pointer; transition: border-color .15s, transform .15s; }
+    .topic-card { display: block; width: 100%; margin: 0 0 10px; padding: 12px; text-align: left; cursor: pointer; transition: border-color .15s, transform .15s; }
     .auto-topic-row { display: grid; grid-template-columns: minmax(0, 2fr) minmax(84px, 1fr); gap: 8px; margin-bottom: 10px; }
     .auto-topic-row .topic-card { margin: 0; }
-    .topic-list-button { min-height: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); color: var(--accent); font-size: 13px; font-weight: 750; cursor: pointer; touch-action: manipulation; }
+    .topic-list-button { min-height: 100%; padding: 8px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); color: var(--accent); font-size: 13px; font-weight: 750; cursor: pointer; touch-action: manipulation; }
     .topic-list-button:active { transform: scale(.985); }
     .topic-card:active, .word:active, .button:active, .tab:active { transform: scale(.985); }
     .topic-card:hover { border-color: #b8c6ff; }
@@ -155,7 +155,8 @@
     @media (min-width: 600px) {
       .page { width: min(100% - 48px, 720px); }
       .header { padding-bottom: 22px; }
-      .topic-card, .info-card, .exercise-card { padding: 19px; }
+      .topic-card { padding: 14px; }
+      .info-card, .exercise-card { padding: 19px; }
       .auto-card { min-height: 360px; }
     }
     @media (prefers-reduced-motion: reduce) {
