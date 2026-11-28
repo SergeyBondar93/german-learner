@@ -204,7 +204,7 @@
       speechListening: false,
       autoEnabled: true,
       autoRussianEnabled: true,
-      autoIntervalMs: 500,
+      autoIntervalMs: 250,
       autoSpeechRate: 1.25,
       autoExampleEnabled: false,
       autoSpeechStatus: '',
@@ -697,7 +697,7 @@ const matchSpeechAlternatives = function matchSpeechAlternatives(transcripts, op
       if (!section) return;
       state.autoEnabled = true;
       state.autoRussianEnabled = true;
-      state.autoIntervalMs = 500;
+      state.autoIntervalMs = 250;
       state.autoSpeechRate = 1.25;
       state.autoExampleEnabled = false;
       state.autoSectionId = section.id;
@@ -753,7 +753,7 @@ const matchSpeechAlternatives = function matchSpeechAlternatives(transcripts, op
         + '<label class="auto-toggle"><input type="checkbox" data-auto-control="auto"' + (state.autoEnabled ? ' checked' : '') + (canSynthesizeSpeech ? '' : ' disabled') + '> Auto</label>'
         + '<label class="auto-toggle"><input type="checkbox" data-auto-control="russian"' + (state.autoRussianEnabled ? ' checked' : '') + (canSynthesizeSpeech ? '' : ' disabled') + '> + RU</label>'
         + '<label class="auto-toggle auto-example-toggle"><input type="checkbox" data-auto-control="example"' + (state.autoExampleEnabled ? ' checked' : '') + (canSynthesizeSpeech ? '' : ' disabled') + '> Воспроизводить предложение DE</label>'
-        + '<label class="auto-interval"><span>Пауза</span><input type="range" min="100" max="1000" step="100" value="' + state.autoIntervalMs + '" aria-label="Пауза перед следующим элементом" data-auto-control="interval"><output data-auto-interval-output>' + state.autoIntervalMs + ' мс</output></label>'
+        + '<label class="auto-interval"><span>Пауза</span><input type="range" min="100" max="1000" step="50" value="' + state.autoIntervalMs + '" aria-label="Пауза перед следующим элементом" data-auto-control="interval"><output data-auto-interval-output>' + state.autoIntervalMs + ' мс</output></label>'
         + '<label class="auto-interval auto-speed"><span>Скорость</span><input type="range" min="0.7" max="2.5" step="0.05" value="' + state.autoSpeechRate + '" aria-label="Скорость воспроизведения" data-auto-control="rate"><output data-auto-rate-output>' + state.autoSpeechRate + '×</output></label>'
         + '</div></aside>'
         + '<section class="auto-card" aria-label="Немецкий элемент, перевод и пример"><div class="auto-word-line"><button class="button auto-previous" type="button" data-action="auto-previous" aria-label="Предыдущий элемент" title="Предыдущий элемент"' + (index === 0 ? ' disabled' : '') + '>‹</button><p class="auto-german" lang="de">' + escapeHtml(item.de) + '</p></div><p class="auto-russian" lang="ru">' + escapeHtml(item.ru) + '</p><p class="auto-example-label">Пример</p><p class="auto-example" lang="de">' + escapeHtml(item.sentenceDe) + '</p></section>'
@@ -825,7 +825,7 @@ const matchSpeechAlternatives = function matchSpeechAlternatives(transcripts, op
           state.autoSectionId = autoRoute.section.id;
           state.autoEnabled = true;
           state.autoRussianEnabled = true;
-          state.autoIntervalMs = 500;
+          state.autoIntervalMs = 250;
           state.autoSpeechRate = 1.25;
           state.autoExampleEnabled = false;
           state.autoItemId = null;

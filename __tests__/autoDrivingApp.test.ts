@@ -202,7 +202,7 @@ describe('Auto reader', () => {
     expect(harness.app.innerHTML).toMatch(/data-auto-control="example"(?! checked)/);
     expect(harness.app.innerHTML).toContain(section.items[0].sentenceDe);
     expect(harness.app.innerHTML).toMatch(/data-action="auto-previous"[^>]*disabled/);
-    expect(harness.app.innerHTML).toContain('min="100" max="1000" step="100" value="500"');
+    expect(harness.app.innerHTML).toContain('min="100" max="1000" step="50" value="250"');
     expect(harness.app.innerHTML).toContain('min="0.7" max="2.5" step="0.05" value="1.25"');
     expect(harness.app.innerHTML).toContain('data-auto-rate-output>1.25×');
     expect(harness.app.innerHTML.indexOf('auto-settings-panel')).toBeLessThan(
