@@ -21,6 +21,22 @@ interface AutoData {
   sections: AutoSection[];
 }
 
+interface WordEntry {
+  word: string;
+  spoken: string;
+  partOfSpeech: string;
+  translations: string[];
+  synonyms: Array<{ word: string; translation: string }>;
+  example: { de: string; ru: string };
+  participleI?: string;
+  participleII?: string;
+  plural?: string | null;
+}
+
+interface WordsData {
+  words: WordEntry[];
+}
+
 interface FakeUtterance {
   text: string;
   lang: string;
@@ -44,9 +60,14 @@ function createAutoHarness(speechSupported = true) {
   const autoDataMatch = html.match(
     /<script id="auto-data" type="application\/json">([\s\S]*?)<\/script>/,
   );
+  const wordsDataMatch = html.match(
+    /<script id="words-data" type="application\/json">([\s\S]*?)<\/script>/,
+  );
   const appScripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)];
   const appScript = appScripts[appScripts.length - 1]?.[1];
-  if (!autoDataMatch || !appScript) throw new Error('Generated app data or script is missing.');
+  if (!autoDataMatch || !wordsDataMatch || !appScript) {
+    throw new Error('Generated app data or script is missing.');
+  }
 
   const listeners = new Map<string, (event: { target: Record<string, unknown> }) => void>();
   const windowListeners = new Map<string, () => void>();
@@ -55,6 +76,7 @@ function createAutoHarness(speechSupported = true) {
   let nextTimerId = 0;
   let cancelCount = 0;
   const autoData = JSON.parse(autoDataMatch[1]) as AutoData;
+  const wordsData = JSON.parse(wordsDataMatch[1]) as WordsData;
   const searchResults = { innerHTML: '' };
   let topicListScrollCount = 0;
   const topicList = { scrollIntoView: () => topicListScrollCount += 1 };
@@ -85,6 +107,7 @@ function createAutoHarness(speechSupported = true) {
     getElementById(id: string) {
       if (id === 'app') return app;
       if (id === 'auto-data') return { textContent: autoDataMatch[1] };
+      if (id === 'words-data') return { textContent: wordsDataMatch[1] };
       if (id === 'topic-data') {
         const topicData = html.match(
           /<script id="topic-data" type="application\/json">([\s\S]*?)<\/script>/,
@@ -138,6 +161,7 @@ function createAutoHarness(speechSupported = true) {
   return {
     app,
     autoData,
+    wordsData,
     utterances,
     timers,
     getStored(key: string) {
@@ -215,6 +239,52 @@ describe('Auto reader', () => {
     harness.click('level', { level: 'Auto' });
     expect(harness.app.innerHTML).toContain('aria-label="Темы авто"');
     expect(harness.topicListScrollCount).toBe(2);
+
+    harness.click('level', { level: 'Words' });
+    expect(harness.app.innerHTML).toContain('aria-label="Словарь Words"');
+    expect(harness.topicListScrollCount).toBe(3);
+  });
+
+  it('keeps all dictionary entries and shows word forms and examples in the Words reader', () => {
+    const harness = createAutoHarness();
+    expect(harness.wordsData.words).toHaveLength(4260);
+
+    harness.click('level', { level: 'Words' });
+    expect(harness.app.innerHTML).toContain('data-action="words-open"');
+    harness.click('words-open');
+
+    const first = harness.wordsData.words[0];
+    expect(harness.app.innerHTML).toContain(first.word);
+    expect(harness.app.innerHTML).toContain(first.translations[0]);
+    expect(harness.app.innerHTML).toContain(first.example.de);
+    expect(harness.utterances[0]).toMatchObject({
+      text: first.spoken,
+      lang: 'de-DE',
+      rate: 1.25,
+    });
+    expect(harness.app.innerHTML).toMatch(/data-auto-control="auto" checked/);
+    expect(harness.app.innerHTML).toMatch(/data-auto-control="russian" checked/);
+
+    const verbIndex = harness.wordsData.words.findIndex((word) => word.participleI);
+    const verb = harness.wordsData.words[verbIndex];
+    harness.setHash(`#/words/${verbIndex}`);
+    expect(harness.app.innerHTML).toContain(verb.participleI || '');
+    expect(harness.app.innerHTML).toContain(verb.participleII || '');
+    expect(harness.app.innerHTML).toContain('Partizip I · Partizip II');
+  });
+
+  it('loops the Words deck and counts full rounds', () => {
+    const harness = createAutoHarness();
+    harness.click('level', { level: 'Words' });
+    harness.click('words-open');
+    harness.setHash(`#/words/${harness.wordsData.words.length - 1}`);
+    harness.click('auto-next');
+
+    expect(harness.app.innerHTML).toContain('1 / 4260');
+    expect(harness.app.innerHTML).toContain(harness.wordsData.words[0].word);
+    expect(JSON.parse(harness.getStored('wort-fuer-wort-auto-rounds-v1') || '{}')).toEqual({
+      words: 1,
+    });
   });
 
   it('shows settings first, speaks at the selected rate, then advances after the selected pause', () => {
@@ -378,6 +448,22 @@ describe('Auto reader', () => {
     harness.click('auto-search-open', { section: 'fluids-and-engine', item: 'das-kuehlmittel' });
     expect(harness.app.innerHTML).toContain('AUTO · СПИСОК');
     expect(harness.app.innerHTML).toContain('class="auto-list-item is-search-match" data-auto-list-item="das-kuehlmittel"');
+  });
+
+  it('searches dictionary translations and resolves matching words in the Words reader', () => {
+    const harness = createAutoHarness();
+    const streetIndex = harness.wordsData.words.findIndex((word) => word.word === 'die Straße');
+    expect(streetIndex).toBeGreaterThanOrEqual(0);
+
+    harness.click('level', { level: 'Words' });
+    harness.search('улица');
+    expect(harness.searchResults).toContain('die Straße');
+
+    harness.search('strase');
+    expect(harness.searchResults).toContain('die Straße');
+    harness.click('words-search-open', { index: String(streetIndex) });
+    expect(harness.app.innerHTML).toContain('die Straße');
+    expect(harness.app.innerHTML).toContain(`${streetIndex + 1} / 4260`);
   });
 
   it('reports speech errors and keeps Next available', () => {
