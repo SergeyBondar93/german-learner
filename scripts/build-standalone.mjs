@@ -472,9 +472,18 @@ const output = `<!doctype html>
     button { color: inherit; }
     .page { width: min(100% - 32px, 720px); margin: 0 auto; padding: 0 0 calc(32px + env(safe-area-inset-bottom)); }
     .page.lesson-page { padding-bottom: calc(190px + env(safe-area-inset-bottom)); }
-    .header { padding: calc(16px + env(safe-area-inset-top)) 0 18px; border-bottom: 1px solid var(--border); }
+    .header { position: relative; z-index: 20; padding: calc(16px + env(safe-area-inset-top)) 0 18px; border-bottom: 1px solid var(--border); }
     .brand { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: .3px; }
     .caption { margin: 3px 0 0; color: var(--muted); font-size: 12px; }
+    .app-search { position: relative; margin-top: 12px; }
+    .app-search input { width: 100%; min-height: 44px; padding: 0 13px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--ink); font: inherit; }
+    .auto-search-results { position: absolute; top: calc(100% + 6px); right: 0; left: 0; z-index: 30; max-height: 45vh; overflow-y: auto; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); box-shadow: 0 8px 24px rgba(20, 33, 61, .14); }
+    .auto-search-results:empty { display: none; }
+    .search-result-summary { margin: 0; padding: 9px 12px; color: var(--muted); font-size: 12px; }
+    .auto-search-result { display: block; width: 100%; padding: 10px 12px; border: 0; border-top: 1px solid var(--border); background: var(--surface); text-align: left; cursor: pointer; }
+    .auto-search-result:active { background: #f5f7fb; }
+    .search-result-de { display: block; font-size: 14px; font-weight: 750; }
+    .search-result-ru, .search-result-sentence, .search-result-section { display: block; margin-top: 3px; color: var(--muted); font-size: 12px; line-height: 1.4; }
     .intro { padding: 28px 0 8px; }
     .eyebrow, .label { margin: 0 0 8px; color: var(--accent); font-size: 11px; font-weight: 800; letter-spacing: 1.1px; }
     h1 { margin: 0 0 8px; font-size: clamp(26px, 7vw, 32px); line-height: 1.18; letter-spacing: -.5px; }
@@ -488,6 +497,10 @@ const output = `<!doctype html>
     .level-heading span, .topic-meta { color: var(--muted); font-size: 12px; }
     .topic-card, .info-card, .exercise-card { border: 1px solid var(--border); border-radius: 16px; background: var(--surface); }
     .topic-card { display: block; width: 100%; margin: 0 0 10px; padding: 16px; text-align: left; cursor: pointer; transition: border-color .15s, transform .15s; }
+    .auto-topic-row { display: grid; grid-template-columns: minmax(0, 2fr) minmax(84px, 1fr); gap: 8px; margin-bottom: 10px; }
+    .auto-topic-row .topic-card { margin: 0; }
+    .topic-list-button { min-height: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); color: var(--accent); font-size: 13px; font-weight: 750; cursor: pointer; touch-action: manipulation; }
+    .topic-list-button:active { transform: scale(.985); }
     .topic-card:active, .word:active, .button:active, .tab:active { transform: scale(.985); }
     .topic-card:hover { border-color: #b8c6ff; }
     .topic-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
@@ -495,6 +508,7 @@ const output = `<!doctype html>
     .topic-meta { padding: 5px 9px; border-radius: 20px; background: #f5f7fb; }
     .topic-title { display: block; margin-bottom: 5px; font-size: 17px; font-weight: 750; line-height: 1.35; }
     .topic-summary { display: block; color: var(--muted); font-size: 13px; line-height: 1.5; }
+    .topic-rounds { display: block; margin-top: 7px; color: var(--accent); font-size: 12px; font-weight: 700; }
     .clear-progress { display: flex; width: 100%; min-height: 48px; align-items: center; justify-content: center; margin: 20px 0 0; padding: 10px 16px; border: 1px solid #f1c7c5; border-radius: 12px; background: #fff; color: #b42318; font-size: 14px; font-weight: 750; cursor: pointer; touch-action: manipulation; }
     .clear-progress:active { transform: scale(.985); }
     .back { min-height: 44px; margin: 8px 0 6px -10px; padding: 0 10px; border: 0; background: transparent; color: var(--accent); font-weight: 750; cursor: pointer; }
@@ -554,9 +568,8 @@ const output = `<!doctype html>
     .button:disabled { opacity: .42; cursor: default; transform: none; }
     .footer { margin-top: 24px; color: var(--muted); font-size: 12px; line-height: 1.5; text-align: center; }
     .page.auto-page { padding-bottom: calc(100px + env(safe-area-inset-bottom)); }
-    .auto-card { display: grid; min-height: 42vh; align-content: center; gap: 18px; margin-top: 12px; padding: 24px 18px; border: 1px solid var(--border); border-radius: 18px; background: var(--surface); text-align: center; }
-    .auto-word-line { display: grid; grid-template-columns: 42px minmax(0, 1fr); align-items: center; gap: 8px; }
-    .auto-previous { width: 42px; min-height: 42px; padding: 0; border-radius: 50%; font-size: 24px; }
+    .auto-card { position: relative; display: grid; min-height: 42vh; align-content: center; gap: 18px; margin-top: 12px; padding: 24px 18px; border: 1px solid var(--border); border-radius: 18px; background: var(--surface); text-align: center; }
+    .auto-previous { position: absolute; top: 12px; left: 12px; width: 42px; min-height: 42px; padding: 0; border-radius: 50%; font-size: 24px; }
     .auto-card .auto-german { margin: 0; font-size: clamp(28px, 8vw, 42px); font-weight: 800; line-height: 1.3; overflow-wrap: anywhere; }
     .auto-card .auto-russian { margin: 0; color: var(--muted); font-size: clamp(19px, 5vw, 24px); line-height: 1.5; overflow-wrap: anywhere; }
     .auto-example-label { margin: 4px 0 -12px; color: var(--muted); font-size: 11px; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
@@ -576,6 +589,13 @@ const output = `<!doctype html>
     .auto-done h2 { margin: 0 0 8px; font-size: 24px; }
     .auto-done p { margin: 0; color: var(--muted); line-height: 1.5; }
     .auto-done-actions { display: grid; gap: 10px; margin-top: 22px; }
+    .auto-list { display: grid; gap: 10px; margin-top: 16px; }
+    .auto-list-item { padding: 14px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); }
+    .auto-list-item.is-search-match { border-color: var(--accent); }
+    .auto-list-item p { margin: 0; line-height: 1.5; overflow-wrap: anywhere; }
+    .auto-list-item .auto-list-de { font-size: 16px; font-weight: 750; }
+    .auto-list-item .auto-list-ru { margin-top: 4px; color: var(--muted); font-size: 14px; }
+    .auto-list-item .auto-list-sentence { margin-top: 10px; color: var(--muted); font-size: 13px; }
     @media (min-width: 600px) {
       .page { width: min(100% - 48px, 720px); }
       .header { padding-bottom: 22px; }
@@ -597,6 +617,27 @@ const output = `<!doctype html>
     const AUTO_DATA = JSON.parse(document.getElementById('auto-data').textContent);
     ${progressStoreSource}
     const progressStore = createProgressStore(window.localStorage);
+    const AUTO_ROUNDS_STORAGE_KEY = 'wort-fuer-wort-auto-rounds-v1';
+    const readAutoRounds = () => {
+      const stored = window.localStorage.getItem(AUTO_ROUNDS_STORAGE_KEY);
+      if (stored === null) return {};
+      const counts = JSON.parse(stored);
+      if (
+        typeof counts !== 'object' ||
+        counts === null ||
+        Array.isArray(counts) ||
+        !Object.values(counts).every((count) => Number.isSafeInteger(count) && count >= 0)
+      ) {
+        throw new Error('Счётчик кругов Auto повреждён. Очисти прогресс и попробуй снова.');
+      }
+      return counts;
+    };
+    const getAutoRoundCount = (sectionId) => readAutoRounds()[sectionId] || 0;
+    const markAutoRoundCompleted = (sectionId) => {
+      const counts = readAutoRounds();
+      counts[sectionId] = (counts[sectionId] || 0) + 1;
+      window.localStorage.setItem(AUTO_ROUNDS_STORAGE_KEY, JSON.stringify(counts));
+    };
     const LEVELS = ['A2', 'B1', 'B2', 'Местоимения', 'Auto'];
     const app = document.getElementById('app');
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -619,6 +660,7 @@ const output = `<!doctype html>
       autoSectionId: null,
       autoItemId: null,
       autoSpeechCompleted: false,
+      autoSearchQuery: '',
     };
     const canSynthesizeSpeech = 'speechSynthesis' in window
       && typeof window.SpeechSynthesisUtterance === 'function';
@@ -629,6 +671,70 @@ const output = `<!doctype html>
     const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
     })[char]);
+    const normalizeAutoSearchText = (value) => String(value)
+      .toLocaleLowerCase('de-DE')
+      .replace(/ß/g, 'ss')
+      .normalize('NFD')
+      .replace(/[\\u0300-\\u036f]/g, '')
+      .replace(/[^a-z0-9а-я\\s]/gi, ' ')
+      .trim();
+    const searchEditDistance = (left, right) => {
+      if (Math.abs(left.length - right.length) > 2) return 3;
+      let previous = Array.from({ length: right.length + 1 }, (_, index) => index);
+      for (let row = 1; row <= left.length; row += 1) {
+        const current = [row];
+        for (let column = 1; column <= right.length; column += 1) {
+          current[column] = Math.min(
+            current[column - 1] + 1,
+            previous[column] + 1,
+            previous[column - 1] + (left[row - 1] === right[column - 1] ? 0 : 1),
+          );
+        }
+        previous = current;
+      }
+      return previous[right.length];
+    };
+    const autoSearchTokenMatches = (queryToken, candidateTokens) => candidateTokens.some((candidate) => {
+      if (candidate.includes(queryToken)) return true;
+      const maxDistance = queryToken.length >= 8 ? 2 : 1;
+      return queryToken.length >= 4
+        && Math.abs(candidate.length - queryToken.length) <= maxDistance
+        && searchEditDistance(queryToken, candidate) <= maxDistance;
+    });
+    const findAutoSearchMatches = (query) => {
+      const normalizedQuery = normalizeAutoSearchText(query);
+      const queryTokens = normalizedQuery.split(/\\s+/).filter(Boolean);
+      if (!queryTokens.length) return [];
+      return AUTO_DATA.sections.flatMap((section, sectionIndex) => section.items.map((item, itemIndex) => {
+        const fields = [
+          normalizeAutoSearchText(item.de),
+          normalizeAutoSearchText(item.ru),
+          normalizeAutoSearchText(item.sentenceDe),
+          normalizeAutoSearchText(section.titleRu),
+          normalizeAutoSearchText(section.titleDe),
+        ];
+        const fieldTokens = fields.flatMap((field) => field.split(/\\s+/).filter(Boolean));
+        if (!queryTokens.every((token) => autoSearchTokenMatches(token, fieldTokens))) return null;
+        const german = fields[0];
+        const russian = fields[1];
+        const score = queryTokens.reduce((total, token) => total
+          + (german.split(/\\s+/).includes(token) ? 100 : german.includes(token) ? 70
+            : russian.includes(token) ? 55 : fields.some((field) => field.includes(token)) ? 25 : 0), 0)
+          + ((fields[3] + ' ' + fields[4]).includes(normalizedQuery) ? 20 : 0);
+        return { section, item, score, order: sectionIndex * 1000 + itemIndex };
+      })).filter(Boolean).sort((left, right) => right.score - left.score || left.order - right.order);
+    };
+    const renderAutoSearchResults = (query) => {
+      const normalizedQuery = normalizeAutoSearchText(query);
+      if (!normalizedQuery) return '';
+      const matches = findAutoSearchMatches(normalizedQuery);
+      if (!matches.length) return '<p class="search-result-summary">Ничего не найдено</p>';
+      const visibleMatches = matches.slice(0, 10);
+      return '<p class="search-result-summary">' + (matches.length > visibleMatches.length
+        ? 'Показаны первые ' + visibleMatches.length + ' из ' + matches.length
+        : 'Найдено: ' + matches.length) + '</p>'
+        + visibleMatches.map(({ section, item }) => '<button class="auto-search-result" type="button" data-action="auto-search-open" data-section="' + escapeHtml(section.id) + '" data-item="' + escapeHtml(item.id) + '"><span class="search-result-de" lang="de">' + escapeHtml(item.de) + '</span><span class="search-result-ru" lang="ru">' + escapeHtml(item.ru) + '</span><span class="search-result-sentence" lang="de">' + escapeHtml(item.sentenceDe) + '</span><span class="search-result-section">' + escapeHtml(section.titleRu) + '</span></button>').join('');
+    };
     const tokenize = (sentence) => sentence.trim().split(/\\s+/).filter(Boolean);
     const normalizeWord = (word) => word
       .toLocaleLowerCase('de-DE')
@@ -780,7 +886,16 @@ const output = `<!doctype html>
       if (!Number.isInteger(index) || index < 0 || index >= section.items.length) return null;
       return { section, completed: false, index };
     };
-    const renderHeader = () => '<header class="header"><p class="brand">Wort für Wort</p><p class="caption">Немецкий — по шагам</p></header>';
+    const currentAutoListRoute = () => {
+      const parts = decodeURIComponent(location.hash.replace(/^#\\/?/, '')).split('/');
+      if (parts[0] !== 'auto-list' || !parts[1]) return null;
+      const section = AUTO_DATA.sections.find((item) => item.id === parts[1]);
+      if (!section) return null;
+      const itemId = parts[2] || null;
+      if (itemId && !section.items.some((item) => item.id === itemId)) return null;
+      return { section, itemId };
+    };
+    const renderHeader = () => '<header class="header"><p class="brand">Wort für Wort</p><p class="caption">Немецкий — по шагам</p><div class="app-search"><input type="search" data-auto-search aria-label="Поиск слов и предложений на немецком или русском" placeholder="Поиск: немецкий или русский" autocomplete="off" value="' + escapeHtml(state.autoSearchQuery) + '"><div class="auto-search-results" data-auto-search-results>' + renderAutoSearchResults(state.autoSearchQuery) + '</div></div></header>';
     const clearAutoTimers = () => {
       window.clearTimeout(autoRussianTimer);
       window.clearTimeout(autoAdvanceTimer);
@@ -917,7 +1032,10 @@ const output = `<!doctype html>
       if (index >= section.items.length) {
         state.autoItemId = null;
         state.autoSpeechStatus = '';
-        location.hash = '#/auto-complete/' + encodeURIComponent(section.id);
+        markAutoRoundCompleted(section.id);
+        const sectionIndex = AUTO_DATA.sections.findIndex((item) => item.id === section.id);
+        const nextSection = AUTO_DATA.sections[(sectionIndex + 1) % AUTO_DATA.sections.length];
+        openAutoSection(nextSection.id);
         return;
       }
       state.autoItemId = section.items[index].id;
@@ -935,6 +1053,17 @@ const output = `<!doctype html>
       state.autoExampleEnabled = false;
       state.autoSectionId = section.id;
       goToAutoItem(section.id, 0);
+    };
+    const openAutoList = (sectionId, itemId = null) => {
+      const section = AUTO_DATA.sections.find((item) => item.id === sectionId);
+      if (!section) return;
+      stopAutoPlayback();
+      state.autoSectionId = null;
+      state.autoItemId = null;
+      state.autoSpeechStatus = '';
+      state.level = 'Auto';
+      location.hash = '#/auto-list/' + encodeURIComponent(section.id)
+        + (itemId ? '/' + encodeURIComponent(itemId) : '');
     };
     const returnToAutoTopics = () => {
       stopAutoPlayback();
@@ -962,7 +1091,7 @@ const output = `<!doctype html>
           + '<section aria-label="Темы авто"><div class="level-heading"><h2>Выбери тему</h2><span>' + AUTO_DATA.sections.length + ' тем</span></div>'
           + AUTO_DATA.sections.map((section, index) => {
             const itemLabel = section.type === 'vocabulary' ? 'слов и выражений' : 'фраз';
-            return '<button class="topic-card" type="button" data-action="auto-open" data-section="' + escapeHtml(section.id) + '"><span class="topic-top"><span class="topic-number">' + String(index + 1).padStart(2, '0') + '</span><span class="topic-meta">' + section.items.length + ' ' + itemLabel + '</span></span><span class="topic-title">' + escapeHtml(section.titleRu) + '</span><span class="topic-summary">' + escapeHtml(section.titleDe) + '</span></button>';
+            return '<div class="auto-topic-row"><button class="topic-card" type="button" data-action="auto-open" data-section="' + escapeHtml(section.id) + '"><span class="topic-top"><span class="topic-number">' + String(index + 1).padStart(2, '0') + '</span><span class="topic-meta">' + section.items.length + ' ' + itemLabel + '</span></span><span class="topic-title">' + escapeHtml(section.titleRu) + '</span><span class="topic-summary">' + escapeHtml(section.titleDe) + '</span><span class="topic-rounds">Кругов: ' + getAutoRoundCount(section.id) + '</span></button><button class="topic-list-button" type="button" data-action="auto-list-open" data-section="' + escapeHtml(section.id) + '">Список</button></div>';
           }).join('')
           + '</section><footer class="footer">На Samsung Galaxy озвучивание использует системный голос Android, если он доступен браузеру. Если немецкая речь не звучит, проверьте установку немецких голосовых данных в настройках синтеза речи.</footer>';
         return;
@@ -973,6 +1102,20 @@ const output = `<!doctype html>
         + topics.map((topic, index) => '<button class="topic-card" type="button" data-action="open" data-topic="' + escapeHtml(topic.id) + '"><span class="topic-top"><span class="topic-number">' + String(index + 1).padStart(2, '0') + '</span><span class="topic-meta">Выполнено ' + progressStore.getCompletedCount(topic.id) + ' из ' + topic.exercises.length + '</span></span><span class="topic-title">' + escapeHtml(topic.title) + '</span><span class="topic-summary">' + escapeHtml(topic.summary) + '</span></button>').join('')
         + '</section><footer class="footer">Разбирай грамматику на русском и практикуй немецкий в предложениях из жизни.</footer>'
         + '<button class="clear-progress" type="button" data-action="clear-progress">Очистить прогресс</button>';
+    }
+    function renderAutoList(section, itemId) {
+      app.innerHTML = renderHeader()
+        + '<button class="back" type="button" data-action="auto-home">‹  Все темы Auto</button>'
+        + '<section class="lesson-heading"><p class="eyebrow">AUTO · СПИСОК</p><h1>' + escapeHtml(section.titleRu) + '</h1><p class="body-copy">' + escapeHtml(section.titleDe) + '</p></section>'
+        + '<section aria-label="Слова, переводы и примеры"><div class="level-heading"><h2>Слова и предложения</h2><span>' + section.items.length + ' элементов</span></div><div class="auto-list">'
+        + section.items.map((item) => '<article class="auto-list-item' + (item.id === itemId ? ' is-search-match' : '') + '" data-auto-list-item="' + escapeHtml(item.id) + '"><p class="auto-list-de" lang="de">' + escapeHtml(item.de) + '</p><p class="auto-list-ru" lang="ru">' + escapeHtml(item.ru) + '</p><p class="auto-list-sentence" lang="de">' + escapeHtml(item.sentenceDe) + '</p></article>').join('')
+        + '</div></section>';
+      if (itemId) {
+        const selectedItem = app.querySelector('[data-auto-list-item="' + itemId + '"]');
+        if (selectedItem && typeof selectedItem.scrollIntoView === 'function') {
+          selectedItem.scrollIntoView({ block: 'center' });
+        }
+      }
     }
     function renderAutoLesson(section, index) {
       const item = section.items[index];
@@ -989,7 +1132,7 @@ const output = `<!doctype html>
         + '<label class="auto-interval"><span>Пауза</span><input type="range" min="100" max="1000" step="50" value="' + state.autoIntervalMs + '" aria-label="Пауза перед следующим элементом" data-auto-control="interval"><output data-auto-interval-output>' + state.autoIntervalMs + ' мс</output></label>'
         + '<label class="auto-interval auto-speed"><span>Скорость</span><input type="range" min="0.7" max="2.5" step="0.05" value="' + state.autoSpeechRate + '" aria-label="Скорость воспроизведения" data-auto-control="rate"><output data-auto-rate-output>' + state.autoSpeechRate + '×</output></label>'
         + '</div></aside>'
-        + '<section class="auto-card" aria-label="Немецкий элемент, перевод и пример"><div class="auto-word-line"><button class="button auto-previous" type="button" data-action="auto-previous" aria-label="Предыдущий элемент" title="Предыдущий элемент"' + (index === 0 ? ' disabled' : '') + '>‹</button><p class="auto-german" lang="de">' + escapeHtml(item.de) + '</p></div><p class="auto-russian" lang="ru">' + escapeHtml(item.ru) + '</p><p class="auto-example-label">Пример</p><p class="auto-example" lang="de">' + escapeHtml(item.sentenceDe) + '</p></section>'
+        + '<section class="auto-card" aria-label="Немецкий элемент, перевод и пример"><button class="button auto-previous" type="button" data-action="auto-previous" aria-label="Предыдущий элемент" title="Предыдущий элемент"' + (index === 0 ? ' disabled' : '') + '>‹</button><p class="auto-german" lang="de">' + escapeHtml(item.de) + '</p><p class="auto-russian" lang="ru">' + escapeHtml(item.ru) + '</p><p class="auto-example-label">Пример</p><p class="auto-example" lang="de">' + escapeHtml(item.sentenceDe) + '</p></section>'
         + '<p class="auto-status" role="status">' + escapeHtml(state.autoSpeechStatus) + '</p>'
         + '<aside class="exercise-action-bar auto-action-bar" aria-label="Управление озвучиванием">'
         + '<button class="button primary" type="button" data-action="auto-next">Дальше</button>'
@@ -1050,7 +1193,8 @@ const output = `<!doctype html>
     function render() {
       const route = currentRoute();
       const autoRoute = currentAutoRoute();
-      app.classList.toggle('lesson-page', Boolean(route) || Boolean(autoRoute));
+      const autoListRoute = currentAutoListRoute();
+      app.classList.toggle('lesson-page', Boolean(route) || Boolean(autoRoute) || Boolean(autoListRoute));
       app.classList.toggle('auto-page', Boolean(autoRoute));
       if (autoRoute) {
         if (state.autoSectionId !== autoRoute.section.id) {
@@ -1082,6 +1226,11 @@ const output = `<!doctype html>
         stopAutoPlayback();
         state.autoSectionId = null;
         state.autoItemId = null;
+      }
+      if (autoListRoute) {
+        state.level = 'Auto';
+        renderAutoList(autoListRoute.section, autoListRoute.itemId);
+        return;
       }
       if (!route) {
         if (location.hash && location.hash !== '#/' && location.hash !== '#') {
@@ -1129,6 +1278,14 @@ const output = `<!doctype html>
           openAutoSection(button.dataset.section);
           window.scrollTo(0, 0);
           break;
+        case 'auto-list-open':
+          openAutoList(button.dataset.section);
+          window.scrollTo(0, 0);
+          break;
+        case 'auto-search-open':
+          state.autoSearchQuery = '';
+          openAutoList(button.dataset.section, button.dataset.item);
+          break;
         case 'auto-home':
           returnToAutoTopics();
           break;
@@ -1159,6 +1316,7 @@ const output = `<!doctype html>
         case 'clear-progress':
           if (window.confirm('Очистить весь сохранённый прогресс по темам?')) {
             progressStore.clear();
+            window.localStorage.removeItem(AUTO_ROUNDS_STORAGE_KEY);
             renderHome();
           }
           break;
@@ -1235,7 +1393,11 @@ const output = `<!doctype html>
     });
     app.addEventListener('input', (event) => {
       const control = event.target;
-      if (control.matches('input[data-auto-control="interval"]')) {
+      if (control.matches('input[data-auto-search]')) {
+        state.autoSearchQuery = control.value;
+        const results = app.querySelector('[data-auto-search-results]');
+        if (results) results.innerHTML = renderAutoSearchResults(state.autoSearchQuery);
+      } else if (control.matches('input[data-auto-control="interval"]')) {
         state.autoIntervalMs = Number(control.value);
         const output = app.querySelector('[data-auto-interval-output]');
         if (output) output.textContent = state.autoIntervalMs + ' мс';

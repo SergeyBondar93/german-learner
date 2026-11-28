@@ -54,12 +54,14 @@ function createAutoHarness(speechSupported = true) {
   let nextTimerId = 0;
   let cancelCount = 0;
   const autoData = JSON.parse(autoDataMatch[1]) as AutoData;
+  const searchResults = { innerHTML: '' };
   const app = {
     innerHTML: '',
     addEventListener(type: string, handler: (event: { target: Record<string, unknown> }) => void) {
       listeners.set(type, handler);
     },
-    querySelector() {
+    querySelector(selector: string) {
+      if (selector === '[data-auto-search-results]') return searchResults;
       return { textContent: '' };
     },
     classList: { toggle() {}, remove() {} },
@@ -134,8 +136,14 @@ function createAutoHarness(speechSupported = true) {
     autoData,
     utterances,
     timers,
+    getStored(key: string) {
+      return storedValues.get(key) || null;
+    },
     get cancelCount() {
       return cancelCount;
+    },
+    get searchResults() {
+      return searchResults.innerHTML;
     },
     click(action: string, values: Record<string, string> = {}) {
       const target = {
@@ -168,6 +176,13 @@ function createAutoHarness(speechSupported = true) {
         dataset: { autoControl: 'rate' },
         value: String(value),
         matches: (selector: string) => selector === 'input[data-auto-control="rate"]',
+      };
+      listeners.get('input')?.({ target });
+    },
+    search(query: string) {
+      const target = {
+        value: query,
+        matches: (selector: string) => selector === 'input[data-auto-search]',
       };
       listeners.get('input')?.({ target });
     },
@@ -245,7 +260,7 @@ describe('Auto reader', () => {
     });
   });
 
-  it('keeps manual mode stationary until Next and completes instead of looping', () => {
+  it('counts completed topic rounds and automatically wraps to the first topic', () => {
     const harness = createAutoHarness();
     harness.click('level', { level: 'Auto' });
     const section = harness.autoData.sections.find(({ id }) => id === 'examiner-instructions');
@@ -272,8 +287,77 @@ describe('Auto reader', () => {
     harness.setHash(`#/auto/${section.id}/${section.items.length - 1}`);
     expect(harness.app.innerHTML).toContain('36 / 36');
     harness.click('auto-next');
-    expect(harness.app.innerHTML).toContain('data-action="auto-repeat"');
-    expect(harness.app.innerHTML).toContain('data-action="auto-home"');
+    const lastSection = harness.autoData.sections[harness.autoData.sections.length - 1];
+    expect(lastSection.id).toBe('vehicle-check-phrases');
+    expect(harness.app.innerHTML).toContain('1 / 35');
+    expect(harness.app.innerHTML).toContain(lastSection.items[0].de);
+
+    harness.setHash(`#/auto/${lastSection.id}/${lastSection.items.length - 1}`);
+    harness.click('auto-next');
+    const firstSection = harness.autoData.sections[0];
+    expect(harness.app.innerHTML).toContain('1 / 24');
+    expect(harness.app.innerHTML).toContain(firstSection.items[0].de);
+
+    const savedRounds = JSON.parse(
+      harness.getStored('wort-fuer-wort-auto-rounds-v1') || '{}',
+    ) as Record<string, number>;
+    expect(savedRounds).toEqual({
+      [section.id]: 1,
+      [lastSection.id]: 1,
+    });
+
+    harness.click('auto-home');
+    const firstCardStart = harness.app.innerHTML.indexOf(`data-section="${section.id}"`);
+    const firstCardEnd = harness.app.innerHTML.indexOf('</button>', firstCardStart);
+    expect(harness.app.innerHTML.slice(firstCardStart, firstCardEnd)).toContain('Кругов: 1');
+    const lastCardStart = harness.app.innerHTML.indexOf(`data-section="${lastSection.id}"`);
+    const lastCardEnd = harness.app.innerHTML.indexOf('</button>', lastCardStart);
+    expect(harness.app.innerHTML.slice(lastCardStart, lastCardEnd)).toContain('Кругов: 1');
+  });
+
+  it('opens a topic list without starting speech and keeps each German example visible', () => {
+    const harness = createAutoHarness();
+    harness.click('level', { level: 'Auto' });
+    const section = harness.autoData.sections[0];
+
+    expect(harness.app.innerHTML).toContain('class="auto-topic-row"');
+    expect(harness.app.innerHTML).toContain('data-action="auto-list-open"');
+    harness.click('auto-list-open', { section: section.id });
+
+    expect(harness.app.innerHTML).toContain('AUTO · СПИСОК');
+    expect(harness.app.innerHTML).toContain(section.items[0].de);
+    expect(harness.app.innerHTML).toContain(section.items[0].ru);
+    expect(harness.app.innerHTML).toContain(section.items[0].sentenceDe);
+    expect(harness.utterances).toHaveLength(0);
+
+    harness.click('auto-home');
+    harness.click('auto-open', { section: section.id });
+    expect(harness.utterances[0]).toMatchObject({ text: section.items[0].de, lang: 'de-DE' });
+  });
+
+  it('searches German and Russian text with umlaut normalization and typo tolerance', () => {
+    const harness = createAutoHarness();
+    harness.click('level', { level: 'Auto' });
+
+    harness.search('kuhlmittel');
+    expect(harness.searchResults).toContain('das Kühlmittel');
+
+    harness.search('vorfahrtstrasse');
+    expect(harness.searchResults).toContain('die Vorfahrtstraße');
+
+    harness.search('перекресток');
+    expect(harness.searchResults).toContain('die Kreuzung');
+
+    harness.search('kreuzun');
+    expect(harness.searchResults).toContain('die Kreuzung');
+
+    harness.search('nothing-matches-this');
+    expect(harness.searchResults).toContain('Ничего не найдено');
+
+    harness.search('kuhlmittel');
+    harness.click('auto-search-open', { section: 'fluids-and-engine', item: 'das-kuehlmittel' });
+    expect(harness.app.innerHTML).toContain('AUTO · СПИСОК');
+    expect(harness.app.innerHTML).toContain('class="auto-list-item is-search-match" data-auto-list-item="das-kuehlmittel"');
   });
 
   it('reports speech errors and keeps Next available', () => {
