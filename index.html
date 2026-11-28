@@ -857,7 +857,7 @@ const matchSpeechAlternatives = function matchSpeechAlternatives(transcripts, op
         app.innerHTML = renderHeader()
           + '<section class="intro"><p class="eyebrow">ТВОЯ ПРАКТИКА</p><h1>Авто</h1><p class="body-copy">Учи слова и команды для практического экзамена. Слушай немецкое произношение и переходи к следующему элементу в своём темпе.</p></section>'
           + tabs
-          + '<section aria-label="Темы авто"><div class="level-heading"><h2>Выбери тему</h2><span>' + AUTO_DATA.sections.length + ' тем</span></div>'
+          + '<section aria-label="Темы авто" data-topic-list><div class="level-heading"><h2>Выбери тему</h2><span>' + AUTO_DATA.sections.length + ' тем</span></div>'
           + AUTO_DATA.sections.map((section, index) => {
             const itemLabel = section.type === 'vocabulary' ? 'слов и выражений' : 'фраз';
             return '<div class="auto-topic-row"><button class="topic-card" type="button" data-action="auto-open" data-section="' + escapeHtml(section.id) + '"><span class="topic-top"><span class="topic-number">' + String(index + 1).padStart(2, '0') + '</span><span class="topic-meta">' + section.items.length + ' ' + itemLabel + '</span></span><span class="topic-title">' + escapeHtml(section.titleRu) + '</span><span class="topic-summary">' + escapeHtml(section.titleDe) + '</span><span class="topic-rounds">Кругов: ' + getAutoRoundCount(section.id) + '</span></button><button class="topic-list-button" type="button" data-action="auto-list-open" data-section="' + escapeHtml(section.id) + '" aria-label="Открыть список: ' + escapeHtml(section.titleRu) + '" title="Открыть список"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3.75h7l4 4v12.5H7a2 2 0 0 1-2-2v-12.5a2 2 0 0 1 2-2Z"/><path d="M14 3.75v4h4M9 12h6M9 15.5h6"/></svg></button></div>';
@@ -867,7 +867,7 @@ const matchSpeechAlternatives = function matchSpeechAlternatives(transcripts, op
       }
       app.innerHTML = renderHeader()
         + '<section class="intro"><p class="eyebrow">ТВОЯ ПРАКТИКА</p><h1>Выбери тему</h1><p class="body-copy">Разбирай грамматику на русском и сразу закрепляй её в предложениях из жизни.</p></section>'
-        + tabs + '<section aria-label="Темы: ' + escapeHtml(sectionTitle) + '"><div class="level-heading"><h2>' + escapeHtml(sectionTitle) + '</h2><span>' + escapeHtml(sectionSummary) + '</span></div>'
+        + tabs + '<section aria-label="Темы: ' + escapeHtml(sectionTitle) + '" data-topic-list><div class="level-heading"><h2>' + escapeHtml(sectionTitle) + '</h2><span>' + escapeHtml(sectionSummary) + '</span></div>'
         + topics.map((topic, index) => '<button class="topic-card" type="button" data-action="open" data-topic="' + escapeHtml(topic.id) + '"><span class="topic-top"><span class="topic-number">' + String(index + 1).padStart(2, '0') + '</span><span class="topic-meta">Выполнено ' + progressStore.getCompletedCount(topic.id) + ' из ' + topic.exercises.length + '</span></span><span class="topic-title">' + escapeHtml(topic.title) + '</span><span class="topic-summary">' + escapeHtml(topic.summary) + '</span></button>').join('')
         + '</section><footer class="footer">Разбирай грамматику на русском и практикуй немецкий в предложениях из жизни.</footer>'
         + '<button class="clear-progress" type="button" data-action="clear-progress">Очистить прогресс</button>';
@@ -1028,10 +1028,13 @@ const matchSpeechAlternatives = function matchSpeechAlternatives(transcripts, op
       if (!button || button.disabled) return;
       const route = currentRoute();
       switch (button.dataset.action) {
-        case 'level':
+        case 'level': {
           state.level = button.dataset.level;
           renderHome();
+          const topicList = app.querySelector('[data-topic-list]');
+          if (topicList) topicList.scrollIntoView({ block: 'start', behavior: 'smooth' });
           break;
+        }
         case 'open': {
           const topic = TOPICS.find((item) => item.id === button.dataset.topic);
           if (topic) {

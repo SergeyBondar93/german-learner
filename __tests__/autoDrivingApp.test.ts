@@ -56,6 +56,8 @@ function createAutoHarness(speechSupported = true) {
   let cancelCount = 0;
   const autoData = JSON.parse(autoDataMatch[1]) as AutoData;
   const searchResults = { innerHTML: '' };
+  let topicListScrollCount = 0;
+  const topicList = { scrollIntoView: () => topicListScrollCount += 1 };
   const app = {
     innerHTML: '',
     addEventListener(type: string, handler: (event: { target: Record<string, unknown> }) => void) {
@@ -63,6 +65,7 @@ function createAutoHarness(speechSupported = true) {
     },
     querySelector(selector: string) {
       if (selector === '[data-auto-search-results]') return searchResults;
+      if (selector === '[data-topic-list]') return topicList;
       return { textContent: '' };
     },
     classList: { toggle() {}, remove() {} },
@@ -146,6 +149,9 @@ function createAutoHarness(speechSupported = true) {
     get searchResults() {
       return searchResults.innerHTML;
     },
+    get topicListScrollCount() {
+      return topicListScrollCount;
+    },
     click(action: string, values: Record<string, string> = {}) {
       const target = {
         dataset: { action, ...values },
@@ -200,6 +206,17 @@ function createAutoHarness(speechSupported = true) {
 }
 
 describe('Auto reader', () => {
+  it('scrolls to the topic list when switching levels', () => {
+    const harness = createAutoHarness();
+    harness.click('level', { level: 'B1' });
+    expect(harness.app.innerHTML).toContain('aria-label="Темы: Уровень B1"');
+    expect(harness.topicListScrollCount).toBe(1);
+
+    harness.click('level', { level: 'Auto' });
+    expect(harness.app.innerHTML).toContain('aria-label="Темы авто"');
+    expect(harness.topicListScrollCount).toBe(2);
+  });
+
   it('shows settings first, speaks at the selected rate, then advances after the selected pause', () => {
     const harness = createAutoHarness();
     harness.click('level', { level: 'Auto' });
