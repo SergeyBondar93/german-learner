@@ -709,7 +709,7 @@ const matchSpeechAlternatives = function matchSpeechAlternatives(transcripts, op
       app.innerHTML = renderHeader()
         + '<button class="back" type="button" data-action="auto-home">‹  Все темы Auto</button>'
         + '<section class="lesson-heading"><p class="eyebrow">AUTO · ' + kind + '</p><h1>' + escapeHtml(section.titleRu) + '</h1><p class="body-copy">' + escapeHtml(section.titleDe) + '</p></section>'
-        + '<section class="trainer-heading"><div><p class="label">ПРАКТИКА</p><h2>Слушай и повторяй</h2></div><span class="progress-text">' + (index + 1) + ' / ' + section.items.length + '</span></section>'
+        + '<section class="trainer-heading"><div><p class="label">ПРАКТИКА</p></div><span class="progress-text">' + (index + 1) + ' / ' + section.items.length + '</span></section>'
         + '<div class="progress-track" role="progressbar" aria-label="Прогресс темы Auto" aria-valuemin="1" aria-valuemax="' + section.items.length + '" aria-valuenow="' + (index + 1) + '"><div class="progress-fill" style="width:' + ((index + 1) / section.items.length * 100) + '%"></div></div>'
         + '<section class="auto-card" aria-label="Немецкий элемент и перевод"><p class="auto-german" lang="de">' + escapeHtml(item.de) + '</p><p class="auto-russian" lang="ru">' + escapeHtml(item.ru) + '</p></section>'
         + '<p class="auto-status" role="status">' + escapeHtml(state.autoSpeechStatus) + '</p>'
