@@ -10,8 +10,8 @@
   },
   "scripts": {
     "build:html": "node scripts/build-standalone.mjs",
-    "test": "jest --runInBand",
     "typecheck": "tsc --noEmit",
+    "test": "jest --runInBand",
     "lint": "eslint ."
   },
   "private": true
