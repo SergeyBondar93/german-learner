@@ -7,6 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: read
   contents: read
   pages: write
   id-token: write
@@ -44,6 +45,32 @@ jobs:
         with:
           name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
           path: public
+      - name: Wait for Pages artifact
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const artifactName = `github-pages-${context.runId}-${process.env.GITHUB_RUN_ATTEMPT}`;
+            for (let attempt = 1; attempt <= 24; attempt += 1) {
+              const { data } = await github.rest.actions.listWorkflowRunArtifacts({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                run_id: context.runId,
+                per_page: 100,
+              });
+              const matches = data.artifacts.filter(
+                (artifact) => artifact.name === artifactName && !artifact.expired,
+              );
+              if (matches.length === 1) {
+                core.info(`Pages artifact "${artifactName}" is available.`);
+                return;
+              }
+              if (matches.length > 1) {
+                throw new Error(`Found ${matches.length} Pages artifacts named "${artifactName}".`);
+              }
+              core.info(`Artifact not visible yet (attempt ${attempt}/24); waiting 5 seconds.`);
+              await new Promise((resolve) => setTimeout(resolve, 5000));
+            }
+            throw new Error(`Pages artifact "${artifactName}" did not become available within 2 minutes.`);
       - name: Deploy site
         id: deployment
         uses: actions/deploy-pages@v4
