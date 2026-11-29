@@ -680,6 +680,71 @@ const output = `<!doctype html>
     ${progressStoreSource}
     const progressStore = createProgressStore(window.localStorage);
     const AUTO_ROUNDS_STORAGE_KEY = 'wort-fuer-wort-auto-rounds-v1';
+    const AUTO_SETTINGS_STORAGE_KEY = 'wort-fuer-wort-auto-settings-v1';
+    const WORDS_SETTINGS_STORAGE_KEY = 'wort-fuer-wort-words-settings-v1';
+    const WORDS_POSITION_STORAGE_KEY = 'wort-fuer-wort-words-position-v1';
+    const DEFAULT_AUTO_SETTINGS = {
+      autoEnabled: true,
+      autoRussianEnabled: true,
+      autoIntervalMs: 250,
+      autoSpeechRate: 1.25,
+      autoExampleEnabled: false,
+    };
+    const readAutoSettings = (storageKey) => {
+      const stored = window.localStorage.getItem(storageKey);
+      if (stored === null) return { ...DEFAULT_AUTO_SETTINGS };
+      let settings;
+      try {
+        settings = JSON.parse(stored);
+      } catch (error) {
+        throw new Error('Настройки озвучивания повреждены. Очисти сохранённые настройки и попробуй снова.');
+      }
+      if (
+        typeof settings !== 'object' ||
+        settings === null ||
+        typeof settings.autoEnabled !== 'boolean' ||
+        typeof settings.autoRussianEnabled !== 'boolean' ||
+        !Number.isSafeInteger(settings.autoIntervalMs) ||
+        settings.autoIntervalMs < 100 ||
+        settings.autoIntervalMs > 1000 ||
+        typeof settings.autoSpeechRate !== 'number' ||
+        !Number.isFinite(settings.autoSpeechRate) ||
+        settings.autoSpeechRate < 0.7 ||
+        settings.autoSpeechRate > 2.5 ||
+        typeof settings.autoExampleEnabled !== 'boolean'
+      ) {
+        throw new Error('Настройки озвучивания повреждены. Очисти сохранённые настройки и попробуй снова.');
+      }
+      return settings;
+    };
+    const saveAutoSettings = (storageKey) => {
+      window.localStorage.setItem(storageKey, JSON.stringify({
+        autoEnabled: state.autoEnabled,
+        autoRussianEnabled: state.autoRussianEnabled,
+        autoIntervalMs: state.autoIntervalMs,
+        autoSpeechRate: state.autoSpeechRate,
+        autoExampleEnabled: state.autoExampleEnabled,
+      }));
+    };
+    const loadAutoSettings = (isWords) => {
+      Object.assign(state, readAutoSettings(isWords ? WORDS_SETTINGS_STORAGE_KEY : AUTO_SETTINGS_STORAGE_KEY));
+    };
+    const readWordsPosition = () => {
+      const stored = window.localStorage.getItem(WORDS_POSITION_STORAGE_KEY);
+      if (stored === null) return 0;
+      const position = Number(stored);
+      if (
+        !Number.isSafeInteger(position) ||
+        position < 0 ||
+        position >= WORDS_SECTION.items.length
+      ) {
+        return 0;
+      }
+      return position;
+    };
+    const saveWordsPosition = (index) => {
+      window.localStorage.setItem(WORDS_POSITION_STORAGE_KEY, String(index));
+    };
     const readAutoRounds = () => {
       const stored = window.localStorage.getItem(AUTO_ROUNDS_STORAGE_KEY);
       if (stored === null) return {};
@@ -1033,6 +1098,7 @@ const output = `<!doctype html>
         state.autoEnabled = false;
         state.autoSpeechCompleted = false;
         state.autoSpeechStatus = 'Не удалось озвучить элемент. Проверьте системный голос; можно перейти дальше вручную.';
+        saveAutoSettings(state.level === 'Words' ? WORDS_SETTINGS_STORAGE_KEY : AUTO_SETTINGS_STORAGE_KEY);
         render();
       };
       try {
@@ -1043,6 +1109,7 @@ const output = `<!doctype html>
         state.autoEnabled = false;
         state.autoSpeechCompleted = false;
         state.autoSpeechStatus = 'Не удалось запустить озвучивание: ' + (error.message || 'проверьте системные настройки речи; можно перейти дальше вручную.');
+        saveAutoSettings(state.level === 'Words' ? WORDS_SETTINGS_STORAGE_KEY : AUTO_SETTINGS_STORAGE_KEY);
         render();
       }
     };
@@ -1135,23 +1202,15 @@ const output = `<!doctype html>
     const openAutoSection = (sectionId) => {
       const section = AUTO_DATA.sections.find((item) => item.id === sectionId);
       if (!section) return;
-      state.autoEnabled = true;
-      state.autoRussianEnabled = true;
-      state.autoIntervalMs = 250;
-      state.autoSpeechRate = 1.25;
-      state.autoExampleEnabled = false;
+      loadAutoSettings(false);
       state.autoSectionId = section.id;
       goToAutoItem(section.id, 0);
     };
-    const openWords = (index = 0) => {
-      state.autoEnabled = true;
-      state.autoRussianEnabled = true;
-      state.autoIntervalMs = 250;
-      state.autoSpeechRate = 1.25;
-      state.autoExampleEnabled = false;
+    const openWords = (index = null) => {
+      loadAutoSettings(true);
       state.autoSectionId = WORDS_SECTION.id;
       state.level = 'Words';
-      goToAutoItem(WORDS_SECTION.id, index);
+      goToAutoItem(WORDS_SECTION.id, index === null ? readWordsPosition() : index);
     };
     const openAutoList = (sectionId, itemId = null) => {
       const section = AUTO_DATA.sections.find((item) => item.id === sectionId);
@@ -1349,14 +1408,13 @@ const output = `<!doctype html>
       app.classList.toggle('auto-page', Boolean(autoRoute));
       if (autoRoute) {
         state.level = autoRoute.isWords ? 'Words' : 'Auto';
+        if (autoRoute.isWords && !autoRoute.completed) {
+          saveWordsPosition(autoRoute.index);
+        }
         if (state.autoSectionId !== autoRoute.section.id) {
           stopAutoPlayback();
           state.autoSectionId = autoRoute.section.id;
-          state.autoEnabled = true;
-          state.autoRussianEnabled = true;
-          state.autoIntervalMs = 250;
-          state.autoSpeechRate = 1.25;
-          state.autoExampleEnabled = false;
+          loadAutoSettings(autoRoute.isWords);
           state.autoItemId = null;
         }
         if (autoRoute.completed) {
@@ -1484,6 +1542,7 @@ const output = `<!doctype html>
           if (window.confirm('Очистить весь сохранённый прогресс по темам?')) {
             progressStore.clear();
             window.localStorage.removeItem(AUTO_ROUNDS_STORAGE_KEY);
+            window.localStorage.removeItem(WORDS_POSITION_STORAGE_KEY);
             renderHome();
           }
           break;
@@ -1556,6 +1615,7 @@ const output = `<!doctype html>
       } else if (control.dataset.autoControl === 'example') {
         state.autoExampleEnabled = control.checked;
       }
+      saveAutoSettings(autoRoute.isWords ? WORDS_SETTINGS_STORAGE_KEY : AUTO_SETTINGS_STORAGE_KEY);
       render();
     });
     app.addEventListener('input', (event) => {
@@ -1572,10 +1632,14 @@ const output = `<!doctype html>
         if (autoRoute && !autoRoute.completed && state.autoEnabled && state.autoSpeechCompleted) {
           scheduleAutoAdvance(autoRoute.section, autoRoute.index);
         }
+        if (state.level === 'Words') saveAutoSettings(WORDS_SETTINGS_STORAGE_KEY);
+        else saveAutoSettings(AUTO_SETTINGS_STORAGE_KEY);
       } else if (control.matches('input[data-auto-control="rate"]')) {
         state.autoSpeechRate = Number(control.value);
         const output = app.querySelector('[data-auto-rate-output]');
         if (output) output.textContent = state.autoSpeechRate + '×';
+        if (state.level === 'Words') saveAutoSettings(WORDS_SETTINGS_STORAGE_KEY);
+        else saveAutoSettings(AUTO_SETTINGS_STORAGE_KEY);
       } else {
         return;
       }

@@ -55,7 +55,7 @@ beforeAll(() => {
   });
 });
 
-function createAutoHarness(speechSupported = true) {
+function createAutoHarness(speechSupported = true, initialStored: Record<string, string> = {}) {
   const html = readFileSync(path.join(root, 'index.html'), 'utf8');
   const autoDataMatch = html.match(
     /<script id="auto-data" type="application\/json">([\s\S]*?)<\/script>/,
@@ -92,7 +92,7 @@ function createAutoHarness(speechSupported = true) {
     },
     classList: { toggle() {}, remove() {} },
   };
-  const storedValues = new Map<string, string>();
+  const storedValues = new Map<string, string>(Object.entries(initialStored));
   const location = {
     _hash: '#/',
     get hash() {
@@ -346,6 +346,107 @@ describe('Auto reader', () => {
       lang: 'de-DE',
       rate: 1.8,
     });
+  });
+
+  it('persists separate Auto and Words settings and restores them across topics', () => {
+    const harness = createAutoHarness();
+    const firstSection = harness.autoData.sections[0];
+    const secondSection = harness.autoData.sections[1];
+
+    harness.click('level', { level: 'Auto' });
+    harness.click('auto-open', { section: firstSection.id });
+    harness.change('auto', false);
+    harness.change('russian', false);
+    harness.change('example', true);
+    harness.setInterval(700);
+    harness.setRate(1.8);
+
+    expect(JSON.parse(harness.getStored('wort-fuer-wort-auto-settings-v1') || '{}')).toEqual({
+      autoEnabled: false,
+      autoRussianEnabled: false,
+      autoIntervalMs: 700,
+      autoSpeechRate: 1.8,
+      autoExampleEnabled: true,
+    });
+
+    harness.click('auto-home');
+    harness.click('auto-open', { section: secondSection.id });
+    expect(harness.app.innerHTML).toMatch(/data-auto-control="auto"(?![^>]*checked)/);
+    expect(harness.app.innerHTML).toMatch(/data-auto-control="russian"(?![^>]*checked)/);
+    expect(harness.app.innerHTML).toMatch(/data-auto-control="example" checked/);
+    expect(harness.app.innerHTML).toContain('value="700"');
+    expect(harness.app.innerHTML).toContain('value="1.8"');
+
+    harness.click('auto-home');
+    harness.click('level', { level: 'Words' });
+    harness.click('words-open');
+    harness.change('auto', true);
+    harness.change('russian', true);
+    harness.change('example', false);
+    harness.setInterval(300);
+    harness.setRate(1.1);
+    expect(JSON.parse(harness.getStored('wort-fuer-wort-words-settings-v1') || '{}')).toEqual({
+      autoEnabled: true,
+      autoRussianEnabled: true,
+      autoIntervalMs: 300,
+      autoSpeechRate: 1.1,
+      autoExampleEnabled: false,
+    });
+
+    harness.click('words-home');
+    harness.click('level', { level: 'Auto' });
+    harness.click('auto-open', { section: firstSection.id });
+    expect(harness.app.innerHTML).toContain('value="700"');
+    expect(harness.app.innerHTML).toContain('value="1.8"');
+  });
+
+  it('loads saved settings on startup for Auto and Words decks', () => {
+    const autoSettings = JSON.stringify({
+      autoEnabled: false,
+      autoRussianEnabled: false,
+      autoIntervalMs: 600,
+      autoSpeechRate: 1.5,
+      autoExampleEnabled: true,
+    });
+    const wordsSettings = JSON.stringify({
+      autoEnabled: true,
+      autoRussianEnabled: false,
+      autoIntervalMs: 350,
+      autoSpeechRate: 1.05,
+      autoExampleEnabled: true,
+    });
+    const harness = createAutoHarness(true, {
+      'wort-fuer-wort-auto-settings-v1': autoSettings,
+      'wort-fuer-wort-words-settings-v1': wordsSettings,
+    });
+
+    harness.click('level', { level: 'Auto' });
+    harness.click('auto-open', { section: harness.autoData.sections[0].id });
+    expect(harness.app.innerHTML).toContain('value="600"');
+    expect(harness.app.innerHTML).toContain('value="1.5"');
+
+    harness.click('auto-home');
+    harness.click('level', { level: 'Words' });
+    harness.click('words-open');
+    expect(harness.app.innerHTML).toContain('value="350"');
+    expect(harness.app.innerHTML).toContain('value="1.05"');
+  });
+
+  it('restores the last Words position in a new session', () => {
+    const harness = createAutoHarness();
+    harness.click('level', { level: 'Words' });
+    harness.click('words-open');
+
+    harness.setHash('#/words/299');
+    expect(harness.app.innerHTML).toContain('300 / 4260');
+    expect(harness.getStored('wort-fuer-wort-words-position-v1')).toBe('299');
+
+    const restored = createAutoHarness(true, {
+      'wort-fuer-wort-words-position-v1': '299',
+    });
+    restored.click('level', { level: 'Words' });
+    restored.click('words-open');
+    expect(restored.app.innerHTML).toContain('300 / 4260');
   });
 
   it('counts completed topic rounds and automatically wraps to the first topic', () => {
