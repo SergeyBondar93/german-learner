@@ -1114,7 +1114,8 @@ const output = `<!doctype html>
       }
     };
     const playAutoExampleOrComplete = (token, section, index) => {
-      if (!state.autoExampleEnabled) {
+      const shouldPlayExample = state.autoExampleEnabled && section.type !== 'phrase';
+      if (!shouldPlayExample) {
         completeAutoSpeech(token, section, index);
         return;
       }

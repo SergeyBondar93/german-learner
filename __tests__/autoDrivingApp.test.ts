@@ -14,6 +14,7 @@ interface AutoItem {
 interface AutoSection {
   id: string;
   titleRu: string;
+  type: 'vocabulary' | 'phrase';
   items: AutoItem[];
 }
 
@@ -430,6 +431,31 @@ describe('Auto reader', () => {
     harness.click('words-open');
     expect(harness.app.innerHTML).toContain('value="350"');
     expect(harness.app.innerHTML).toContain('value="1.05"');
+  });
+
+  it('does not repeat full phrases in phrase-based Auto themes', () => {
+    const harness = createAutoHarness();
+    const phraseSections = harness.autoData.sections.filter(({ type }) => type === 'phrase');
+    expect(phraseSections.map(({ id }) => id)).toEqual([
+      'examiner-instructions',
+      'vehicle-check-phrases',
+    ]);
+
+    for (const section of phraseSections) {
+      harness.click('level', { level: 'Auto' });
+      harness.click('auto-open', { section: section.id });
+      harness.change('russian', false);
+      harness.change('example', true);
+
+      expect(harness.utterances.at(-1)).toMatchObject({
+        text: section.items[0].de,
+        lang: 'de-DE',
+      });
+      harness.utterances.at(-1)?.onend?.();
+      expect(harness.timers.size).toBe(1);
+      harness.runTimer(250);
+      expect(harness.app.innerHTML).toContain('2 / ' + section.items.length);
+    }
   });
 
   it('restores the last Words position in a new session', () => {
