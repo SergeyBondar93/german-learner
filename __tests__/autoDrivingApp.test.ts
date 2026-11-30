@@ -344,6 +344,26 @@ describe('Auto reader', () => {
     expect(harness.app.innerHTML).toContain('2 / 4260');
   });
 
+  it('disables and persists autoplay when navigating to the previous word', () => {
+    const harness = createAutoHarness();
+    harness.click('level', { level: 'Words' });
+    harness.click('words-open');
+    harness.setHash('#/words/1');
+    expect(harness.app.innerHTML).toMatch(/data-auto-control="auto" checked/);
+
+    harness.click('auto-previous');
+
+    expect(harness.app.innerHTML).toContain('1 / 4260');
+    expect(harness.app.innerHTML).toMatch(/data-auto-control="auto"(?![^>]*checked)/);
+    expect(JSON.parse(harness.getStored('wort-fuer-wort-words-settings-v1') || '{}').autoEnabled)
+      .toBe(false);
+
+    harness.utterances.at(-1)?.onend?.();
+    harness.runTimer(70);
+    harness.utterances.at(-1)?.onend?.();
+    expect(harness.timers.size).toBe(0);
+  });
+
   it('plays the selected word form 100ms after German and before Russian', () => {
     const harness = createAutoHarness();
     harness.click('level', { level: 'Words' });

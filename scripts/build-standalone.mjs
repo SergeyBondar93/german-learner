@@ -1641,6 +1641,8 @@ const output = `<!doctype html>
         case 'auto-previous': {
           const autoRoute = currentAutoRoute();
           if (autoRoute && !autoRoute.completed && autoRoute.index > 0) {
+            state.autoEnabled = false;
+            saveAutoSettings(autoRoute.isWords ? WORDS_SETTINGS_STORAGE_KEY : AUTO_SETTINGS_STORAGE_KEY);
             goToAutoItem(autoRoute.section.id, autoRoute.index - 1);
           }
           break;
