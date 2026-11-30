@@ -1047,8 +1047,61 @@ const matchSpeechAlternatives = function matchSpeechAlternatives(transcripts, op
         + '<label class="auto-interval"><span>Пауза</span><input type="range" min="100" max="1000" step="50" value="' + state.autoIntervalMs + '" aria-label="Пауза перед следующим элементом" data-auto-control="interval"><output data-auto-interval-output>' + state.autoIntervalMs + ' мс</output></label>'
         + '<label class="auto-interval auto-speed"><span>Скорость</span><input type="range" min="0.7" max="2.5" step="0.05" value="' + state.autoSpeechRate + '" aria-label="Скорость воспроизведения" data-auto-control="rate"><output data-auto-rate-output>' + state.autoSpeechRate + '×</output></label>'
         + '</div></aside>';
+    const ungradableAdjectives = new Set([
+      'absolut', 'alle', 'all', 'einmalig', 'einzig', 'erste', 'erster', 'identisch',
+      'letzt', 'maximal', 'minimal', 'optimal', 'schwanger', 'tot', 'unendlich',
+      'vollständig',
+    ]);
+    const irregularSuperlatives = {
+      gut: 'am besten',
+      besser: 'am besten',
+      best: 'am besten',
+      viel: 'am meisten',
+      'meiste, die meisten': 'am meisten',
+      'die meisten': 'am meisten',
+      wenig: 'am wenigsten',
+      hoch: 'am höchsten',
+      groß: 'am größten',
+      alt: 'am ältesten',
+      jung: 'am jüngsten',
+      nah: 'am nächsten',
+      nahe: 'am nächsten',
+      nächst: 'am nächsten',
+      lang: 'am längsten',
+      kurz: 'am kürzesten',
+      kalt: 'am kältesten',
+      gesund: 'am gesündesten',
+      krank: 'am kränksten',
+      stark: 'am stärksten',
+      schwach: 'am schwächsten',
+      warm: 'am wärmsten',
+      arm: 'am ärmsten',
+      hart: 'am härtesten',
+      klug: 'am klügsten',
+      dumm: 'am dümmsten',
+      scharf: 'am schärfsten',
+      grob: 'am gröbsten',
+      schmal: 'am schmälsten',
+      arg: 'am ärgsten',
+      rot: 'am rötesten',
+      lieb: 'am liebsten',
+      lieber: 'am liebsten',
+      schlimmer: 'am schlimmsten',
+      äußerste: 'am äußersten',
+      äußere: 'am äußersten',
+      inner: 'am innersten',
+      ober: 'am obersten',
+    };
+    const getAdjectiveSuperlative = (word) => {
+      const adjective = String(word).trim().toLocaleLowerCase('de-DE');
+      if (!adjective || /[\s\d]/.test(adjective) || ungradableAdjectives.has(adjective)) return null;
+      if (Object.hasOwn(irregularSuperlatives, adjective)) return irregularSuperlatives[adjective];
+      const needsExtraE = !adjective.endsWith('isch') && /(?:d|t|s|ß|z|x|sch)$/.test(adjective);
+      return 'am ' + adjective + (needsExtraE ? 'esten' : 'sten');
+    };
     function renderWordsCard(item, index) {
-      const pos = String(item.partOfSpeech).split(/[/,]/)[0].trim();
+      const parts = String(item.partOfSpeech).split(/[/,]/).map((part) => part.trim());
+      const pos = parts[0];
       const posLabels = {
         noun: 'Существительное',
         verb: 'Глагол',
@@ -1068,13 +1121,22 @@ const matchSpeechAlternatives = function matchSpeechAlternatives(transcripts, op
         : item.plural !== undefined
           ? '<div class="word-detail"><span class="word-detail-label">Множественное число</span><p class="word-detail-value" lang="de">' + escapeHtml(item.plural || (item.pluralNote === 'обычно не употребляется' ? 'обычно не употребляется' : 'форма не указана')) + '</p></div>'
           : '';
+      const plural = item.plural || (item.pluralNote === 'обычно не употребляется' ? 'обычно не употребляется' : 'форма не указана');
+      const superlative = parts.includes('adjective') ? getAdjectiveSuperlative(item.word) : null;
+      const formSummary = item.participleI
+        ? '<span lang="de">' + escapeHtml(item.participleI) + ' / ' + escapeHtml(item.participleII) + '</span>'
+        : parts.includes('noun')
+          ? '<span lang="de">' + escapeHtml(plural) + '</span>'
+          : superlative
+            ? '<span lang="de">' + escapeHtml(superlative) + '</span>'
+            : escapeHtml(posLabels[pos] || item.partOfSpeech);
       return '<section class="auto-card words-card" aria-label="Информация о слове">'
         + '<div class="words-card-header">'
         + '<button class="button" type="button" data-action="auto-previous" aria-label="Предыдущее слово" title="Предыдущее слово"' + (index === 0 ? ' disabled' : '') + '>‹ Назад</button>'
         + '<button class="button" type="button" data-action="auto-toggle" aria-pressed="' + state.autoEnabled + '" aria-label="' + (state.autoEnabled ? 'Остановить' : 'Запустить') + ' автовоспроизведение"' + (canSynthesizeSpeech ? '' : ' disabled') + '>' + (state.autoEnabled ? 'Стоп авто' : 'Старт авто') + '</button>'
         + '</div>'
         + '<p class="auto-german" lang="de">' + escapeHtml(item.de) + '</p>'
-        + '<p class="words-pos">' + escapeHtml(posLabels[pos] || item.partOfSpeech) + '</p>'
+        + '<p class="words-pos">' + formSummary + '</p>'
         + '<div class="words-details">'
         + '<div class="word-detail"><span class="word-detail-label">Перевод</span><p class="word-detail-value" lang="ru">' + escapeHtml(item.ru) + '</p></div>'
         + (synonyms ? '<div class="word-detail"><span class="word-detail-label">Синонимы</span><p class="word-detail-value">' + synonyms + '</p></div>' : '')

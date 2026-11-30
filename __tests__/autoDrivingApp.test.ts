@@ -274,6 +274,44 @@ describe('Auto reader', () => {
     expect(harness.app.innerHTML).toContain('Partizip I · Partizip II');
   });
 
+  it('shows verb participles, noun plurals, and applicable adjective superlatives under the word', () => {
+    const harness = createAutoHarness();
+    harness.click('level', { level: 'Words' });
+    harness.click('words-open');
+
+    const verbIndex = harness.wordsData.words.findIndex((word) => word.participleI);
+    const verb = harness.wordsData.words[verbIndex];
+    harness.setHash(`#/words/${verbIndex}`);
+    expect(harness.app.innerHTML).toContain(
+      `<p class="words-pos"><span lang="de">${verb.participleI} / ${verb.participleII}</span></p>`,
+    );
+    expect(harness.app.innerHTML).not.toContain('Partizip I / Partizip II:');
+
+    const nounIndex = harness.wordsData.words.findIndex((word) => word.word === 'die Straße');
+    harness.setHash(`#/words/${nounIndex}`);
+    expect(harness.app.innerHTML).toContain(
+      '<p class="words-pos"><span lang="de">die Straßen</span></p>',
+    );
+    expect(harness.app.innerHTML).not.toContain('Множественное число:');
+
+    const adjectiveIndex = harness.wordsData.words.findIndex((word) => word.word === 'gut');
+    harness.setHash(`#/words/${adjectiveIndex}`);
+    expect(harness.app.innerHTML).toContain(
+      '<p class="words-pos"><span lang="de">am besten</span></p>',
+    );
+    expect(harness.app.innerHTML).not.toContain('Превосходная степень:');
+    expect(harness.app.innerHTML).not.toContain('>Прилагательное</p>');
+
+    const regularAdjectiveIndex = harness.wordsData.words.findIndex((word) => word.word === 'typisch');
+    harness.setHash(`#/words/${regularAdjectiveIndex}`);
+    expect(harness.app.innerHTML).toContain('am typischsten');
+
+    const ungradableIndex = harness.wordsData.words.findIndex((word) => word.word === 'einzig');
+    harness.setHash(`#/words/${ungradableIndex}`);
+    expect(harness.app.innerHTML).toContain('>Прилагательное</p>');
+    expect(harness.app.innerHTML).not.toContain('am einzigsten');
+  });
+
   it('shows previous and autoplay controls in the Words card and syncs autoplay with its checkbox', () => {
     const harness = createAutoHarness();
     harness.click('level', { level: 'Words' });
