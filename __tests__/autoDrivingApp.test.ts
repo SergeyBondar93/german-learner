@@ -265,6 +265,7 @@ describe('Auto reader', () => {
     });
     expect(harness.app.innerHTML).toMatch(/data-auto-control="auto" checked/);
     expect(harness.app.innerHTML).toMatch(/data-auto-control="russian" checked/);
+    expect(harness.app.innerHTML).toMatch(/data-auto-control="forms"(?![^>]*checked)/);
 
     const verbIndex = harness.wordsData.words.findIndex((word) => word.participleI);
     const verb = harness.wordsData.words[verbIndex];
@@ -343,6 +344,34 @@ describe('Auto reader', () => {
     expect(harness.app.innerHTML).toContain('2 / 4260');
   });
 
+  it('plays the selected word form 100ms after German and before Russian', () => {
+    const harness = createAutoHarness();
+    harness.click('level', { level: 'Words' });
+    harness.click('words-open');
+
+    const verbIndex = harness.wordsData.words.findIndex((word) => word.participleI);
+    const verb = harness.wordsData.words[verbIndex];
+    harness.setHash(`#/words/${verbIndex}`);
+    harness.change('forms', true);
+    expect(harness.app.innerHTML).toMatch(/data-auto-control="forms" checked/);
+
+    harness.utterances.at(-1)?.onend?.();
+    expect([...harness.timers.values()].map(({ delay }) => delay)).toContain(100);
+    harness.runTimer(100);
+    expect(harness.utterances.at(-1)).toMatchObject({
+      text: `${verb.participleI} / ${verb.participleII}`,
+      lang: 'de-DE',
+    });
+
+    harness.utterances.at(-1)?.onend?.();
+    expect([...harness.timers.values()].map(({ delay }) => delay)).toContain(70);
+    harness.runTimer(70);
+    expect(harness.utterances.at(-1)).toMatchObject({
+      text: verb.translations.join('; '),
+      lang: 'ru-RU',
+    });
+  });
+
   it('loops the Words deck and counts full rounds', () => {
     const harness = createAutoHarness();
     harness.click('level', { level: 'Words' });
@@ -372,6 +401,7 @@ describe('Auto reader', () => {
     });
     expect(harness.app.innerHTML).toMatch(/data-auto-control="auto" checked/);
     expect(harness.app.innerHTML).toMatch(/data-auto-control="russian" checked/);
+    expect(harness.app.innerHTML).not.toContain('data-auto-control="forms"');
     expect(harness.app.innerHTML).toMatch(/data-auto-control="example"(?! checked)/);
     expect(harness.app.innerHTML).toContain(section.items[0].sentenceDe);
     expect(harness.app.innerHTML).toMatch(/data-action="auto-previous"[^>]*disabled/);
@@ -437,6 +467,7 @@ describe('Auto reader', () => {
       autoIntervalMs: 700,
       autoSpeechRate: 1.8,
       autoExampleEnabled: true,
+      autoFormsEnabled: false,
     });
 
     harness.click('auto-home');
@@ -453,6 +484,7 @@ describe('Auto reader', () => {
     harness.change('auto', true);
     harness.change('russian', true);
     harness.change('example', false);
+    harness.change('forms', true);
     harness.setInterval(300);
     harness.setRate(1.1);
     expect(JSON.parse(harness.getStored('wort-fuer-wort-words-settings-v1') || '{}')).toEqual({
@@ -461,6 +493,7 @@ describe('Auto reader', () => {
       autoIntervalMs: 300,
       autoSpeechRate: 1.1,
       autoExampleEnabled: false,
+      autoFormsEnabled: true,
     });
 
     harness.click('words-home');
@@ -500,6 +533,7 @@ describe('Auto reader', () => {
     harness.click('words-open');
     expect(harness.app.innerHTML).toContain('value="350"');
     expect(harness.app.innerHTML).toContain('value="1.05"');
+    expect(harness.app.innerHTML).toMatch(/data-auto-control="forms"(?![^>]*checked)/);
   });
 
   it('does not repeat full phrases in phrase-based Auto themes', () => {

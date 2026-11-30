@@ -691,6 +691,7 @@ const output = `<!doctype html>
       autoIntervalMs: 250,
       autoSpeechRate: 1.25,
       autoExampleEnabled: false,
+      autoFormsEnabled: false,
     };
     const readAutoSettings = (storageKey) => {
       const stored = window.localStorage.getItem(storageKey);
@@ -713,11 +714,15 @@ const output = `<!doctype html>
         !Number.isFinite(settings.autoSpeechRate) ||
         settings.autoSpeechRate < 0.7 ||
         settings.autoSpeechRate > 2.5 ||
-        typeof settings.autoExampleEnabled !== 'boolean'
+        typeof settings.autoExampleEnabled !== 'boolean' ||
+        (settings.autoFormsEnabled !== undefined && typeof settings.autoFormsEnabled !== 'boolean')
       ) {
         throw new Error('Настройки озвучивания повреждены. Очисти сохранённые настройки и попробуй снова.');
       }
-      return settings;
+      return {
+        ...settings,
+        autoFormsEnabled: settings.autoFormsEnabled === undefined ? false : settings.autoFormsEnabled,
+      };
     };
     const saveAutoSettings = (storageKey) => {
       window.localStorage.setItem(storageKey, JSON.stringify({
@@ -726,6 +731,7 @@ const output = `<!doctype html>
         autoIntervalMs: state.autoIntervalMs,
         autoSpeechRate: state.autoSpeechRate,
         autoExampleEnabled: state.autoExampleEnabled,
+        autoFormsEnabled: state.autoFormsEnabled,
       }));
     };
     const loadAutoSettings = (isWords) => {
@@ -785,6 +791,7 @@ const output = `<!doctype html>
       autoIntervalMs: 250,
       autoSpeechRate: 1.25,
       autoExampleEnabled: false,
+      autoFormsEnabled: false,
       autoSpeechStatus: '',
       autoSectionId: null,
       autoItemId: null,
@@ -795,7 +802,7 @@ const output = `<!doctype html>
       && typeof window.SpeechSynthesisUtterance === 'function';
     let activeRecognition = null;
     let autoSpeechToken = 0;
-    let autoRussianTimer = null;
+    let autoSequenceTimer = null;
     let autoAdvanceTimer = null;
     const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
@@ -1045,9 +1052,9 @@ const output = `<!doctype html>
     };
     const renderHeader = () => '<header class="header"><p class="brand">Wort für Wort</p><p class="caption">Немецкий — по шагам</p><div class="app-search"><input type="search" data-auto-search aria-label="Поиск слов и предложений на немецком или русском" placeholder="Поиск: немецкий или русский" autocomplete="off" value="' + escapeHtml(state.autoSearchQuery) + '"><div class="auto-search-results" data-auto-search-results>' + renderAutoSearchResults(state.autoSearchQuery) + '</div></div></header>';
     const clearAutoTimers = () => {
-      window.clearTimeout(autoRussianTimer);
+      window.clearTimeout(autoSequenceTimer);
       window.clearTimeout(autoAdvanceTimer);
-      autoRussianTimer = null;
+      autoSequenceTimer = null;
       autoAdvanceTimer = null;
     };
     const stopAutoPlayback = () => {
@@ -1141,6 +1148,37 @@ const output = `<!doctype html>
         () => completeAutoSpeech(token, section, index),
       );
     };
+    const continueAutoPlayback = (token, section, index) => {
+      if (!state.autoRussianEnabled) {
+        playAutoExampleOrComplete(token, section, index);
+        return;
+      }
+      state.autoSpeechStatus = 'Немецкий завершён; скоро прозвучит перевод…';
+      render();
+      autoSequenceTimer = window.setTimeout(() => {
+        autoSequenceTimer = null;
+        if (token !== autoSpeechToken) return;
+        state.autoSpeechStatus = 'Озвучивается русский перевод…';
+        render();
+        if (!state.autoRussianEnabled) {
+          playAutoExampleOrComplete(token, section, index);
+          return;
+        }
+        speakAutoText(section.items[index].ru, 'ru-RU', token, () => {
+          if (!state.autoExampleEnabled) {
+            completeAutoSpeech(token, section, index);
+            return;
+          }
+          state.autoSpeechStatus = 'Перевод завершён; скоро прозвучит немецкий пример…';
+          render();
+          autoSequenceTimer = window.setTimeout(() => {
+            autoSequenceTimer = null;
+            if (token !== autoSpeechToken) return;
+            playAutoExampleOrComplete(token, section, index);
+          }, 70);
+        });
+      }, 70);
+    };
     const startAutoPlayback = (section, index) => {
       clearAutoTimers();
       autoSpeechToken += 1;
@@ -1154,35 +1192,26 @@ const output = `<!doctype html>
       state.autoSpeechStatus = 'Озвучивается немецкий…';
       const onGermanEnd = () => {
         if (token !== autoSpeechToken) return;
-        if (!state.autoRussianEnabled) {
-          playAutoExampleOrComplete(token, section, index);
+        const formText = section.id === WORDS_SECTION.id && state.autoFormsEnabled
+          ? getWordFormSpeech(item)
+          : null;
+        if (!formText) {
+          continueAutoPlayback(token, section, index);
           return;
         }
-        state.autoSpeechStatus = 'Немецкий завершён; скоро прозвучит перевод…';
+        state.autoSpeechStatus = 'Скоро прозвучит форма слова…';
         render();
-        autoRussianTimer = window.setTimeout(() => {
-          autoRussianTimer = null;
+        autoSequenceTimer = window.setTimeout(() => {
+          autoSequenceTimer = null;
           if (token !== autoSpeechToken) return;
-          state.autoSpeechStatus = 'Озвучивается русский перевод…';
-          render();
-          if (!state.autoRussianEnabled) {
-            playAutoExampleOrComplete(token, section, index);
+          if (!state.autoFormsEnabled) {
+            continueAutoPlayback(token, section, index);
             return;
           }
-          speakAutoText(item.ru, 'ru-RU', token, () => {
-            if (!state.autoExampleEnabled) {
-              completeAutoSpeech(token, section, index);
-              return;
-            }
-            state.autoSpeechStatus = 'Перевод завершён; скоро прозвучит немецкий пример…';
-            render();
-            autoRussianTimer = window.setTimeout(() => {
-              autoRussianTimer = null;
-              if (token !== autoSpeechToken) return;
-              playAutoExampleOrComplete(token, section, index);
-            }, 70);
-          });
-        }, 70);
+          state.autoSpeechStatus = 'Озвучивается форма слова…';
+          render();
+          speakAutoText(formText, 'de-DE', token, () => continueAutoPlayback(token, section, index));
+        }, 100);
       };
       speakAutoText(item.spokenDe || item.de, 'de-DE', token, onGermanEnd);
     };
@@ -1307,10 +1336,11 @@ const output = `<!doctype html>
         }
       }
     }
-    const renderAutoSettings = () => '<aside class="auto-settings-panel" aria-label="Настройки озвучивания"><div class="auto-settings">'
+    const renderAutoSettings = (isWords) => '<aside class="auto-settings-panel" aria-label="Настройки озвучивания"><div class="auto-settings">'
         + '<label class="auto-toggle"><input type="checkbox" data-auto-control="auto"' + (state.autoEnabled ? ' checked' : '') + (canSynthesizeSpeech ? '' : ' disabled') + '> Auto</label>'
         + '<label class="auto-toggle"><input type="checkbox" data-auto-control="russian"' + (state.autoRussianEnabled ? ' checked' : '') + (canSynthesizeSpeech ? '' : ' disabled') + '> + RU</label>'
         + '<label class="auto-toggle auto-example-toggle"><input type="checkbox" data-auto-control="example"' + (state.autoExampleEnabled ? ' checked' : '') + (canSynthesizeSpeech ? '' : ' disabled') + '> Воспроизводить предложение DE</label>'
+        + (isWords ? '<label class="auto-toggle auto-example-toggle"><input type="checkbox" data-auto-control="forms"' + (state.autoFormsEnabled ? ' checked' : '') + (canSynthesizeSpeech ? '' : ' disabled') + '> Воспроизводить формы слова</label>' : '')
         + '<label class="auto-interval"><span>Пауза</span><input type="range" min="100" max="1000" step="50" value="' + state.autoIntervalMs + '" aria-label="Пауза перед следующим элементом" data-auto-control="interval"><output data-auto-interval-output>' + state.autoIntervalMs + ' мс</output></label>'
         + '<label class="auto-interval auto-speed"><span>Скорость</span><input type="range" min="0.7" max="2.5" step="0.05" value="' + state.autoSpeechRate + '" aria-label="Скорость воспроизведения" data-auto-control="rate"><output data-auto-rate-output>' + state.autoSpeechRate + '×</output></label>'
         + '</div></aside>';
@@ -1366,6 +1396,14 @@ const output = `<!doctype html>
       const needsExtraE = !adjective.endsWith('isch') && /(?:d|t|s|ß|z|x|sch)$/.test(adjective);
       return 'am ' + adjective + (needsExtraE ? 'esten' : 'sten');
     };
+    const getWordFormSpeech = (item) => {
+      if (item.participleI && item.participleII) return item.participleI + ' / ' + item.participleII;
+      const parts = String(item.partOfSpeech).split(/[\\/,]/).map((part) => part.trim());
+      if (parts.includes('noun')) {
+        return typeof item.plural === 'string' && item.plural.trim() ? item.plural : null;
+      }
+      return parts.includes('adjective') ? getAdjectiveSuperlative(item.word) : null;
+    };
     function renderWordsCard(item, index) {
       const parts = String(item.partOfSpeech).split(/[\/,]/).map((part) => part.trim());
       const pos = parts[0];
@@ -1420,7 +1458,7 @@ const output = `<!doctype html>
         + '<section class="lesson-heading"><p class="eyebrow">' + (isWords ? 'WORDS' : 'AUTO') + ' · ' + kind + '</p><h1>' + escapeHtml(section.titleRu) + '</h1><p class="body-copy">' + escapeHtml(section.titleDe) + '</p></section>'
         + '<section class="trainer-heading"><div><p class="label">ПРАКТИКА</p></div><span class="progress-text">' + (index + 1) + ' / ' + section.items.length + '</span></section>'
         + '<div class="progress-track" role="progressbar" aria-label="Прогресс темы ' + (isWords ? 'Words' : 'Auto') + '" aria-valuemin="1" aria-valuemax="' + section.items.length + '" aria-valuenow="' + (index + 1) + '"><div class="progress-fill" style="width:' + ((index + 1) / section.items.length * 100) + '%"></div></div>'
-        + renderAutoSettings()
+        + renderAutoSettings(isWords)
         + (isWords ? renderWordsCard(item, index) : '<section class="auto-card" aria-label="Немецкий элемент, перевод и пример"><button class="button auto-previous" type="button" data-action="auto-previous" aria-label="Предыдущий элемент" title="Предыдущий элемент"' + (index === 0 ? ' disabled' : '') + '>‹</button><p class="auto-german" lang="de">' + escapeHtml(item.de) + '</p><p class="auto-russian" lang="ru">' + escapeHtml(item.ru) + '</p><p class="auto-example-label">Пример</p><p class="auto-example" lang="de">' + escapeHtml(item.sentenceDe) + '</p></section>')
         + '<p class="auto-status" role="status">' + escapeHtml(state.autoSpeechStatus) + '</p>'
         + '<aside class="exercise-action-bar auto-action-bar" aria-label="Управление озвучиванием">'
@@ -1695,6 +1733,10 @@ const output = `<!doctype html>
         if (shouldReplay) startAutoPlayback(autoRoute.section, autoRoute.index);
       } else if (control.dataset.autoControl === 'example') {
         state.autoExampleEnabled = control.checked;
+      } else if (control.dataset.autoControl === 'forms') {
+        const shouldReplay = control.checked && !state.autoFormsEnabled && state.autoSpeechCompleted;
+        state.autoFormsEnabled = control.checked;
+        if (shouldReplay) startAutoPlayback(autoRoute.section, autoRoute.index);
       }
       saveAutoSettings(autoRoute.isWords ? WORDS_SETTINGS_STORAGE_KEY : AUTO_SETTINGS_STORAGE_KEY);
       render();
