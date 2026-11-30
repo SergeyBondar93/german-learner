@@ -274,6 +274,37 @@ describe('Auto reader', () => {
     expect(harness.app.innerHTML).toContain('Partizip I · Partizip II');
   });
 
+  it('shows previous and autoplay controls in the Words card and syncs autoplay with its checkbox', () => {
+    const harness = createAutoHarness();
+    harness.click('level', { level: 'Words' });
+    harness.click('words-open');
+
+    expect(harness.app.innerHTML).toContain('class="words-card-header"');
+    expect(harness.app.innerHTML).toContain('data-action="auto-previous"');
+    expect(harness.app.innerHTML).toContain('data-action="auto-toggle" aria-pressed="true"');
+    expect(harness.app.innerHTML).toContain('Стоп авто');
+    expect(harness.app.innerHTML).toMatch(/data-auto-control="auto" checked/);
+
+    harness.click('auto-toggle');
+    expect(harness.app.innerHTML).toContain('data-action="auto-toggle" aria-pressed="false"');
+    expect(harness.app.innerHTML).toContain('Старт авто');
+    expect(harness.app.innerHTML).toMatch(/data-auto-control="auto"(?![^>]*checked)/);
+    expect(JSON.parse(harness.getStored('wort-fuer-wort-words-settings-v1') || '{}').autoEnabled)
+      .toBe(false);
+
+    harness.utterances[0].onend?.();
+    harness.runTimer(70);
+    harness.utterances[1].onend?.();
+    expect(harness.timers.size).toBe(0);
+
+    harness.click('auto-toggle');
+    expect(harness.app.innerHTML).toContain('data-action="auto-toggle" aria-pressed="true"');
+    expect(harness.app.innerHTML).toMatch(/data-auto-control="auto" checked/);
+    expect([...harness.timers.values()].map(({ delay }) => delay)).toContain(250);
+    harness.runTimer(250);
+    expect(harness.app.innerHTML).toContain('2 / 4260');
+  });
+
   it('loops the Words deck and counts full rounds', () => {
     const harness = createAutoHarness();
     harness.click('level', { level: 'Words' });

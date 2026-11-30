@@ -631,7 +631,9 @@ const output = `<!doctype html>
     .auto-list-item .auto-list-de { font-size: 16px; font-weight: 750; }
     .auto-list-item .auto-list-ru { margin-top: 4px; color: var(--muted); font-size: 14px; }
     .auto-list-item .auto-list-sentence { margin-top: 10px; color: var(--muted); font-size: 13px; }
-    .words-card { min-height: 0; align-content: start; gap: 12px; padding-top: 56px; text-align: left; }
+    .words-card { min-height: 0; align-content: start; gap: 12px; text-align: left; }
+    .words-card-header { display: grid; width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .words-card-header .button { width: 100%; min-width: 0; min-height: 44px; padding: 0 8px; font-size: 13px; }
     .words-card .auto-german { text-align: center; }
     .words-card .words-pos { margin: -8px 0 0; color: var(--muted); font-size: 12px; text-align: center; }
     .words-details { display: grid; gap: 10px; }
@@ -1077,6 +1079,17 @@ const output = `<!doctype html>
         goToAutoItem(section.id, index + 1);
       }, state.autoIntervalMs);
     };
+    const setAutoPlaybackEnabled = (enabled, route) => {
+      state.autoEnabled = enabled;
+      if (state.autoEnabled && state.autoSpeechCompleted) {
+        scheduleAutoAdvance(route.section, route.index);
+      } else if (!state.autoEnabled) {
+        window.clearTimeout(autoAdvanceTimer);
+        autoAdvanceTimer = null;
+      }
+      saveAutoSettings(route.isWords ? WORDS_SETTINGS_STORAGE_KEY : AUTO_SETTINGS_STORAGE_KEY);
+      render();
+    };
     const completeAutoSpeech = (token, section, index) => {
       if (token !== autoSpeechToken) return;
       state.autoSpeechCompleted = true;
@@ -1323,7 +1336,10 @@ const output = `<!doctype html>
           ? '<div class="word-detail"><span class="word-detail-label">Множественное число</span><p class="word-detail-value" lang="de">' + escapeHtml(item.plural || (item.pluralNote === 'обычно не употребляется' ? 'обычно не употребляется' : 'форма не указана')) + '</p></div>'
           : '';
       return '<section class="auto-card words-card" aria-label="Информация о слове">'
-        + '<button class="button auto-previous" type="button" data-action="auto-previous" aria-label="Предыдущее слово" title="Предыдущее слово"' + (index === 0 ? ' disabled' : '') + '>‹</button>'
+        + '<div class="words-card-header">'
+        + '<button class="button" type="button" data-action="auto-previous" aria-label="Предыдущее слово" title="Предыдущее слово"' + (index === 0 ? ' disabled' : '') + '>‹ Назад</button>'
+        + '<button class="button" type="button" data-action="auto-toggle" aria-pressed="' + state.autoEnabled + '" aria-label="' + (state.autoEnabled ? 'Остановить' : 'Запустить') + ' автовоспроизведение"' + (canSynthesizeSpeech ? '' : ' disabled') + '>' + (state.autoEnabled ? 'Стоп авто' : 'Старт авто') + '</button>'
+        + '</div>'
         + '<p class="auto-german" lang="de">' + escapeHtml(item.de) + '</p>'
         + '<p class="words-pos">' + escapeHtml(posLabels[pos] || item.partOfSpeech) + '</p>'
         + '<div class="words-details">'
@@ -1529,6 +1545,13 @@ const output = `<!doctype html>
           }
           break;
         }
+        case 'auto-toggle': {
+          const autoRoute = currentAutoRoute();
+          if (autoRoute && !autoRoute.completed) {
+            setAutoPlaybackEnabled(!state.autoEnabled, autoRoute);
+          }
+          break;
+        }
         case 'auto-repeat': {
           const autoRoute = currentAutoRoute();
           if (autoRoute && autoRoute.completed) openAutoSection(autoRoute.section.id);
@@ -1602,13 +1625,8 @@ const output = `<!doctype html>
       const autoRoute = currentAutoRoute();
       if (!autoRoute || autoRoute.completed) return;
       if (control.dataset.autoControl === 'auto') {
-        state.autoEnabled = control.checked;
-        if (state.autoEnabled && state.autoSpeechCompleted) {
-          scheduleAutoAdvance(autoRoute.section, autoRoute.index);
-        } else if (!state.autoEnabled) {
-          window.clearTimeout(autoAdvanceTimer);
-          autoAdvanceTimer = null;
-        }
+        setAutoPlaybackEnabled(control.checked, autoRoute);
+        return;
       } else if (control.dataset.autoControl === 'russian') {
         const shouldReplay = control.checked && !state.autoRussianEnabled && state.autoSpeechCompleted;
         state.autoRussianEnabled = control.checked;
