@@ -8,10 +8,10 @@ const autoDrivingData = JSON.parse(
   readFileSync(path.join(root, 'src', 'autoDriving.json'), 'utf8'),
 );
 const wordsDeDictionary = JSON.parse(
-  readFileSync(path.join(root, 'wordsDe.json'), 'utf8'),
+  readFileSync(path.join(root, 'words-de.json'), 'utf8'),
 );
 const wordsEnDictionary = JSON.parse(
-  readFileSync(path.join(root, 'wordsDescriptions.json'), 'utf8'),
+  readFileSync(path.join(root, 'words-en.json'), 'utf8'),
 );
 
 function validateAutoDrivingData(data) {
@@ -651,7 +651,6 @@ const output = `<!doctype html>
     .footer { margin-top: 24px; color: var(--muted); font-size: 12px; line-height: 1.5; text-align: center; }
     .page.auto-page { padding-bottom: calc(100px + env(safe-area-inset-bottom)); }
     .auto-card { position: relative; display: grid; min-height: 42vh; align-content: center; gap: 18px; margin-top: 12px; padding: 24px 18px; border: 1px solid var(--border); border-radius: 18px; background: var(--surface); text-align: center; }
-    .auto-previous { position: absolute; top: 12px; left: 12px; width: 42px; min-height: 42px; padding: 0; border-radius: 50%; font-size: 24px; }
     .auto-card .auto-german { margin: 0; font-size: clamp(28px, 8vw, 42px); font-weight: 800; line-height: 1.3; overflow-wrap: anywhere; }
     .auto-card .auto-russian { margin: 0; color: var(--muted); font-size: clamp(19px, 5vw, 24px); line-height: 1.5; overflow-wrap: anywhere; }
     .auto-example-label { margin: 4px 0 -12px; color: var(--muted); font-size: 11px; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
@@ -1611,6 +1610,12 @@ const output = `<!doctype html>
         + '<div class="word-detail"><span class="word-detail-label">Пример</span><p class="word-detail-value word-example-de" lang="en">' + escapeHtml(item.sentenceDe) + '</p><p class="word-detail-value" lang="ru">' + escapeHtml(item.sentenceRu) + '</p></div>'
         + '</div></section>';
     }
+    function scrollToPracticeProgress() {
+      const progress = app.querySelector('[data-practice-progress]');
+      if (progress && typeof progress.scrollIntoView === 'function') {
+        progress.scrollIntoView({ block: 'start' });
+      }
+    }
     function renderAutoLesson(section, index) {
       const item = section.items[index];
       const isWords = isWordsSection(section);
@@ -1622,14 +1627,15 @@ const output = `<!doctype html>
       app.innerHTML = renderHeader()
         + '<button class="back" type="button" data-action="' + (isWords ? 'words-home' : 'auto-home') + '" data-level="' + homeLevel + '">‹  ' + (isWords ? homeLevel : 'Все темы Auto') + '</button>'
         + '<section class="lesson-heading"><p class="eyebrow">' + (isWords ? (isEnglishWords ? 'WORDS EN' : 'WORDS DE') : 'AUTO') + ' · ' + kind + '</p><h1>' + escapeHtml(section.titleRu) + '</h1><p class="body-copy">' + escapeHtml(section.titleDe) + '</p></section>'
-        + '<section class="trainer-heading"><div><p class="label">ПРАКТИКА</p></div><span class="progress-text">' + (index + 1) + ' / ' + section.items.length + '</span></section>'
+        + '<section class="trainer-heading" data-practice-progress><div><p class="label">ПРАКТИКА</p></div><span class="progress-text">' + (index + 1) + ' / ' + section.items.length + '</span></section>'
         + '<div class="progress-track" role="progressbar" aria-label="Прогресс темы ' + (isWords ? homeLevel : 'Auto') + '" aria-valuemin="1" aria-valuemax="' + section.items.length + '" aria-valuenow="' + (index + 1) + '"><div class="progress-fill" style="width:' + ((index + 1) / section.items.length * 100) + '%"></div></div>'
         + renderAutoSettings(isWords, isEnglishWords)
-        + (isEnglishWords ? renderEnglishWordsCard(item, index) : isWords ? renderWordsCard(item, index) : '<section class="auto-card" aria-label="Немецкий элемент, перевод и пример"><button class="button auto-previous" type="button" data-action="auto-previous" aria-label="Предыдущий элемент" title="Предыдущий элемент"' + (index === 0 ? ' disabled' : '') + '>‹</button><p class="auto-german" lang="de">' + escapeHtml(item.de) + '</p><p class="auto-russian" lang="ru">' + escapeHtml(item.ru) + '</p><p class="auto-example-label">Пример</p><p class="auto-example" lang="de">' + escapeHtml(item.sentenceDe) + '</p></section>')
+        + (isEnglishWords ? renderEnglishWordsCard(item, index) : isWords ? renderWordsCard(item, index) : '<section class="auto-card" aria-label="Немецкий элемент, перевод и пример"><div class="words-card-header"><button class="button" type="button" data-action="auto-previous" aria-label="Предыдущий элемент" title="Предыдущий элемент"' + (index === 0 ? ' disabled' : '') + '>‹ Назад</button><button class="button" type="button" data-action="auto-toggle" aria-pressed="' + state.autoEnabled + '" aria-label="' + (state.autoEnabled ? 'Остановить' : 'Запустить') + ' автовоспроизведение"' + (canSynthesizeSpeech ? '' : ' disabled') + '>' + (state.autoEnabled ? 'Стоп авто' : 'Старт авто') + '</button></div><p class="auto-german" lang="de">' + escapeHtml(item.de) + '</p><p class="auto-russian" lang="ru">' + escapeHtml(item.ru) + '</p><p class="auto-example-label">Пример</p><p class="auto-example" lang="de">' + escapeHtml(item.sentenceDe) + '</p></section>')
         + '<p class="auto-status" role="status">' + escapeHtml(state.autoSpeechStatus) + '</p>'
         + '<aside class="exercise-action-bar auto-action-bar" aria-label="Управление озвучиванием">'
         + '<button class="button primary" type="button" data-action="auto-next">Дальше</button>'
         + '</aside>';
+      scrollToPracticeProgress();
     }
     function renderAutoCompletion(section) {
       app.innerHTML = renderHeader()
@@ -1774,15 +1780,12 @@ const output = `<!doctype html>
         }
         case 'auto-open':
           openAutoSection(button.dataset.section);
-          window.scrollTo(0, 0);
           break;
         case 'words-open':
           openWords();
-          window.scrollTo(0, 0);
           break;
         case 'words-en-open':
           openWords(null, WORDS_EN_SECTION);
-          window.scrollTo(0, 0);
           break;
         case 'words-search-open':
           state.autoSearchQuery = '';
@@ -1790,7 +1793,6 @@ const output = `<!doctype html>
             Number.parseInt(button.dataset.index, 10),
             button.dataset.deck === WORDS_EN_SECTION.id ? WORDS_EN_SECTION : WORDS_SECTION,
           );
-          window.scrollTo(0, 0);
           break;
         case 'auto-list-open':
           openAutoList(button.dataset.section);

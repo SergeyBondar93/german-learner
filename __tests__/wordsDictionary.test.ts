@@ -16,7 +16,7 @@ interface WordEntry {
 
 const root = path.resolve(__dirname, '..');
 const dictionary = JSON.parse(
-  readFileSync(path.join(root, 'wordsDe.json'), 'utf8'),
+  readFileSync(path.join(root, 'words-de.json'), 'utf8'),
 ) as { words: WordEntry[] };
 
 const hasPart = (entry: WordEntry, part: string) => entry.partOfSpeech

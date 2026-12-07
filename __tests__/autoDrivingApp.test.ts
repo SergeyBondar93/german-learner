@@ -101,7 +101,9 @@ function createAutoHarness(speechSupported = true, initialStored: Record<string,
   const wordsEnData = JSON.parse(wordsEnDataMatch[1]) as EnglishWordsData;
   const searchResults = { innerHTML: '' };
   let topicListScrollCount = 0;
+  let practiceProgressScrollCount = 0;
   const topicList = { scrollIntoView: () => topicListScrollCount += 1 };
+  const practiceProgress = { scrollIntoView: () => practiceProgressScrollCount += 1 };
   const app = {
     innerHTML: '',
     addEventListener(type: string, handler: (event: { target: Record<string, unknown> }) => void) {
@@ -110,6 +112,7 @@ function createAutoHarness(speechSupported = true, initialStored: Record<string,
     querySelector(selector: string) {
       if (selector === '[data-auto-search-results]') return searchResults;
       if (selector === '[data-topic-list]') return topicList;
+      if (selector === '[data-practice-progress]') return practiceProgress;
       return { textContent: '' };
     },
     classList: { toggle() {}, remove() {} },
@@ -200,6 +203,9 @@ function createAutoHarness(speechSupported = true, initialStored: Record<string,
     get topicListScrollCount() {
       return topicListScrollCount;
     },
+    get practiceProgressScrollCount() {
+      return practiceProgressScrollCount;
+    },
     click(action: string, values: Record<string, string> = {}) {
       const target = {
         dataset: { action, ...values },
@@ -278,6 +284,8 @@ describe('Auto reader', () => {
     harness.click('words-open');
 
     const first = harness.wordsData.words[0];
+    expect(harness.practiceProgressScrollCount).toBeGreaterThan(0);
+    expect(harness.app.innerHTML).toContain('data-practice-progress');
     expect(harness.app.innerHTML).toContain(first.word);
     expect(harness.app.innerHTML).toContain(first.translations[0]);
     expect(harness.app.innerHTML).toContain(first.example.de);
@@ -437,6 +445,8 @@ describe('Auto reader', () => {
     const section = harness.autoData.sections[0];
     harness.click('auto-open', { section: section.id });
     expect(harness.app.innerHTML).toContain('1 / 24');
+    expect(harness.practiceProgressScrollCount).toBeGreaterThan(0);
+    expect(harness.app.innerHTML).toContain('data-practice-progress');
     expect(harness.utterances[0]).toMatchObject({
       text: section.items[0].de,
       lang: 'de-DE',
@@ -448,6 +458,9 @@ describe('Auto reader', () => {
     expect(harness.app.innerHTML).toMatch(/data-auto-control="example"(?! checked)/);
     expect(harness.app.innerHTML).toContain(section.items[0].sentenceDe);
     expect(harness.app.innerHTML).toMatch(/data-action="auto-previous"[^>]*disabled/);
+    expect(harness.app.innerHTML).toContain('data-action="auto-toggle" aria-pressed="true"');
+    expect(harness.app.innerHTML).toContain('Стоп авто');
+    expect(harness.app.innerHTML).toContain('>‹ Назад</button>');
     expect(harness.app.innerHTML).toContain('min="100" max="1000" step="50" value="250"');
     expect(harness.app.innerHTML).toContain('min="0.7" max="2.5" step="0.05" value="1.25"');
     expect(harness.app.innerHTML).toContain('data-auto-rate-output>1.25×');
@@ -469,6 +482,7 @@ describe('Auto reader', () => {
       lang: 'ru-RU',
       rate: 1.8,
     });
+
     harness.utterances[1].onend?.();
     expect([...harness.timers.values()].map(({ delay }) => delay)).toContain(70);
 
@@ -489,6 +503,25 @@ describe('Auto reader', () => {
       lang: 'de-DE',
       rate: 1.8,
     });
+  });
+
+  it('lets Auto pause playback and navigate back with the card controls', () => {
+    const harness = createAutoHarness();
+    const section = harness.autoData.sections[0];
+    harness.click('level', { level: 'Auto' });
+    harness.click('auto-open', { section: section.id });
+
+    harness.click('auto-toggle');
+    expect(harness.app.innerHTML).toContain('data-action="auto-toggle" aria-pressed="false"');
+    expect(harness.app.innerHTML).toContain('Старт авто');
+    expect(harness.app.innerHTML).toMatch(/data-auto-control="auto"(?![^>]*checked)/);
+
+    harness.click('auto-next');
+    expect(harness.app.innerHTML).toContain('2 / 24');
+    expect(harness.app.innerHTML).toMatch(/data-action="auto-previous"(?![^>]*disabled)/);
+    harness.click('auto-previous');
+    expect(harness.app.innerHTML).toContain('1 / 24');
+    expect(harness.app.innerHTML).toContain('Старт авто');
   });
 
   it('persists separate Auto and Words settings and restores them across topics', () => {

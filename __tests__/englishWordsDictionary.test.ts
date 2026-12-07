@@ -18,11 +18,8 @@ interface EnglishWord {
 
 const root = path.resolve(__dirname, '..');
 const dictionary = JSON.parse(
-  readFileSync(path.join(root, 'wordsDescriptions.json'), 'utf8'),
+  readFileSync(path.join(root, 'words-en.json'), 'utf8'),
 ) as { schemaVersion: number; language: string; words: EnglishWord[] };
-const phrasalVerbs = JSON.parse(
-  readFileSync(path.join(root, 'phrasalVerbs.json'), 'utf8'),
-) as string[];
 
 const findWord = (word: string) => {
   const entry = dictionary.words.find((item) => item.word === word);
@@ -42,8 +39,10 @@ describe('Words EN dictionary', () => {
 
     const words = new Set(dictionary.words.map((word) => word.word));
     expect(words.size).toBe(dictionary.words.length);
-    expect(phrasalVerbs).toHaveLength(590);
-    expect(phrasalVerbs.every((word) => words.has(word))).toBe(true);
+    const wordOrder = dictionary.words.map((word) => word.word);
+    expect(wordOrder).not.toEqual(
+      [...wordOrder].sort((left, right) => left.localeCompare(right)),
+    );
 
     for (const word of dictionary.words) {
       expect(word.word).toBeTruthy();
