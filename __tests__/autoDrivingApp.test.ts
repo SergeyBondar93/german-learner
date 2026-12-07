@@ -55,6 +55,19 @@ interface EnglishWordsData {
   words: EnglishWordEntry[];
 }
 
+interface VerbPrepositionEntry {
+  id: string;
+  verb: string;
+  preposition: string;
+  case: string;
+  translation: string;
+  examples: Array<{ de: string; ru: string }>;
+}
+
+interface VerbPrepositionsData {
+  entries: VerbPrepositionEntry[];
+}
+
 interface FakeUtterance {
   text: string;
   lang: string;
@@ -73,10 +86,17 @@ beforeAll(() => {
   });
 });
 
-function createAutoHarness(speechSupported = true, initialStored: Record<string, string> = {}) {
+function createAutoHarness(
+  speechSupported = true,
+  initialStored: Record<string, string> = {},
+  randomValues?: number[],
+) {
   const html = readFileSync(path.join(root, 'index.html'), 'utf8');
   const autoDataMatch = html.match(
     /<script id="auto-data" type="application\/json">([\s\S]*?)<\/script>/,
+  );
+  const verbPrepositionsDataMatch = html.match(
+    /<script id="verb-prepositions-data" type="application\/json">([\s\S]*?)<\/script>/,
   );
   const wordsDataMatch = html.match(
     /<script id="words-data" type="application\/json">([\s\S]*?)<\/script>/,
@@ -86,7 +106,13 @@ function createAutoHarness(speechSupported = true, initialStored: Record<string,
   );
   const appScripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)];
   const appScript = appScripts[appScripts.length - 1]?.[1];
-  if (!autoDataMatch || !wordsDataMatch || !wordsEnDataMatch || !appScript) {
+  if (
+    !autoDataMatch ||
+    !verbPrepositionsDataMatch ||
+    !wordsDataMatch ||
+    !wordsEnDataMatch ||
+    !appScript
+  ) {
     throw new Error('Generated app data or script is missing.');
   }
 
@@ -97,6 +123,7 @@ function createAutoHarness(speechSupported = true, initialStored: Record<string,
   let nextTimerId = 0;
   let cancelCount = 0;
   const autoData = JSON.parse(autoDataMatch[1]) as AutoData;
+  const verbPrepositionsData = JSON.parse(verbPrepositionsDataMatch[1]) as VerbPrepositionsData;
   const wordsData = JSON.parse(wordsDataMatch[1]) as WordsData;
   const wordsEnData = JSON.parse(wordsEnDataMatch[1]) as EnglishWordsData;
   const searchResults = { innerHTML: '' };
@@ -128,10 +155,16 @@ function createAutoHarness(speechSupported = true, initialStored: Record<string,
       windowListeners.get('hashchange')?.();
     },
   };
+  const math = Object.create(Math) as typeof Math;
+  let randomValueIndex = 0;
+  math.random = () => randomValues
+    ? randomValues[randomValueIndex++] ?? 0
+    : Math.random();
   const document = {
     getElementById(id: string) {
       if (id === 'app') return app;
       if (id === 'auto-data') return { textContent: autoDataMatch[1] };
+      if (id === 'verb-prepositions-data') return { textContent: verbPrepositionsDataMatch[1] };
       if (id === 'words-data') return { textContent: wordsDataMatch[1] };
       if (id === 'words-en-data') return { textContent: wordsEnDataMatch[1] };
       if (id === 'topic-data') {
@@ -182,11 +215,12 @@ function createAutoHarness(speechSupported = true, initialStored: Record<string,
     };
   }
 
-  runInNewContext(appScript, { window, document, location, console });
+  runInNewContext(appScript, { window, document, location, console, Math: math });
 
   return {
     app,
     autoData,
+    verbPrepositionsData,
     wordsData,
     wordsEnData,
     utterances,
@@ -815,6 +849,67 @@ describe('Auto reader', () => {
     expect(harness.app.innerHTML).toContain('1 / 7094');
     expect(JSON.parse(harness.getStored('wort-fuer-wort-auto-rounds-v1') || '{}')['words-en'])
       .toBe(1);
+  });
+
+  it('trains verb-preposition patterns with a sampled example and independent settings', () => {
+    const harness = createAutoHarness();
+    const entries = harness.verbPrepositionsData.entries;
+    const first = entries[0];
+    expect(entries).toHaveLength(123);
+
+    harness.click('level', { level: 'Глаголы + предлоги' });
+    expect(harness.app.innerHTML).toContain('aria-label="Управляемые предлоги глаголов"');
+    expect(harness.app.innerHTML).toContain('123 сочетаний');
+    harness.click('verb-prepositions-open');
+
+    expect(harness.app.innerHTML).toContain('ГЛАГОЛ + ПРЕДЛОГ');
+    expect(harness.app.innerHTML).toContain(`${first.verb} ${first.preposition}`);
+    expect(harness.app.innerHTML).toContain(`${first.preposition} + ${first.case}`);
+    expect(first.examples.some((example) => harness.app.innerHTML.includes(example.de))).toBe(true);
+    expect(harness.utterances[0]).toMatchObject({
+      text: `${first.verb} ${first.preposition}`,
+      lang: 'de-DE',
+      rate: 1.25,
+    });
+    expect(harness.app.innerHTML).toMatch(/data-auto-control="auto" checked/);
+    expect(harness.app.innerHTML).not.toContain('data-auto-control="forms"');
+
+    harness.click('auto-toggle');
+    expect(JSON.parse(
+      harness.getStored('wort-fuer-wort-verb-prepositions-settings-v1') || '{}',
+    ).autoEnabled).toBe(false);
+    expect(harness.getStored('wort-fuer-wort-words-settings-v1')).toBeNull();
+
+    const waitIndex = entries.findIndex((entry) => entry.id === 'warten-auf');
+    harness.search('warten');
+    expect(harness.searchResults).toContain('warten auf');
+    expect(harness.searchResults).toContain(`data-index="${waitIndex}"`);
+    harness.click('words-search-open', {
+      index: String(waitIndex),
+      deck: 'verb-prepositions',
+    });
+    expect(harness.app.innerHTML).toContain('warten auf');
+    expect(harness.app.innerHTML).toContain(`${waitIndex + 1} / 123`);
+    expect(harness.getStored('wort-fuer-wort-verb-prepositions-position-v1'))
+      .toBe(String(waitIndex));
+  });
+
+  it('chooses a fresh random example when the verb-preposition trainer is opened again', () => {
+    const exampleCount = 123;
+    const randomValues = [
+      ...Array(exampleCount).fill(0),
+      ...Array(exampleCount).fill(0.99),
+    ];
+    const harness = createAutoHarness(true, {}, randomValues);
+    const first = harness.verbPrepositionsData.entries[0];
+
+    harness.click('level', { level: 'Глаголы + предлоги' });
+    harness.click('verb-prepositions-open');
+    expect(harness.app.innerHTML).toContain(first.examples[2].de);
+
+    harness.click('words-home', { level: 'Глаголы + предлоги' });
+    harness.click('verb-prepositions-open');
+    expect(harness.app.innerHTML).toContain(first.examples[0].de);
   });
 
   it('reports speech errors and keeps Next available', () => {
