@@ -16,14 +16,14 @@ interface WordEntry {
 
 const root = path.resolve(__dirname, '..');
 const dictionary = JSON.parse(
-  readFileSync(path.join(root, 'wordsDescriptions.json'), 'utf8'),
+  readFileSync(path.join(root, 'wordsDe.json'), 'utf8'),
 ) as { words: WordEntry[] };
 
 const hasPart = (entry: WordEntry, part: string) => entry.partOfSpeech
   .split(/[\/,]/)
   .some((value) => value.trim() === part);
 
-describe('Words dictionary', () => {
+describe('Words DE dictionary', () => {
   it('retains the complete word pool and required learning fields', () => {
     expect(dictionary.words).toHaveLength(4260);
 

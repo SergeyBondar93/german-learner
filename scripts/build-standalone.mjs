@@ -7,7 +7,10 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const autoDrivingData = JSON.parse(
   readFileSync(path.join(root, 'src', 'autoDriving.json'), 'utf8'),
 );
-const wordsDictionary = JSON.parse(
+const wordsDeDictionary = JSON.parse(
+  readFileSync(path.join(root, 'wordsDe.json'), 'utf8'),
+);
+const wordsEnDictionary = JSON.parse(
   readFileSync(path.join(root, 'wordsDescriptions.json'), 'utf8'),
 );
 
@@ -63,9 +66,9 @@ function validateAutoDrivingData(data) {
 
 validateAutoDrivingData(autoDrivingData);
 
-function validateWordsDictionary(data) {
+function validateWordsDeDictionary(data) {
   if (!data || !Array.isArray(data.words) || data.words.length !== 4260) {
-    throw new Error('Words dictionary must contain all 4260 entries.');
+    throw new Error('Words DE dictionary must contain all 4260 entries.');
   }
 
   for (const word of data.words) {
@@ -86,12 +89,55 @@ function validateWordsDictionary(data) {
         (typeof word.participleI !== 'string' || typeof word.participleII !== 'string')) ||
       (parts.includes('noun') && !Object.hasOwn(word, 'plural'))
     ) {
-      throw new Error(`Words dictionary contains an invalid entry: ${word?.word || 'unknown word'}.`);
+      throw new Error(`Words DE dictionary contains an invalid entry: ${word?.word || 'unknown word'}.`);
     }
   }
 }
 
-validateWordsDictionary(wordsDictionary);
+function validateWordsEnDictionary(data) {
+  if (
+    data?.schemaVersion !== 1 ||
+    data.language !== 'en' ||
+    !Array.isArray(data.words) ||
+    data.words.length !== 7094
+  ) {
+    throw new Error('Words EN dictionary must contain all 7094 entries in schema version 1.');
+  }
+
+  const words = new Set();
+  let phrasalVerbCount = 0;
+  for (const word of data.words) {
+    const parts = String(word?.partOfSpeech || '').split(/[\/,]/).map((part) => part.trim());
+    if (
+      !word ||
+      typeof word.word !== 'string' ||
+      !word.word.trim() ||
+      words.has(word.word) ||
+      !Array.isArray(word.translations) ||
+      !word.translations.length ||
+      !Array.isArray(word.synonyms) ||
+      !word.example ||
+      typeof word.example.en !== 'string' ||
+      !word.example.en.trim() ||
+      typeof word.example.ru !== 'string' ||
+      !word.example.ru.trim() ||
+      (parts.includes('verb') &&
+        !(typeof word.pastForm === 'string' ||
+          (typeof word.pastSimple === 'string' && typeof word.pastParticiple === 'string'))) ||
+      (parts.includes('noun') && !Object.hasOwn(word, 'plural'))
+    ) {
+      throw new Error(`Words EN dictionary contains an invalid entry: ${word?.word || 'unknown word'}.`);
+    }
+    words.add(word.word);
+    if (word.entryType === 'phrasal verb') phrasalVerbCount += 1;
+  }
+  if (phrasalVerbCount !== 590) {
+    throw new Error(`Words EN dictionary must contain all 590 phrasal verbs, found ${phrasalVerbCount}.`);
+  }
+}
+
+validateWordsDeDictionary(wordsDeDictionary);
+validateWordsEnDictionary(wordsEnDictionary);
 
 function loadTypeScriptModule(filePath, imports = {}) {
   const source = ts.transpileModule(
@@ -475,7 +521,8 @@ const pronounTopic = {
 };
 const topicData = JSON.stringify([...exerciseTopics, pronounTopic]).replace(/</g, '\\u003c');
 const autoData = JSON.stringify(autoDrivingData).replace(/</g, '\\u003c');
-const wordsData = JSON.stringify(wordsDictionary).replace(/</g, '\\u003c');
+const wordsDeData = JSON.stringify(wordsDeDictionary).replace(/</g, '\\u003c');
+const wordsEnData = JSON.stringify(wordsEnDictionary).replace(/</g, '\\u003c');
 const output = `<!doctype html>
 <html lang="ru">
 <head>
@@ -658,17 +705,20 @@ const output = `<!doctype html>
   <main class="page" id="app" aria-live="polite"></main>
   <script id="topic-data" type="application/json">${topicData}</script>
   <script id="auto-data" type="application/json">${autoData}</script>
-  <script id="words-data" type="application/json">${wordsData}</script>
+  <script id="words-data" type="application/json">${wordsDeData}</script>
+  <script id="words-en-data" type="application/json">${wordsEnData}</script>
   <script>
     'use strict';
     const TOPICS = JSON.parse(document.getElementById('topic-data').textContent);
     const AUTO_DATA = JSON.parse(document.getElementById('auto-data').textContent);
     const WORDS_DATA = JSON.parse(document.getElementById('words-data').textContent);
+    const WORDS_EN_DATA = JSON.parse(document.getElementById('words-en-data').textContent);
     const WORDS_SECTION = {
       id: 'words',
       type: 'vocabulary',
-      titleRu: 'Словарь Words',
-      titleDe: 'Wortschatz',
+      titleRu: 'Словарь Words DE',
+      titleDe: 'Немецкий словарь',
+      language: 'de-DE',
       items: WORDS_DATA.words.map((word, index) => ({
         ...word,
         id: String(index),
@@ -679,12 +729,31 @@ const output = `<!doctype html>
         sentenceRu: word.example.ru,
       })),
     };
+    const WORDS_EN_SECTION = {
+      id: 'words-en',
+      type: 'vocabulary',
+      titleRu: 'Словарь Words EN',
+      titleDe: 'Английский словарь',
+      language: 'en-US',
+      items: WORDS_EN_DATA.words.map((word, index) => ({
+        ...word,
+        id: String(index),
+        de: word.word,
+        spokenDe: word.word,
+        language: 'en-US',
+        ru: word.translations.join('; '),
+        sentenceDe: word.example.en,
+        sentenceRu: word.example.ru,
+      })),
+    };
     ${progressStoreSource}
     const progressStore = createProgressStore(window.localStorage);
     const AUTO_ROUNDS_STORAGE_KEY = 'wort-fuer-wort-auto-rounds-v1';
     const AUTO_SETTINGS_STORAGE_KEY = 'wort-fuer-wort-auto-settings-v1';
     const WORDS_SETTINGS_STORAGE_KEY = 'wort-fuer-wort-words-settings-v1';
+    const WORDS_EN_SETTINGS_STORAGE_KEY = 'wort-fuer-wort-words-en-settings-v1';
     const WORDS_POSITION_STORAGE_KEY = 'wort-fuer-wort-words-position-v1';
+    const WORDS_EN_POSITION_STORAGE_KEY = 'wort-fuer-wort-words-en-position-v1';
     const DEFAULT_AUTO_SETTINGS = {
       autoEnabled: true,
       autoRussianEnabled: true,
@@ -734,24 +803,37 @@ const output = `<!doctype html>
         autoFormsEnabled: state.autoFormsEnabled,
       }));
     };
-    const loadAutoSettings = (isWords) => {
-      Object.assign(state, readAutoSettings(isWords ? WORDS_SETTINGS_STORAGE_KEY : AUTO_SETTINGS_STORAGE_KEY));
+    const isWordsSection = (section) => (
+      section.id === WORDS_SECTION.id || section.id === WORDS_EN_SECTION.id
+    );
+    const getAutoSettingsStorageKey = (section) => (
+      section.id === WORDS_EN_SECTION.id
+        ? WORDS_EN_SETTINGS_STORAGE_KEY
+        : section.id === WORDS_SECTION.id
+          ? WORDS_SETTINGS_STORAGE_KEY
+          : AUTO_SETTINGS_STORAGE_KEY
+    );
+    const getWordsPositionStorageKey = (section) => (
+      section.id === WORDS_EN_SECTION.id ? WORDS_EN_POSITION_STORAGE_KEY : WORDS_POSITION_STORAGE_KEY
+    );
+    const loadAutoSettings = (section) => {
+      Object.assign(state, readAutoSettings(getAutoSettingsStorageKey(section)));
     };
-    const readWordsPosition = () => {
-      const stored = window.localStorage.getItem(WORDS_POSITION_STORAGE_KEY);
+    const readWordsPosition = (section) => {
+      const stored = window.localStorage.getItem(getWordsPositionStorageKey(section));
       if (stored === null) return 0;
       const position = Number(stored);
       if (
         !Number.isSafeInteger(position) ||
         position < 0 ||
-        position >= WORDS_SECTION.items.length
+        position >= section.items.length
       ) {
         return 0;
       }
       return position;
     };
-    const saveWordsPosition = (index) => {
-      window.localStorage.setItem(WORDS_POSITION_STORAGE_KEY, String(index));
+    const saveWordsPosition = (section, index) => {
+      window.localStorage.setItem(getWordsPositionStorageKey(section), String(index));
     };
     const readAutoRounds = () => {
       const stored = window.localStorage.getItem(AUTO_ROUNDS_STORAGE_KEY);
@@ -773,7 +855,7 @@ const output = `<!doctype html>
       counts[sectionId] = (counts[sectionId] || 0) + 1;
       window.localStorage.setItem(AUTO_ROUNDS_STORAGE_KEY, JSON.stringify(counts));
     };
-    const LEVELS = ['A2', 'B1', 'B2', 'Местоимения', 'Auto', 'Words'];
+    const LEVELS = ['A2', 'B1', 'B2', 'Местоимения', 'Auto', 'Words DE', 'Words EN'];
     const app = document.getElementById('app');
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
     const state = {
@@ -841,7 +923,7 @@ const output = `<!doctype html>
       const normalizedQuery = normalizeAutoSearchText(query);
       const queryTokens = normalizedQuery.split(/\\s+/).filter(Boolean);
       if (!queryTokens.length) return [];
-      return [...AUTO_DATA.sections, WORDS_SECTION].flatMap((section, sectionIndex) => section.items.map((item, itemIndex) => {
+      return [...AUTO_DATA.sections, WORDS_SECTION, WORDS_EN_SECTION].flatMap((section, sectionIndex) => section.items.map((item, itemIndex) => {
         const synonyms = (item.synonyms || []).flatMap((synonym) => [
           normalizeAutoSearchText(synonym.word),
           normalizeAutoSearchText(synonym.translation),
@@ -870,7 +952,7 @@ const output = `<!doctype html>
           item,
           score,
           order: sectionIndex * 10000 + itemIndex,
-          isWords: section.id === WORDS_SECTION.id,
+          isWords: isWordsSection(section),
         };
       })).filter(Boolean).sort((left, right) => right.score - left.score || left.order - right.order);
     };
@@ -883,7 +965,10 @@ const output = `<!doctype html>
       return '<p class="search-result-summary">' + (matches.length > visibleMatches.length
         ? 'Показаны первые ' + visibleMatches.length + ' из ' + matches.length
         : 'Найдено: ' + matches.length) + '</p>'
-        + visibleMatches.map(({ section, item, isWords }) => '<button class="auto-search-result" type="button" data-action="' + (isWords ? 'words-search-open' : 'auto-search-open') + '" data-section="' + escapeHtml(section.id) + '" data-item="' + escapeHtml(item.id) + '" data-index="' + escapeHtml(item.id) + '"><span class="search-result-de" lang="de">' + escapeHtml(item.de) + '</span><span class="search-result-ru" lang="ru">' + escapeHtml(item.ru) + '</span><span class="search-result-sentence" lang="de">' + escapeHtml(item.sentenceDe) + '</span><span class="search-result-section">' + escapeHtml(section.titleRu) + '</span></button>').join('');
+        + visibleMatches.map(({ section, item, isWords }) => {
+          const language = section.language === 'en-US' ? 'en' : 'de';
+          return '<button class="auto-search-result" type="button" data-action="' + (isWords ? 'words-search-open' : 'auto-search-open') + '" data-section="' + escapeHtml(section.id) + '" data-item="' + escapeHtml(item.id) + '" data-deck="' + escapeHtml(section.id) + '" data-index="' + escapeHtml(item.id) + '"><span class="search-result-de" lang="' + language + '">' + escapeHtml(item.de) + '</span><span class="search-result-ru" lang="ru">' + escapeHtml(item.ru) + '</span><span class="search-result-sentence" lang="' + language + '">' + escapeHtml(item.sentenceDe) + '</span><span class="search-result-section">' + escapeHtml(section.titleRu) + '</span></button>';
+        }).join('');
     };
     const tokenize = (sentence) => sentence.trim().split(/\\s+/).filter(Boolean);
     const normalizeWord = (word) => word
@@ -1027,10 +1112,11 @@ const output = `<!doctype html>
     };
     const currentAutoRoute = () => {
       const parts = decodeURIComponent(location.hash.replace(/^#\\/?/, '')).split('/');
-      if (parts[0] === 'words') {
+      if (parts[0] === 'words' || parts[0] === 'words-en') {
+        const section = parts[0] === 'words-en' ? WORDS_EN_SECTION : WORDS_SECTION;
         const index = Number.parseInt(parts[1] || '0', 10);
-        if (!Number.isInteger(index) || index < 0 || index >= WORDS_SECTION.items.length) return null;
-        return { section: WORDS_SECTION, completed: false, index, isWords: true };
+        if (!Number.isInteger(index) || index < 0 || index >= section.items.length) return null;
+        return { section, completed: false, index, isWords: true };
       }
       const completed = parts[0] === 'auto-complete';
       if ((!completed && parts[0] !== 'auto') || !parts[1]) return null;
@@ -1041,6 +1127,14 @@ const output = `<!doctype html>
       if (!Number.isInteger(index) || index < 0 || index >= section.items.length) return null;
       return { section, completed: false, index, isWords: false };
     };
+    const getActiveAutoSettingsStorageKey = () => {
+      const section = state.autoSectionId === WORDS_SECTION.id
+        ? WORDS_SECTION
+        : state.autoSectionId === WORDS_EN_SECTION.id
+          ? WORDS_EN_SECTION
+          : AUTO_DATA.sections.find((item) => item.id === state.autoSectionId);
+      return section ? getAutoSettingsStorageKey(section) : AUTO_SETTINGS_STORAGE_KEY;
+    };
     const currentAutoListRoute = () => {
       const parts = decodeURIComponent(location.hash.replace(/^#\\/?/, '')).split('/');
       if (parts[0] !== 'auto-list' || !parts[1]) return null;
@@ -1050,7 +1144,7 @@ const output = `<!doctype html>
       if (itemId && !section.items.some((item) => item.id === itemId)) return null;
       return { section, itemId };
     };
-    const renderHeader = () => '<header class="header"><p class="brand">Wort für Wort</p><p class="caption">Немецкий — по шагам</p><div class="app-search"><input type="search" data-auto-search aria-label="Поиск слов и предложений на немецком или русском" placeholder="Поиск: немецкий или русский" autocomplete="off" value="' + escapeHtml(state.autoSearchQuery) + '"><div class="auto-search-results" data-auto-search-results>' + renderAutoSearchResults(state.autoSearchQuery) + '</div></div></header>';
+    const renderHeader = () => '<header class="header"><p class="brand">Wort für Wort</p><p class="caption">Немецкий и английский — по шагам</p><div class="app-search"><input type="search" data-auto-search aria-label="Поиск слов и предложений на немецком, английском или русском" placeholder="Поиск: DE, EN или русский" autocomplete="off" value="' + escapeHtml(state.autoSearchQuery) + '"><div class="auto-search-results" data-auto-search-results>' + renderAutoSearchResults(state.autoSearchQuery) + '</div></div></header>';
     const clearAutoTimers = () => {
       window.clearTimeout(autoSequenceTimer);
       window.clearTimeout(autoAdvanceTimer);
@@ -1094,7 +1188,7 @@ const output = `<!doctype html>
         window.clearTimeout(autoAdvanceTimer);
         autoAdvanceTimer = null;
       }
-      saveAutoSettings(route.isWords ? WORDS_SETTINGS_STORAGE_KEY : AUTO_SETTINGS_STORAGE_KEY);
+      saveAutoSettings(getAutoSettingsStorageKey(route.section));
       render();
     };
     const completeAutoSpeech = (token, section, index) => {
@@ -1118,7 +1212,7 @@ const output = `<!doctype html>
         state.autoEnabled = false;
         state.autoSpeechCompleted = false;
         state.autoSpeechStatus = 'Не удалось озвучить элемент. Проверьте системный голос; можно перейти дальше вручную.';
-        saveAutoSettings(state.level === 'Words' ? WORDS_SETTINGS_STORAGE_KEY : AUTO_SETTINGS_STORAGE_KEY);
+        saveAutoSettings(getActiveAutoSettingsStorageKey());
         render();
       };
       try {
@@ -1129,7 +1223,7 @@ const output = `<!doctype html>
         state.autoEnabled = false;
         state.autoSpeechCompleted = false;
         state.autoSpeechStatus = 'Не удалось запустить озвучивание: ' + (error.message || 'проверьте системные настройки речи; можно перейти дальше вручную.');
-        saveAutoSettings(state.level === 'Words' ? WORDS_SETTINGS_STORAGE_KEY : AUTO_SETTINGS_STORAGE_KEY);
+        saveAutoSettings(getActiveAutoSettingsStorageKey());
         render();
       }
     };
@@ -1143,7 +1237,7 @@ const output = `<!doctype html>
       render();
       speakAutoText(
         section.items[index].sentenceDe,
-        'de-DE',
+        section.language || 'de-DE',
         token,
         () => completeAutoSpeech(token, section, index),
       );
@@ -1153,7 +1247,7 @@ const output = `<!doctype html>
         playAutoExampleOrComplete(token, section, index);
         return;
       }
-      state.autoSpeechStatus = 'Немецкий завершён; скоро прозвучит перевод…';
+      state.autoSpeechStatus = 'Иностранный текст завершён; скоро прозвучит перевод…';
       render();
       autoSequenceTimer = window.setTimeout(() => {
         autoSequenceTimer = null;
@@ -1189,10 +1283,12 @@ const output = `<!doctype html>
         state.autoSpeechStatus = 'Озвучивание не поддерживается этим браузером. Можно продолжать вручную.';
         return;
       }
-      state.autoSpeechStatus = 'Озвучивается немецкий…';
+      state.autoSpeechStatus = section.language === 'en-US'
+        ? 'Озвучивается английский…'
+        : 'Озвучивается немецкий…';
       const onGermanEnd = () => {
         if (token !== autoSpeechToken) return;
-        const formText = section.id === WORDS_SECTION.id && state.autoFormsEnabled
+        const formText = isWordsSection(section) && state.autoFormsEnabled
           ? getWordFormSpeech(item)
           : null;
         if (!formText) {
@@ -1210,15 +1306,17 @@ const output = `<!doctype html>
           }
           state.autoSpeechStatus = 'Озвучивается форма слова…';
           render();
-          speakAutoText(formText, 'de-DE', token, () => continueAutoPlayback(token, section, index));
+          speakAutoText(formText, section.language || 'de-DE', token, () => continueAutoPlayback(token, section, index));
         }, 100);
       };
-      speakAutoText(item.spokenDe || item.de, 'de-DE', token, onGermanEnd);
+      speakAutoText(item.spokenDe || item.de, section.language || 'de-DE', token, onGermanEnd);
     };
     const goToAutoItem = (sectionId, index) => {
       const section = sectionId === WORDS_SECTION.id
         ? WORDS_SECTION
-        : AUTO_DATA.sections.find((item) => item.id === sectionId);
+        : sectionId === WORDS_EN_SECTION.id
+          ? WORDS_EN_SECTION
+          : AUTO_DATA.sections.find((item) => item.id === sectionId);
       if (!section) return;
       stopAutoPlayback();
       state.autoSectionId = section.id;
@@ -1226,7 +1324,7 @@ const output = `<!doctype html>
         state.autoItemId = null;
         state.autoSpeechStatus = '';
         markAutoRoundCompleted(section.id);
-        if (section.id === WORDS_SECTION.id) {
+        if (isWordsSection(section)) {
           goToAutoItem(section.id, 0);
           return;
         }
@@ -1240,20 +1338,22 @@ const output = `<!doctype html>
       startAutoPlayback(section, index);
       location.hash = section.id === WORDS_SECTION.id
         ? '#/words/' + index
-        : '#/auto/' + encodeURIComponent(section.id) + '/' + index;
+        : section.id === WORDS_EN_SECTION.id
+          ? '#/words-en/' + index
+          : '#/auto/' + encodeURIComponent(section.id) + '/' + index;
     };
     const openAutoSection = (sectionId) => {
       const section = AUTO_DATA.sections.find((item) => item.id === sectionId);
       if (!section) return;
-      loadAutoSettings(false);
+      loadAutoSettings(section);
       state.autoSectionId = section.id;
       goToAutoItem(section.id, 0);
     };
-    const openWords = (index = null) => {
-      loadAutoSettings(true);
-      state.autoSectionId = WORDS_SECTION.id;
-      state.level = 'Words';
-      goToAutoItem(WORDS_SECTION.id, index === null ? readWordsPosition() : index);
+    const openWords = (index = null, section = WORDS_SECTION) => {
+      loadAutoSettings(section);
+      state.autoSectionId = section.id;
+      state.level = section === WORDS_EN_SECTION ? 'Words EN' : 'Words DE';
+      goToAutoItem(section.id, index === null ? readWordsPosition(section) : index);
     };
     const openAutoList = (sectionId, itemId = null) => {
       const section = AUTO_DATA.sections.find((item) => item.id === sectionId);
@@ -1274,17 +1374,20 @@ const output = `<!doctype html>
       state.level = 'Auto';
       location.hash = '#/';
     };
-    const returnToWordsHome = () => {
+    const returnToWordsHome = (level = 'Words DE') => {
       stopAutoPlayback();
       state.autoSectionId = null;
       state.autoItemId = null;
       state.autoSpeechStatus = '';
-      state.level = 'Words';
+      state.level = level;
       location.hash = '#/';
     };
     function renderHome() {
       const autoSelected = state.level === 'Auto';
-      const wordsSelected = state.level === 'Words';
+      const wordsDeSelected = state.level === 'Words DE';
+      const wordsEnSelected = state.level === 'Words EN';
+      const wordsSelected = wordsDeSelected || wordsEnSelected;
+      const wordsSection = wordsEnSelected ? WORDS_EN_SECTION : WORDS_SECTION;
       const topics = autoSelected || wordsSelected ? [] : TOPICS.filter((topic) => topic.level === state.level);
       const pronounsSelected = state.level === 'Местоимения';
       const sectionTitle = pronounsSelected ? 'Местоимения' : 'Уровень ' + state.level;
@@ -1296,10 +1399,10 @@ const output = `<!doctype html>
         + '</nav>';
       if (wordsSelected) {
         app.innerHTML = renderHeader()
-          + '<section class="intro"><p class="eyebrow">ТВОЯ ПРАКТИКА</p><h1>Words</h1><p class="body-copy">Учи немецкие слова вместе с переводами, синонимами, формами и короткими примерами.</p></section>'
+          + '<section class="intro"><p class="eyebrow">ТВОЯ ПРАКТИКА</p><h1>' + (wordsEnSelected ? 'Words EN' : 'Words DE') + '</h1><p class="body-copy">' + (wordsEnSelected ? 'Учи английские слова и фразовые глаголы с примерами, переводами, синонимами и формами.' : 'Учи немецкие слова с примерами, переводами, синонимами и формами.') + '</p></section>'
           + tabs
-          + '<section aria-label="Словарь Words" data-topic-list><div class="level-heading"><h2>Словарь</h2><span>' + WORDS_SECTION.items.length.toLocaleString('ru-RU') + ' слов</span></div>'
-          + '<button class="topic-card" type="button" data-action="words-open"><span class="topic-top"><span class="topic-number">01</span><span class="topic-meta">' + WORDS_SECTION.items.length.toLocaleString('ru-RU') + ' слов</span></span><span class="topic-title">Начать обучение</span><span class="topic-summary">Слово, перевод, синонимы, формы и пример на одной карточке</span><span class="topic-rounds">Кругов: ' + getAutoRoundCount(WORDS_SECTION.id) + '</span></button>'
+          + '<section aria-label="Словарь ' + (wordsEnSelected ? 'Words EN' : 'Words DE') + '" data-topic-list><div class="level-heading"><h2>' + (wordsEnSelected ? 'Английские слова и фразовые глаголы' : 'Немецкие слова') + '</h2><span>' + wordsSection.items.length.toLocaleString('ru-RU') + ' слов и выражений</span></div>'
+          + '<button class="topic-card" type="button" data-action="' + (wordsEnSelected ? 'words-en-open' : 'words-open') + '"><span class="topic-top"><span class="topic-number">01</span><span class="topic-meta">' + wordsSection.items.length.toLocaleString('ru-RU') + ' карточек</span></span><span class="topic-title">Начать обучение</span><span class="topic-summary">' + (wordsEnSelected ? 'Слова и фразовые глаголы с переводами, синонимами и формами' : 'Слова с переводами, синонимами, формами и примерами') + '</span><span class="topic-rounds">Кругов: ' + getAutoRoundCount(wordsSection.id) + '</span></button>'
           + '</section><footer class="footer">Используй поиск сверху, чтобы быстро открыть нужное слово.</footer>';
         return;
       }
@@ -1336,10 +1439,10 @@ const output = `<!doctype html>
         }
       }
     }
-    const renderAutoSettings = (isWords) => '<aside class="auto-settings-panel" aria-label="Настройки озвучивания"><div class="auto-settings">'
+    const renderAutoSettings = (isWords, isEnglish = false) => '<aside class="auto-settings-panel" aria-label="Настройки озвучивания"><div class="auto-settings">'
         + '<label class="auto-toggle"><input type="checkbox" data-auto-control="auto"' + (state.autoEnabled ? ' checked' : '') + (canSynthesizeSpeech ? '' : ' disabled') + '> Auto</label>'
         + '<label class="auto-toggle"><input type="checkbox" data-auto-control="russian"' + (state.autoRussianEnabled ? ' checked' : '') + (canSynthesizeSpeech ? '' : ' disabled') + '> + RU</label>'
-        + '<label class="auto-toggle auto-example-toggle"><input type="checkbox" data-auto-control="example"' + (state.autoExampleEnabled ? ' checked' : '') + (canSynthesizeSpeech ? '' : ' disabled') + '> Воспроизводить предложение DE</label>'
+        + '<label class="auto-toggle auto-example-toggle"><input type="checkbox" data-auto-control="example"' + (state.autoExampleEnabled ? ' checked' : '') + (canSynthesizeSpeech ? '' : ' disabled') + '> Воспроизводить предложение ' + (isEnglish ? 'EN' : 'DE') + '</label>'
         + (isWords ? '<label class="auto-toggle auto-example-toggle"><input type="checkbox" data-auto-control="forms"' + (state.autoFormsEnabled ? ' checked' : '') + (canSynthesizeSpeech ? '' : ' disabled') + '> Воспроизводить формы слова</label>' : '')
         + '<label class="auto-interval"><span>Пауза</span><input type="range" min="100" max="1000" step="50" value="' + state.autoIntervalMs + '" aria-label="Пауза перед следующим элементом" data-auto-control="interval"><output data-auto-interval-output>' + state.autoIntervalMs + ' мс</output></label>'
         + '<label class="auto-interval auto-speed"><span>Скорость</span><input type="range" min="0.7" max="2.5" step="0.05" value="' + state.autoSpeechRate + '" aria-label="Скорость воспроизведения" data-auto-control="rate"><output data-auto-rate-output>' + state.autoSpeechRate + '×</output></label>'
@@ -1397,8 +1500,15 @@ const output = `<!doctype html>
       return 'am ' + adjective + (needsExtraE ? 'esten' : 'sten');
     };
     const getWordFormSpeech = (item) => {
-      if (item.participleI && item.participleII) return item.participleI + ' / ' + item.participleII;
+      if (item.pastSimple && item.pastParticiple) {
+        return item.pastSimple + ' / ' + item.pastParticiple;
+      }
+      if (item.pastForm) return item.pastForm;
       const parts = String(item.partOfSpeech).split(/[\\/,]/).map((part) => part.trim());
+      if (item.language === 'en-US') {
+        return parts.includes('noun') && typeof item.plural === 'string' ? item.plural : null;
+      }
+      if (item.participleI && item.participleII) return item.participleI + ' / ' + item.participleII;
       if (parts.includes('noun')) {
         return typeof item.plural === 'string' && item.plural.trim() ? item.plural : null;
       }
@@ -1410,6 +1520,8 @@ const output = `<!doctype html>
       const posLabels = {
         noun: 'Существительное',
         verb: 'Глагол',
+        'modal verb': 'Модальный глагол',
+        'modal verb': 'Модальный глагол',
         adjective: 'Прилагательное',
         adverb: 'Наречие',
         phrase: 'Выражение',
@@ -1449,17 +1561,71 @@ const output = `<!doctype html>
         + '<div class="word-detail"><span class="word-detail-label">Пример</span><p class="word-detail-value word-example-de" lang="de">' + escapeHtml(item.sentenceDe) + '</p><p class="word-detail-value" lang="ru">' + escapeHtml(item.sentenceRu) + '</p></div>'
         + '</div></section>';
     }
+    function renderEnglishWordsCard(item, index) {
+      const parts = String(item.partOfSpeech).split(/[\/,]/).map((part) => part.trim());
+      const posLabels = {
+        noun: 'Существительное',
+        verb: 'Глагол',
+        adjective: 'Прилагательное',
+        adverb: 'Наречие',
+        preposition: 'Предлог',
+        conjunction: 'Союз',
+        pronoun: 'Местоимение',
+        interjection: 'Междометие',
+        phrase: 'Выражение',
+      };
+      const synonyms = item.synonyms.map((synonym) => escapeHtml(synonym.word)
+        + (synonym.translation ? ' — ' + escapeHtml(synonym.translation) : '')).join('; ');
+      const isVerb = parts.includes('verb') || parts.includes('modal verb');
+      const isNoun = parts.includes('noun');
+      const verbForms = item.pastSimple && item.pastParticiple
+        ? '<div class="word-detail"><span class="word-detail-label">2-я и 3-я формы</span><p class="word-detail-value" lang="en">' + escapeHtml(item.pastSimple) + ' · ' + escapeHtml(item.pastParticiple) + '</p></div>'
+        : item.pastForm
+          ? '<div class="word-detail"><span class="word-detail-label">' + (parts.includes('modal verb') ? 'Форма прошедшего времени' : 'Форма Past Simple / Past Participle') + '</span><p class="word-detail-value" lang="en">' + escapeHtml(item.pastForm) + '</p></div>'
+          : '';
+      const pluralValue = item.plural || item.pluralNote || 'форма не указана';
+      const pluralLanguage = item.plural ? 'en' : 'ru';
+      const plural = isNoun
+        ? '<div class="word-detail"><span class="word-detail-label">Множественное число</span><p class="word-detail-value" lang="' + pluralLanguage + '">' + escapeHtml(pluralValue) + '</p></div>'
+        : '';
+      const formSummary = isVerb
+        ? item.pastSimple && item.pastParticiple
+          ? '<span lang="en">' + escapeHtml(item.pastSimple) + ' / ' + escapeHtml(item.pastParticiple) + '</span>'
+          : item.pastForm
+            ? '<span lang="en">' + escapeHtml(item.pastForm) + '</span>'
+            : parts.includes('modal verb') ? 'Модальный глагол' : 'Глагол'
+        : isNoun
+          ? '<span lang="en">' + escapeHtml(pluralValue) + '</span>'
+          : escapeHtml(posLabels[parts[0]] || item.partOfSpeech);
+      return '<section class="auto-card words-card" aria-label="Информация об английском слове">'
+        + '<div class="words-card-header">'
+        + '<button class="button" type="button" data-action="auto-previous" aria-label="Предыдущее слово" title="Предыдущее слово"' + (index === 0 ? ' disabled' : '') + '>‹ Назад</button>'
+        + '<button class="button" type="button" data-action="auto-toggle" aria-pressed="' + state.autoEnabled + '" aria-label="' + (state.autoEnabled ? 'Остановить' : 'Запустить') + ' автовоспроизведение"' + (canSynthesizeSpeech ? '' : ' disabled') + '>' + (state.autoEnabled ? 'Стоп авто' : 'Старт авто') + '</button>'
+        + '</div>'
+        + '<p class="auto-german" lang="en">' + escapeHtml(item.de) + '</p>'
+        + '<p class="words-pos">' + formSummary + '</p>'
+        + '<div class="words-details">'
+        + '<div class="word-detail"><span class="word-detail-label">Перевод</span><p class="word-detail-value" lang="ru">' + escapeHtml(item.ru) + '</p></div>'
+        + (synonyms ? '<div class="word-detail"><span class="word-detail-label">Синонимы</span><p class="word-detail-value">' + synonyms + '</p></div>' : '')
+        + verbForms + plural
+        + '<div class="word-detail"><span class="word-detail-label">Пример</span><p class="word-detail-value word-example-de" lang="en">' + escapeHtml(item.sentenceDe) + '</p><p class="word-detail-value" lang="ru">' + escapeHtml(item.sentenceRu) + '</p></div>'
+        + '</div></section>';
+    }
     function renderAutoLesson(section, index) {
       const item = section.items[index];
-      const isWords = section.id === WORDS_SECTION.id;
-      const kind = isWords ? 'СЛОВО' : section.type === 'vocabulary' ? 'СЛОВО ИЛИ ВЫРАЖЕНИЕ' : 'ФРАЗА';
+      const isWords = isWordsSection(section);
+      const isEnglishWords = section.id === WORDS_EN_SECTION.id;
+      const homeLevel = isEnglishWords ? 'Words EN' : 'Words DE';
+      const kind = isWords
+        ? isEnglishWords ? 'СЛОВО / ФРАЗОВЫЙ ГЛАГОЛ' : 'СЛОВО'
+        : section.type === 'vocabulary' ? 'СЛОВО ИЛИ ВЫРАЖЕНИЕ' : 'ФРАЗА';
       app.innerHTML = renderHeader()
-        + '<button class="back" type="button" data-action="' + (isWords ? 'words-home' : 'auto-home') + '">‹  ' + (isWords ? 'Словарь Words' : 'Все темы Auto') + '</button>'
-        + '<section class="lesson-heading"><p class="eyebrow">' + (isWords ? 'WORDS' : 'AUTO') + ' · ' + kind + '</p><h1>' + escapeHtml(section.titleRu) + '</h1><p class="body-copy">' + escapeHtml(section.titleDe) + '</p></section>'
+        + '<button class="back" type="button" data-action="' + (isWords ? 'words-home' : 'auto-home') + '" data-level="' + homeLevel + '">‹  ' + (isWords ? homeLevel : 'Все темы Auto') + '</button>'
+        + '<section class="lesson-heading"><p class="eyebrow">' + (isWords ? (isEnglishWords ? 'WORDS EN' : 'WORDS DE') : 'AUTO') + ' · ' + kind + '</p><h1>' + escapeHtml(section.titleRu) + '</h1><p class="body-copy">' + escapeHtml(section.titleDe) + '</p></section>'
         + '<section class="trainer-heading"><div><p class="label">ПРАКТИКА</p></div><span class="progress-text">' + (index + 1) + ' / ' + section.items.length + '</span></section>'
-        + '<div class="progress-track" role="progressbar" aria-label="Прогресс темы ' + (isWords ? 'Words' : 'Auto') + '" aria-valuemin="1" aria-valuemax="' + section.items.length + '" aria-valuenow="' + (index + 1) + '"><div class="progress-fill" style="width:' + ((index + 1) / section.items.length * 100) + '%"></div></div>'
-        + renderAutoSettings(isWords)
-        + (isWords ? renderWordsCard(item, index) : '<section class="auto-card" aria-label="Немецкий элемент, перевод и пример"><button class="button auto-previous" type="button" data-action="auto-previous" aria-label="Предыдущий элемент" title="Предыдущий элемент"' + (index === 0 ? ' disabled' : '') + '>‹</button><p class="auto-german" lang="de">' + escapeHtml(item.de) + '</p><p class="auto-russian" lang="ru">' + escapeHtml(item.ru) + '</p><p class="auto-example-label">Пример</p><p class="auto-example" lang="de">' + escapeHtml(item.sentenceDe) + '</p></section>')
+        + '<div class="progress-track" role="progressbar" aria-label="Прогресс темы ' + (isWords ? homeLevel : 'Auto') + '" aria-valuemin="1" aria-valuemax="' + section.items.length + '" aria-valuenow="' + (index + 1) + '"><div class="progress-fill" style="width:' + ((index + 1) / section.items.length * 100) + '%"></div></div>'
+        + renderAutoSettings(isWords, isEnglishWords)
+        + (isEnglishWords ? renderEnglishWordsCard(item, index) : isWords ? renderWordsCard(item, index) : '<section class="auto-card" aria-label="Немецкий элемент, перевод и пример"><button class="button auto-previous" type="button" data-action="auto-previous" aria-label="Предыдущий элемент" title="Предыдущий элемент"' + (index === 0 ? ' disabled' : '') + '>‹</button><p class="auto-german" lang="de">' + escapeHtml(item.de) + '</p><p class="auto-russian" lang="ru">' + escapeHtml(item.ru) + '</p><p class="auto-example-label">Пример</p><p class="auto-example" lang="de">' + escapeHtml(item.sentenceDe) + '</p></section>')
         + '<p class="auto-status" role="status">' + escapeHtml(state.autoSpeechStatus) + '</p>'
         + '<aside class="exercise-action-bar auto-action-bar" aria-label="Управление озвучиванием">'
         + '<button class="button primary" type="button" data-action="auto-next">Дальше</button>'
@@ -1524,14 +1690,16 @@ const output = `<!doctype html>
       app.classList.toggle('lesson-page', Boolean(route) || Boolean(autoRoute) || Boolean(autoListRoute));
       app.classList.toggle('auto-page', Boolean(autoRoute));
       if (autoRoute) {
-        state.level = autoRoute.isWords ? 'Words' : 'Auto';
+        state.level = autoRoute.section.id === WORDS_EN_SECTION.id
+          ? 'Words EN'
+          : autoRoute.isWords ? 'Words DE' : 'Auto';
         if (autoRoute.isWords && !autoRoute.completed) {
-          saveWordsPosition(autoRoute.index);
+          saveWordsPosition(autoRoute.section, autoRoute.index);
         }
         if (state.autoSectionId !== autoRoute.section.id) {
           stopAutoPlayback();
           state.autoSectionId = autoRoute.section.id;
-          loadAutoSettings(autoRoute.isWords);
+          loadAutoSettings(autoRoute.section);
           state.autoItemId = null;
         }
         if (autoRoute.completed) {
@@ -1612,9 +1780,16 @@ const output = `<!doctype html>
           openWords();
           window.scrollTo(0, 0);
           break;
+        case 'words-en-open':
+          openWords(null, WORDS_EN_SECTION);
+          window.scrollTo(0, 0);
+          break;
         case 'words-search-open':
           state.autoSearchQuery = '';
-          openWords(Number.parseInt(button.dataset.index, 10));
+          openWords(
+            Number.parseInt(button.dataset.index, 10),
+            button.dataset.deck === WORDS_EN_SECTION.id ? WORDS_EN_SECTION : WORDS_SECTION,
+          );
           window.scrollTo(0, 0);
           break;
         case 'auto-list-open':
@@ -1629,7 +1804,7 @@ const output = `<!doctype html>
           returnToAutoTopics();
           break;
         case 'words-home':
-          returnToWordsHome();
+          returnToWordsHome(button.dataset.level || 'Words DE');
           break;
         case 'auto-next': {
           const autoRoute = currentAutoRoute();
@@ -1642,7 +1817,7 @@ const output = `<!doctype html>
           const autoRoute = currentAutoRoute();
           if (autoRoute && !autoRoute.completed && autoRoute.index > 0) {
             state.autoEnabled = false;
-            saveAutoSettings(autoRoute.isWords ? WORDS_SETTINGS_STORAGE_KEY : AUTO_SETTINGS_STORAGE_KEY);
+            saveAutoSettings(getAutoSettingsStorageKey(autoRoute.section));
             goToAutoItem(autoRoute.section.id, autoRoute.index - 1);
           }
           break;
@@ -1669,6 +1844,7 @@ const output = `<!doctype html>
             progressStore.clear();
             window.localStorage.removeItem(AUTO_ROUNDS_STORAGE_KEY);
             window.localStorage.removeItem(WORDS_POSITION_STORAGE_KEY);
+            window.localStorage.removeItem(WORDS_EN_POSITION_STORAGE_KEY);
             renderHome();
           }
           break;
@@ -1740,7 +1916,7 @@ const output = `<!doctype html>
         state.autoFormsEnabled = control.checked;
         if (shouldReplay) startAutoPlayback(autoRoute.section, autoRoute.index);
       }
-      saveAutoSettings(autoRoute.isWords ? WORDS_SETTINGS_STORAGE_KEY : AUTO_SETTINGS_STORAGE_KEY);
+      saveAutoSettings(getAutoSettingsStorageKey(autoRoute.section));
       render();
     });
     app.addEventListener('input', (event) => {
@@ -1757,14 +1933,14 @@ const output = `<!doctype html>
         if (autoRoute && !autoRoute.completed && state.autoEnabled && state.autoSpeechCompleted) {
           scheduleAutoAdvance(autoRoute.section, autoRoute.index);
         }
-        if (state.level === 'Words') saveAutoSettings(WORDS_SETTINGS_STORAGE_KEY);
-        else saveAutoSettings(AUTO_SETTINGS_STORAGE_KEY);
+        const route = currentAutoRoute();
+        saveAutoSettings(route ? getAutoSettingsStorageKey(route.section) : AUTO_SETTINGS_STORAGE_KEY);
       } else if (control.matches('input[data-auto-control="rate"]')) {
         state.autoSpeechRate = Number(control.value);
         const output = app.querySelector('[data-auto-rate-output]');
         if (output) output.textContent = state.autoSpeechRate + '×';
-        if (state.level === 'Words') saveAutoSettings(WORDS_SETTINGS_STORAGE_KEY);
-        else saveAutoSettings(AUTO_SETTINGS_STORAGE_KEY);
+        const route = currentAutoRoute();
+        saveAutoSettings(route ? getAutoSettingsStorageKey(route.section) : AUTO_SETTINGS_STORAGE_KEY);
       } else {
         return;
       }
@@ -1778,4 +1954,4 @@ const output = `<!doctype html>
 
 const outputPath = path.join(root, 'index.html');
 writeFileSync(outputPath, output, 'utf8');
-console.log(`Created ${path.relative(root, outputPath)} with 8 A2 topics at 50 exercises, 20 B1/B2 topics at 100 exercises, 500 pronoun exercises, and ${wordsDictionary.words.length} Words entries.`);
+console.log(`Created ${path.relative(root, outputPath)} with 8 A2 topics at 50 exercises, 20 B1/B2 topics at 100 exercises, 500 pronoun exercises, ${wordsDeDictionary.words.length} Words DE entries, and ${wordsEnDictionary.words.length} Words EN entries.`);
