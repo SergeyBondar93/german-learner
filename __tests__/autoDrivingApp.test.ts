@@ -855,11 +855,11 @@ describe('Auto reader', () => {
     const harness = createAutoHarness();
     const entries = harness.verbPrepositionsData.entries;
     const first = entries[0];
-    expect(entries).toHaveLength(123);
+    expect(entries).toHaveLength(158);
 
     harness.click('level', { level: 'Глаголы + предлоги' });
     expect(harness.app.innerHTML).toContain('aria-label="Управляемые предлоги глаголов"');
-    expect(harness.app.innerHTML).toContain('123 сочетаний');
+    expect(harness.app.innerHTML).toContain('158 сочетаний');
     harness.click('verb-prepositions-open');
 
     expect(harness.app.innerHTML).toContain('ГЛАГОЛ + ПРЕДЛОГ');
@@ -889,13 +889,13 @@ describe('Auto reader', () => {
       deck: 'verb-prepositions',
     });
     expect(harness.app.innerHTML).toContain('warten auf');
-    expect(harness.app.innerHTML).toContain(`${waitIndex + 1} / 123`);
+    expect(harness.app.innerHTML).toContain(`${waitIndex + 1} / 158`);
     expect(harness.getStored('wort-fuer-wort-verb-prepositions-position-v1'))
       .toBe(String(waitIndex));
   });
 
   it('chooses a fresh random example when the verb-preposition trainer is opened again', () => {
-    const exampleCount = 123;
+    const exampleCount = 158;
     const randomValues = [
       ...Array(exampleCount).fill(0),
       ...Array(exampleCount).fill(0.99),

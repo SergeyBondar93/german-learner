@@ -1477,6 +1477,426 @@
         { "de": "Sie verabredet sich oft mit ihren Freunden.", "ru": "Она часто договаривается о встрече с друзьями." },
         { "de": "Wir haben uns mit den Nachbarn verabredet.", "ru": "Мы договорились встретиться с соседями." }
       ]
+    },
+    {
+      "id": "sich-aufregen-ueber",
+      "verb": "sich aufregen",
+      "preposition": "über",
+      "case": "Akkusativ",
+      "translation": "возмущаться; переживать из-за",
+      "examples": [
+        { "de": "Ich rege mich über den Lärm auf.", "ru": "Я возмущаюсь из-за шума." },
+        { "de": "Er regt sich über die Verspätung auf.", "ru": "Он переживает из-за опоздания." },
+        { "de": "Wir haben uns über die Rechnung aufgeregt.", "ru": "Мы возмутились из-за счёта." }
+      ]
+    },
+    {
+      "id": "ausgeben-fuer",
+      "verb": "ausgeben",
+      "preposition": "für",
+      "case": "Akkusativ",
+      "translation": "тратить на",
+      "examples": [
+        { "de": "Ich gebe wenig Geld für Kleidung aus.", "ru": "Я трачу мало денег на одежду." },
+        { "de": "Sie gibt ihr Taschengeld für Bücher aus.", "ru": "Она тратит карманные деньги на книги." },
+        { "de": "Wir haben hundert Euro für das Hotel ausgegeben.", "ru": "Мы потратили сто евро на отель." }
+      ]
+    },
+    {
+      "id": "danken-fuer",
+      "verb": "danken",
+      "preposition": "für",
+      "case": "Akkusativ",
+      "translation": "благодарить за",
+      "examples": [
+        { "de": "Ich danke dir für deine Hilfe.", "ru": "Я благодарю тебя за помощь." },
+        { "de": "Sie dankt ihrem Chef für die Gelegenheit.", "ru": "Она благодарит своего начальника за возможность." },
+        { "de": "Wir danken Ihnen für Ihre Geduld.", "ru": "Мы благодарим вас за терпение." }
+      ]
+    },
+    {
+      "id": "sich-erholen-von",
+      "verb": "sich erholen",
+      "preposition": "von",
+      "case": "Dativ",
+      "translation": "восстанавливаться после",
+      "examples": [
+        { "de": "Sie erholt sich von der langen Reise.", "ru": "Она восстанавливается после долгой поездки." },
+        { "de": "Ich muss mich von der Erkältung erholen.", "ru": "Мне нужно оправиться после простуды." },
+        { "de": "Die Stadt erholt sich langsam von dem Sturm.", "ru": "Город медленно восстанавливается после бури." }
+      ]
+    },
+    {
+      "id": "erkennen-an",
+      "verb": "erkennen",
+      "preposition": "an",
+      "case": "Dativ",
+      "translation": "узнавать по",
+      "examples": [
+        { "de": "Man erkennt ihn an seiner Stimme.", "ru": "Его узнают по голосу." },
+        { "de": "Ich erkannte das Haus an der roten Tür.", "ru": "Я узнал дом по красной двери." },
+        { "de": "Sie erkennt ihre Schwester an den Augen.", "ru": "Она узнаёт сестру по глазам." }
+      ]
+    },
+    {
+      "id": "erschrecken-ueber",
+      "verb": "erschrecken",
+      "preposition": "über",
+      "case": "Akkusativ",
+      "translation": "пугаться; испугаться из-за",
+      "examples": [
+        { "de": "Er erschrickt über die laute Musik.", "ru": "Он пугается громкой музыки." },
+        { "de": "Wir erschraken über die Nachricht.", "ru": "Мы испугались этой новости." },
+        { "de": "Das Kind ist über den großen Hund erschrocken.", "ru": "Ребёнок испугался большой собаки." }
+      ]
+    },
+    {
+      "id": "erzaehlen-ueber",
+      "verb": "erzählen",
+      "preposition": "über",
+      "case": "Akkusativ",
+      "translation": "рассказывать о",
+      "examples": [
+        { "de": "Der Autor erzählt über seine Kindheit.", "ru": "Автор рассказывает о своём детстве." },
+        { "de": "Sie erzählte über ihre Reise nach Wien.", "ru": "Она рассказала о своей поездке в Вену." },
+        { "de": "Der Film erzählt über das Leben auf dem Land.", "ru": "Фильм рассказывает о жизни в деревне." }
+      ]
+    },
+    {
+      "id": "gehen-um",
+      "verb": "gehen",
+      "preposition": "um",
+      "case": "Akkusativ",
+      "translation": "идти о; быть посвящённым",
+      "examples": [
+        { "de": "In diesem Gespräch geht es um unsere Zukunft.", "ru": "В этом разговоре речь идёт о нашем будущем." },
+        { "de": "Bei dem Film geht es um eine Familie.", "ru": "Этот фильм рассказывает об одной семье." },
+        { "de": "Heute geht es um wichtige Fragen.", "ru": "Сегодня речь идёт о важных вопросах." }
+      ]
+    },
+    {
+      "id": "halten-fuer",
+      "verb": "halten",
+      "preposition": "für",
+      "case": "Akkusativ",
+      "translation": "считать кем-либо/чем-либо",
+      "examples": [
+        { "de": "Ich halte das für einen guten Vorschlag.", "ru": "Я считаю это хорошим предложением." },
+        { "de": "Sie hält ihn für einen zuverlässigen Kollegen.", "ru": "Она считает его надёжным коллегой." },
+        { "de": "Wir halten die Idee für sinnvoll.", "ru": "Мы считаем эту идею разумной." }
+      ]
+    },
+    {
+      "id": "halten-von",
+      "verb": "halten",
+      "preposition": "von",
+      "case": "Dativ",
+      "translation": "быть какого-либо мнения о",
+      "examples": [
+        { "de": "Was halten Sie von der neuen Lehrerin?", "ru": "Что вы думаете о новой учительнице?" },
+        { "de": "Sie hält viel von ihrem Team.", "ru": "Она высокого мнения о своей команде." },
+        { "de": "Ich halte nichts von langen Meetings.", "ru": "Я не сторонник долгих совещаний." }
+      ]
+    },
+    {
+      "id": "sich-handeln-um",
+      "verb": "sich handeln",
+      "preposition": "um",
+      "case": "Akkusativ",
+      "translation": "идти о; представлять собой",
+      "examples": [
+        { "de": "Es handelt sich um einen kleinen Fehler.", "ru": "Речь идёт о небольшой ошибке." },
+        { "de": "Bei dem Anruf handelte es sich um einen Irrtum.", "ru": "Этот звонок оказался недоразумением." },
+        { "de": "Es handelt sich um wichtige Dokumente.", "ru": "Речь идёт о важных документах." }
+      ]
+    },
+    {
+      "id": "helfen-bei",
+      "verb": "helfen",
+      "preposition": "bei",
+      "case": "Dativ",
+      "translation": "помогать с",
+      "examples": [
+        { "de": "Kannst du mir bei der Aufgabe helfen?", "ru": "Ты можешь помочь мне с заданием?" },
+        { "de": "Er hilft seiner Nachbarin beim Umzug.", "ru": "Он помогает своей соседке с переездом." },
+        { "de": "Wir helfen den Kindern bei den Hausaufgaben.", "ru": "Мы помогаем детям с домашним заданием." }
+      ]
+    },
+    {
+      "id": "hindern-an",
+      "verb": "hindern",
+      "preposition": "an",
+      "case": "Dativ",
+      "translation": "мешать; препятствовать",
+      "examples": [
+        { "de": "Der Regen hindert uns am Spaziergang.", "ru": "Дождь мешает нам прогуляться." },
+        { "de": "Der Lärm hinderte sie am Einschlafen.", "ru": "Шум мешал ей заснуть." },
+        { "de": "Nichts hindert mich an meinem Plan.", "ru": "Ничто не мешает мне осуществить мой план." }
+      ]
+    },
+    {
+      "id": "hoeren-von",
+      "verb": "hören",
+      "preposition": "von",
+      "case": "Dativ",
+      "translation": "слышать о; получать известия от",
+      "examples": [
+        { "de": "Ich habe lange nichts von dir gehört.", "ru": "Я давно ничего о тебе не слышал." },
+        { "de": "Hast du schon von dem neuen Café gehört?", "ru": "Ты уже слышал о новом кафе?" },
+        { "de": "Wir hören oft von unseren Freunden.", "ru": "Мы часто получаем известия от друзей." }
+      ]
+    },
+    {
+      "id": "klagen-ueber",
+      "verb": "klagen",
+      "preposition": "über",
+      "case": "Akkusativ",
+      "translation": "жаловаться на",
+      "examples": [
+        { "de": "Er klagt über starke Kopfschmerzen.", "ru": "Он жалуется на сильную головную боль." },
+        { "de": "Die Gäste klagen über den Lärm.", "ru": "Гости жалуются на шум." },
+        { "de": "Sie klagte über die schlechte Verbindung.", "ru": "Она жаловалась на плохую связь." }
+      ]
+    },
+    {
+      "id": "kommen-zu",
+      "verb": "kommen",
+      "preposition": "zu",
+      "case": "Dativ",
+      "translation": "приводить к; происходить",
+      "examples": [
+        { "de": "Es kommt oft zu Missverständnissen.", "ru": "Часто возникают недоразумения." },
+        { "de": "Nach dem Spiel kam es zu einem Streit.", "ru": "После игры произошла ссора." },
+        { "de": "Im Winter kann es zu Verspätungen kommen.", "ru": "Зимой могут возникать задержки." }
+      ]
+    },
+    {
+      "id": "reden-von",
+      "verb": "reden",
+      "preposition": "von",
+      "case": "Dativ",
+      "translation": "говорить о",
+      "examples": [
+        { "de": "Mein Vater redet oft von seiner Kindheit.", "ru": "Мой отец часто говорит о своём детстве." },
+        { "de": "Sie redeten von den neuen Plänen.", "ru": "Они говорили о новых планах." },
+        { "de": "Warum redest du ständig von der Arbeit?", "ru": "Почему ты постоянно говоришь о работе?" }
+      ]
+    },
+    {
+      "id": "sagen-ueber",
+      "verb": "sagen",
+      "preposition": "über",
+      "case": "Akkusativ",
+      "translation": "говорить о ком-либо/чём-либо",
+      "examples": [
+        { "de": "Was sagt der Bericht über die Lage?", "ru": "Что в отчёте говорится о ситуации?" },
+        { "de": "Sie sagte nichts über den neuen Plan.", "ru": "Она ничего не сказала о новом плане." },
+        { "de": "Er kann viel über seine Erfahrung sagen.", "ru": "Он может многое рассказать о своём опыте." }
+      ]
+    },
+    {
+      "id": "schicken-an",
+      "verb": "schicken",
+      "preposition": "an",
+      "case": "Akkusativ",
+      "translation": "отправлять кому-либо",
+      "examples": [
+        { "de": "Ich schicke die Unterlagen an den Verlag.", "ru": "Я отправляю документы в издательство." },
+        { "de": "Bitte schick die Nachricht an meine Kollegin.", "ru": "Пожалуйста, отправь сообщение моей коллеге." },
+        { "de": "Sie hat den Brief an ihre Eltern geschickt.", "ru": "Она отправила письмо своим родителям." }
+      ]
+    },
+    {
+      "id": "schicken-zu",
+      "verb": "schicken",
+      "preposition": "zu",
+      "case": "Dativ",
+      "translation": "направлять к",
+      "examples": [
+        { "de": "Der Arzt schickt mich zu einem Spezialisten.", "ru": "Врач направляет меня к специалисту." },
+        { "de": "Sie schickte den Kunden zu ihrem Kollegen.", "ru": "Она направила клиента к своему коллеге." },
+        { "de": "Wir werden dich zu einer Fachärztin schicken.", "ru": "Мы направим тебя к врачу-специалисту." }
+      ]
+    },
+    {
+      "id": "schimpfen-ueber",
+      "verb": "schimpfen",
+      "preposition": "über",
+      "case": "Akkusativ",
+      "translation": "бранить; ругаться из-за",
+      "examples": [
+        { "de": "Die Nachbarn schimpfen über den Baulärm.", "ru": "Соседи ругаются из-за шума стройки." },
+        { "de": "Er schimpfte über die hohen Preise.", "ru": "Он ругался из-за высоких цен." },
+        { "de": "Wir sollten nicht über das Wetter schimpfen.", "ru": "Нам не следует ругаться из-за погоды." }
+      ]
+    },
+    {
+      "id": "schmecken-nach",
+      "verb": "schmecken",
+      "preposition": "nach",
+      "case": "Dativ",
+      "translation": "иметь вкус",
+      "examples": [
+        { "de": "Die Suppe schmeckt nach frischen Kräutern.", "ru": "Суп на вкус напоминает свежую зелень." },
+        { "de": "Der Tee schmeckt nach Zitrone.", "ru": "Чай на вкус напоминает лимон." },
+        { "de": "Das Wasser schmeckt nach Metall.", "ru": "Вода имеет металлический привкус." }
+      ]
+    },
+    {
+      "id": "sich-schuetzen-vor",
+      "verb": "sich schützen",
+      "preposition": "vor",
+      "case": "Dativ",
+      "translation": "защищаться от",
+      "examples": [
+        { "de": "Man sollte sich vor der Sonne schützen.", "ru": "Следует защищаться от солнца." },
+        { "de": "Sie schützt sich vor der Kälte.", "ru": "Она защищается от холода." },
+        { "de": "Wir müssen uns vor Betrügern schützen.", "ru": "Мы должны защищаться от мошенников." }
+      ]
+    },
+    {
+      "id": "sein-fuer",
+      "verb": "sein",
+      "preposition": "für",
+      "case": "Akkusativ",
+      "translation": "быть за",
+      "examples": [
+        { "de": "Ich bin für eine kurze Pause.", "ru": "Я за небольшой перерыв." },
+        { "de": "Sie ist für den neuen Vorschlag.", "ru": "Она поддерживает новое предложение." },
+        { "de": "Wir sind für mehr Fahrradwege.", "ru": "Мы за большее количество велодорожек." }
+      ]
+    },
+    {
+      "id": "sein-gegen",
+      "verb": "sein",
+      "preposition": "gegen",
+      "case": "Akkusativ",
+      "translation": "быть против",
+      "examples": [
+        { "de": "Er ist gegen diese Entscheidung.", "ru": "Он против этого решения." },
+        { "de": "Ich bin gegen unnötigen Stress.", "ru": "Я против ненужного стресса." },
+        { "de": "Viele Bürger sind gegen den Baulärm.", "ru": "Многие жители против шума стройки." }
+      ]
+    },
+    {
+      "id": "sprechen-mit",
+      "verb": "sprechen",
+      "preposition": "mit",
+      "case": "Dativ",
+      "translation": "разговаривать с",
+      "examples": [
+        { "de": "Ich spreche morgen mit meiner Ärztin.", "ru": "Завтра я поговорю со своим врачом." },
+        { "de": "Sie spricht oft mit ihrem Bruder.", "ru": "Она часто разговаривает со своим братом." },
+        { "de": "Wir haben mit dem Vermieter gesprochen.", "ru": "Мы поговорили с арендодателем." }
+      ]
+    },
+    {
+      "id": "sterben-an",
+      "verb": "sterben",
+      "preposition": "an",
+      "case": "Dativ",
+      "translation": "умирать от",
+      "examples": [
+        { "de": "Er starb an einer schweren Krankheit.", "ru": "Он умер от тяжёлой болезни." },
+        { "de": "Viele Pflanzen sterben an Wassermangel.", "ru": "Многие растения погибают от нехватки воды." },
+        { "de": "Sie ist an den Folgen der Krankheit gestorben.", "ru": "Она умерла от последствий болезни." }
+      ]
+    },
+    {
+      "id": "sich-treffen-zu",
+      "verb": "sich treffen",
+      "preposition": "zu",
+      "case": "Dativ",
+      "translation": "встречаться для",
+      "examples": [
+        { "de": "Wir treffen uns zu einem kurzen Gespräch.", "ru": "Мы встречаемся для короткого разговора." },
+        { "de": "Sie trafen sich zu einer Besprechung.", "ru": "Они встретились на совещание." },
+        { "de": "Heute treffen wir uns zu einem gemeinsamen Frühstück.", "ru": "Сегодня мы встречаемся на совместный завтрак." }
+      ]
+    },
+    {
+      "id": "ueberreden-zu",
+      "verb": "überreden",
+      "preposition": "zu",
+      "case": "Dativ",
+      "translation": "уговаривать на",
+      "examples": [
+        { "de": "Ich überrede ihn zu einem Spaziergang.", "ru": "Я уговариваю его пойти на прогулку." },
+        { "de": "Sie hat mich zu einem Ausflug überredet.", "ru": "Она уговорила меня поехать на экскурсию." },
+        { "de": "Kannst du deine Schwester zu einem Besuch überreden?", "ru": "Ты можешь уговорить сестру приехать в гости?" }
+      ]
+    },
+    {
+      "id": "sich-verstehen-mit",
+      "verb": "sich verstehen",
+      "preposition": "mit",
+      "case": "Dativ",
+      "translation": "ладить с",
+      "examples": [
+        { "de": "Ich verstehe mich gut mit meinen Kollegen.", "ru": "Я хорошо лажу со своими коллегами." },
+        { "de": "Sie versteht sich mit ihrer neuen Nachbarin.", "ru": "Она ладит со своей новой соседкой." },
+        { "de": "Die beiden verstehen sich mit allen Gästen.", "ru": "Они оба ладят со всеми гостями." }
+      ]
+    },
+    {
+      "id": "verstehen-von",
+      "verb": "verstehen",
+      "preposition": "von",
+      "case": "Dativ",
+      "translation": "разбираться в",
+      "examples": [
+        { "de": "Ich verstehe etwas von moderner Technik.", "ru": "Я кое-что понимаю в современной технике." },
+        { "de": "Er versteht viel von Musik.", "ru": "Он много понимает в музыке." },
+        { "de": "Verstehst du etwas von Computern?", "ru": "Ты разбираешься в компьютерах?" }
+      ]
+    },
+    {
+      "id": "werden-zu",
+      "verb": "werden",
+      "preposition": "zu",
+      "case": "Dativ",
+      "translation": "превращаться в",
+      "examples": [
+        { "de": "Wasser wird bei Kälte zu Eis.", "ru": "На холоде вода превращается в лёд." },
+        { "de": "Der kleine Weg wird zu einer breiten Straße.", "ru": "Маленькая дорожка превращается в широкую улицу." },
+        { "de": "Aus der Idee wurde ein erfolgreiches Projekt.", "ru": "Идея превратилась в успешный проект." }
+      ]
+    },
+    {
+      "id": "wissen-von",
+      "verb": "wissen",
+      "preposition": "von",
+      "case": "Dativ",
+      "translation": "знать о",
+      "examples": [
+        { "de": "Weißt du von dem neuen Kurs?", "ru": "Ты знаешь о новом курсе?" },
+        { "de": "Ich wusste nichts von dem Treffen.", "ru": "Я ничего не знал о встрече." },
+        { "de": "Sie weiß von unseren Plänen.", "ru": "Она знает о наших планах." }
+      ]
+    },
+    {
+      "id": "zuschauen-bei",
+      "verb": "zuschauen",
+      "preposition": "bei",
+      "case": "Dativ",
+      "translation": "наблюдать за; смотреть, как",
+      "examples": [
+        { "de": "Ich schaue dir beim Kochen zu.", "ru": "Я смотрю, как ты готовишь." },
+        { "de": "Die Kinder schauten beim Aufbau zu.", "ru": "Дети наблюдали за сборкой." },
+        { "de": "Sie schaut den Handwerkern bei der Arbeit zu.", "ru": "Она наблюдает за работой мастеров." }
+      ]
+    },
+    {
+      "id": "zusehen-bei",
+      "verb": "zusehen",
+      "preposition": "bei",
+      "case": "Dativ",
+      "translation": "наблюдать за; смотреть, как",
+      "examples": [
+        { "de": "Ich sehe meinem Bruder beim Kochen zu.", "ru": "Я смотрю, как мой брат готовит." },
+        { "de": "Die Kinder sahen den Künstlern beim Malen zu.", "ru": "Дети наблюдали, как художники рисуют." },
+        { "de": "Wir haben unserer Nachbarin bei der Gartenarbeit zugesehen.", "ru": "Мы наблюдали за работой соседки в саду." }
+      ]
     }
   ]
 }

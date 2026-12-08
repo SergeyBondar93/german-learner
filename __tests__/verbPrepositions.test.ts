@@ -19,7 +19,7 @@ const data = JSON.parse(
 describe('German verb-preposition trainer data', () => {
   it('keeps unique combinations with three translated examples each', () => {
     expect(data.schemaVersion).toBe(1);
-    expect(data.entries).toHaveLength(123);
+    expect(data.entries).toHaveLength(158);
 
     const ids = data.entries.map((entry) => entry.id);
     expect(new Set(ids).size).toBe(ids.length);
@@ -48,5 +48,52 @@ describe('German verb-preposition trainer data', () => {
     expect(entries.get('arbeiten-an')?.case).toBe('Dativ');
     expect(entries.get('teilnehmen-an')?.case).toBe('Dativ');
     expect(entries.get('bestehen-auf')?.case).toBe('Dativ');
+  });
+
+  it('includes all patterns missing from the supplied reference list', () => {
+    const expectedPatterns: Array<[string, string, 'Akkusativ' | 'Dativ']> = [
+      ['sich aufregen', 'über', 'Akkusativ'],
+      ['ausgeben', 'für', 'Akkusativ'],
+      ['danken', 'für', 'Akkusativ'],
+      ['sich erholen', 'von', 'Dativ'],
+      ['erkennen', 'an', 'Dativ'],
+      ['erschrecken', 'über', 'Akkusativ'],
+      ['erzählen', 'über', 'Akkusativ'],
+      ['gehen', 'um', 'Akkusativ'],
+      ['halten', 'für', 'Akkusativ'],
+      ['halten', 'von', 'Dativ'],
+      ['sich handeln', 'um', 'Akkusativ'],
+      ['helfen', 'bei', 'Dativ'],
+      ['hindern', 'an', 'Dativ'],
+      ['hören', 'von', 'Dativ'],
+      ['klagen', 'über', 'Akkusativ'],
+      ['kommen', 'zu', 'Dativ'],
+      ['reden', 'von', 'Dativ'],
+      ['sagen', 'über', 'Akkusativ'],
+      ['schicken', 'an', 'Akkusativ'],
+      ['schicken', 'zu', 'Dativ'],
+      ['schimpfen', 'über', 'Akkusativ'],
+      ['schmecken', 'nach', 'Dativ'],
+      ['sich schützen', 'vor', 'Dativ'],
+      ['sein', 'für', 'Akkusativ'],
+      ['sein', 'gegen', 'Akkusativ'],
+      ['sprechen', 'mit', 'Dativ'],
+      ['sterben', 'an', 'Dativ'],
+      ['sich treffen', 'zu', 'Dativ'],
+      ['überreden', 'zu', 'Dativ'],
+      ['sich verstehen', 'mit', 'Dativ'],
+      ['verstehen', 'von', 'Dativ'],
+      ['werden', 'zu', 'Dativ'],
+      ['wissen', 'von', 'Dativ'],
+      ['zuschauen', 'bei', 'Dativ'],
+      ['zusehen', 'bei', 'Dativ'],
+    ];
+    const entries = new Map(
+      data.entries.map((entry) => [`${entry.verb}|${entry.preposition}`, entry.case]),
+    );
+
+    for (const [verb, preposition, grammaticalCase] of expectedPatterns) {
+      expect(entries.get(`${verb}|${preposition}`)).toBe(grammaticalCase);
+    }
   });
 });
